@@ -1,0 +1,14 @@
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^oiseperformancemotorsport\.fr$ [NC]
+RewriteRule ^(.*)$ https://www.oiseperformancemotorsport.fr/$1 [R=301,L]
+</IfModule>
+<IfModule mod_headers.c>
+<FilesMatch "\.html$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+<FilesMatch "\.(jpg|png|svg|woff2|mp4)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
