@@ -117,7 +117,7 @@ const AV=[['Super pro et très rapide pour la reproduction de clé de ma voiture
 const G=[['s-golf7','Volkswagen','Golf 7','2.0 TDI 150',150,180,200,320,385,435],['s-golfgti','Volkswagen','Golf 7 GTI','2.0 TSI 230',230,270,300,350,380,430],['s-golfr','Volkswagen','Golf 8 R','2.0 TSI 320',320,390,390,420,510,510],['s-clio','Renault','Clio 4','1.5 dCi 90',90,110,110,220,260,260],['s-megane','Renault','Mégane 4','1.3 TCe 140',140,165,165,240,300,300],['s-308','Peugeot','308','1.6 BlueHDi 120',120,140,140,300,345,345],['s-320d','BMW','320d F30','2.0 d 184',184,225,225,380,445,445],['s-c220','Mercedes','C220 d W205','2.1 d 170',170,215,220,400,495,500]];
 const MP=['Renault','Peugeot','Volkswagen','BMW','Mercedes','Ford','Fiat','Nissan','Opel'];
 const M=['Abarth','Alfa Romeo','Audi','BMW','Citroën','Cupra','Dacia','DS','Fiat','Ford','Honda','Hyundai','Iveco','Jaguar','Jeep','Kia','Lancia','Land Rover','Mazda','Mercedes','Mini','Mitsubishi','Nissan','Opel','Peugeot','Porsche','Renault','Seat','Skoda','Smart','Suzuki','Tesla','Toyota','Volkswagen','Volvo','Autre marque'];
-const N=[['accueil','maison','Accueil'],['voyants','moteur','Voyants'],['devis','plus','Devis'],['travaux','photo','Travaux'],['contact','lieu','Contact']],F=['marque','modele','annee','moteur','ville'];
+const N=[['accueil','maison','Accueil'],['simulateur','compteur','Simulateur'],['devis','plus','Devis'],['voyants','moteur','Voyants'],['contact','lieu','Contact']],F=['marque','modele','annee','moteur','ville'];
 let gi=0;const plage=(a,b)=>a===b?'environ '+a:a+' à '+b;
 const simu=()=>{const g=G[gi],y=$('vt').scrollLeft,[f,m,n,mo,p,p1,p2,c,c1,c2]=g,bar=(t,u,o,a,b,M)=>`<div class="br"><p><span>${t} d’origine</span><span>${o} ${u}</span></p><i style="width:${o/M*100}%"></i><p><span>Après stage 1</span><span>${plage(a,b)} ${u}</span></p><i class="a" style="width:${o/M*100}%" data-w="${b/M*100}"></i></div>`;
 $('vt').innerHTML=G.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===gi}"><img src="${im(q[0]+'.jpg')}" alt="" width="264" height="165">${q[2]}</button>`).join('');$('vt').scrollLeft=y;
@@ -141,15 +141,15 @@ const home=()=>{const n=nom();$('carte-voiture').innerHTML=ic('auto',34)+`<span>
 $('his').hidden=!H.length;$('hl').innerHTML=H.map((h,i)=>`<button data-i="${i}"><span><b>${esc(h.t)}</b><span class="mut sm">${esc(h.v)} · préparée le ${esc(h.d)}</span></span>${ic('fl',22)}</button>`).join('')};
 const msg=()=>{const x=S[s.svc],l=['Bonjour, je vous écris depuis l’application Oise Performance.','',x.t+(s.opt!=null?' : '+x.o[s.opt][0]:''),'Voiture : '+[nom(),v('annee')].filter(Boolean).join(' ')];if(s.voy)l.splice(3,0,'Voyant : '+s.voy);if(v('moteur'))l.push('Moteur : '+v('moteur'));if(v('ville'))l.push('Ville : '+v('ville'));if(v('note'))l.push('',v('note'));return l.join('\n')};
 const recap=()=>{const m=msg();$('d-r').textContent=m;$('wa').href='https://wa.me/'+TEL+'?text='+encodeURIComponent(m);$('sms').href='sms:+'+TEL+'?body='+encodeURIComponent(m)};
-const devis=()=>{const x=S[s.svc];$('d-t').textContent=s.only?'Votre voiture':['Votre besoin','Votre voiture','Votre demande'][s.e-1];$('d-bar').hidden=!!s.only;[...$('d-bar').children].forEach((b,i)=>b.className=i<s.e?'on':'');for(const i of[1,2,3])$('e'+i).hidden=i!==s.e;$('d-n').hidden=s.e===3;$('d-n').textContent=s.only?'Enregistrer':'Continuer';$('err').hidden=true;
+const devis=()=>{const x=S[s.svc];$('d-t').textContent=s.only?'Votre voiture':['Votre besoin','Votre voiture','Votre demande'][s.e-1];$('d-bar').hidden=!!s.only;$('d-b').textContent=s.e===(s.e0||1)&&s.from==='simulateur'?'‹ Retour au simulateur':'‹ Retour';[...$('d-bar').children].forEach((b,i)=>b.className=i<s.e?'on':'');for(const i of[1,2,3])$('e'+i).hidden=i!==s.e;$('d-n').hidden=s.e===3;$('d-n').textContent=s.only?'Enregistrer':'Continuer';$('err').hidden=true;
 $('d-ty').innerHTML=Object.entries(S).map(([k,y])=>`<button data-k="${k}" aria-pressed="${k===s.svc}">${y.c}</button>`).join('');
 $('d-ch').innerHTML=x.o.map((o,i)=>`<button data-i="${i}" aria-pressed="${s.opt===i}">${o[0]}${o[1]?`<b>${o[1]}</b>`:''}</button>`).join('');
-$('d-mq').innerHTML=MP.map(m=>`<button data-m="${m}" aria-pressed="${v('marque')===m}"><img src="${im('m-'+m.toLowerCase()+'.jpg')}" alt="" width="280" height="210">${m}</button>`).join('');recap()};
+$('d-mq').hidden=s.svc!=='cle'||!!s.only;$('d-mq').innerHTML=MP.map(m=>`<button data-m="${m}" aria-pressed="${v('marque')===m}"><img src="${im('m-'+m.toLowerCase()+'.jpg')}" alt="" width="280" height="210">${m}</button>`).join('');recap()};
 const step=e=>{s.e=e;devis();scrollTo(0,0)};
-const go=(svc,opt,voy)=>{s={svc,opt,voy,e:opt==null?1:2,only:0};if(location.hash==='#devis')show();else location.hash='devis'};
-const show=()=>{const h=location.hash.slice(1),x=S[h],k=x?'service':N.some(n=>n[0]===h)||h==='simulateur'?h:'accueil';
+const go=(svc,opt,voy)=>{const from=location.hash.slice(1)||'accueil';s={svc,opt,voy,e:opt==null?1:2,only:0,from,e0:opt==null?1:2};if(location.hash==='#devis')show();else location.hash='devis'};
+const show=()=>{const h=location.hash.slice(1),x=S[h],k=x?'service':N.some(n=>n[0]===h)||h==='travaux'?h:'accueil';
 for(const i of['accueil','voyants','service','simulateur','devis','travaux','contact'])$('v-'+i).hidden=i!==k;
-document.querySelectorAll('#nav a').forEach(a=>a.dataset.k===(x||k==='simulateur'?'accueil':k)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+document.querySelectorAll('#nav a').forEach(a=>a.dataset.k===(x||k==='travaux'?'accueil':k)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 if(x){s.vu=h;$('s-im').style.backgroundImage=`url(${im(x.im)})`;$('s-t').textContent=x.t;$('s-p').textContent=x.p;$('s-l').innerHTML=x.l.map(l=>`<li>${l}</li>`).join('');$('s-x').hidden=!x.pr;$('s-pr').innerHTML=(x.pr||[]).map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('');$('s-n').textContent=x.n||'';$('s-sim').hidden=h!=='reprog'}
 if(k==='accueil')home();if(k==='devis')devis();if(k==='simulateur')simu();if($('dlg').open)$('dlg').close();scrollTo(0,0)};
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
@@ -164,7 +164,7 @@ else if(b.id==='g-go'){const l=L[s.l];$('dlg').close();go(l[4],l[5],l[1])}
 else if(b.closest('#d-ty')){const y=$('d-ty').scrollLeft;s.svc=d.k;s.opt=null;s.voy='';devis();$('d-ty').scrollLeft=y}
 else if(b.closest('#d-ch')){s.opt=+d.i;s.voy='';step(2)}
 else if(b.closest('#d-mq')){$('marque').value=d.m;sauve();devis();$('modele').focus()}
-else if(b.id==='d-b'){if(s.e>1&&!s.only)step(s.e-1);else location.hash=s.only?'accueil':s.svc}
+else if(b.id==='d-b'){if(s.e>(s.e0||1)&&!s.only)step(s.e-1);else location.hash=s.only?'accueil':s.from&&s.from!=='devis'?s.from:s.svc}
 else if(b.id==='d-n'){const er=s.e===1?(s.opt==null&&!s.voy?['Choisissez une ligne.']:0):!v('marque')?['Choisissez la marque.','marque']:!v('modele')?['Écrivez le modèle.','modele']:S[s.svc].m&&!s.only&&!v('moteur')?['Écrivez le moteur, par exemple « 2.0 TDI 150 ».','moteur']:0;if(er){$('err').textContent=er[0];$('err').hidden=false;if(er[1])$(er[1]).focus()}else if(s.only){s.only=0;s.e=1;location.hash='accueil'}else step(s.e+1)}
 else if(b.id==='wa'||b.id==='sms'){recap();const m=msg();if(H[0]?.m!==m){H=[{t:S[s.svc].t,v:nom(),d:new Date().toLocaleDateString('fr-FR',{day:'numeric',month:'long'}),m,k:s.svc,o:s.opt},...H].slice(0,5);put('opm-demandes',H)}}
 else if(b.closest('#hl')){const h=H[d.i];if(S[h.k]){s={svc:h.k,opt:h.o,e:3,only:0};location.hash='devis'}}
