@@ -13,3 +13,7 @@ Header set Cache-Control "public, max-age=604800"
 </FilesMatch>
 </IfModule>
 AddType application/manifest+json .webmanifest
+AddType application/vnd.android.package-archive .apk
+<FilesMatch "\.apk$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
