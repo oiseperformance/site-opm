@@ -1,4 +1,4 @@
-/* ===== CATALOGUE CLÉS AUTO 60 =====
+/* ===== CATALOGUE CLÉ AUTO 60 =====
 PRIX : un prix par type d'article. Remplacer null par le prix, ex. 45.
 Types : S clé simple à puce, T télécommande à lame fixe, P clé pliante, M mains-libres / électronique, C carte.
 VOITURES : 'Modèle|années|types' */

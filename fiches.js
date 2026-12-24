@@ -1,4 +1,4 @@
-/* ===== FICHES TECHNIQUES CLÉS AUTO 60 =====
+/* ===== FICHES TECHNIQUES CLÉ AUTO 60 =====
 Une ligne par famille : [types, modèle (motif), année de début mini, maxi, 'boutons|fréquence|modulation|puce|PCF|lame|pile']
 La première ligne qui correspond est utilisée. Case vide = « À vérifier sur votre clé ».
 Types : S simple, T télécommande lame fixe, P pliante, M électronique, C carte. */
