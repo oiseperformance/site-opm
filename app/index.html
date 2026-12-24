@@ -38,6 +38,7 @@ details{background:var(--pan);border-radius:18px;padding:0 16px;margin-top:30px}
 <a class="urg tap" href="tel:+33622132561"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><path d="M5 3h4l2 5-2.500 1.500a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg><span><b>Clé perdue ? Appelez</b>06 22 13 25 61, à toute heure, 7 j/7</span></a>
 <button class="car tap" id="carte-voiture"></button>
 <div class="hd"><h2>Nos services</h2></div><div class="sv" id="sv"></div>
+<a class="simc tap" href="#simulateur" id="simc"><span><b>Combien de chevaux en plus ?</b>Voyez le gain possible sur votre voiture</span></a>
 <a class="dashlink tap" href="#voyants"><div id="dl"></div><h3>Un voyant s’est allumé ?</h3><p class="mut">Touchez-le, on vous dit ce que c’est.</p></a>
 <div id="his" class="his" hidden><div class="hd"><h2>Vos demandes</h2></div><div id="hl"></div></div>
 <div class="hd"><h2>Nos travaux</h2><a href="#travaux">Tout voir</a></div><div class="sc" id="tr1" tabindex="0" aria-label="Photos de nos travaux"></div>
@@ -58,7 +59,7 @@ dialog{width:100%;max-width:640px;margin:auto auto 0;border:0;border-radius:26px
 .ck{list-style:none;margin:18px 0 0;padding:0}.ck li{position:relative;padding:12px 0 12px 32px;border-bottom:1px solid var(--line)}.ck li::before{content:"";position:absolute;left:4px;top:18px;width:13px;height:7px;border:solid var(--rt);border-width:0 0 3px 3px;transform:rotate(-45deg)}
 .pr{margin:0}.pr div{display:flex;justify-content:space-between;gap:16px;padding:13px 0;border-bottom:1px solid var(--line)}.pr dd{margin:0;flex:none;font-weight:600;text-align:right}.pr dt{color:var(--mut)}
 </style>
-<section id="v-service" hidden><div class="sp" id="s-im"></div><div class="w"><a class="bk" href="#accueil">‹ Accueil</a><h1 id="s-t"></h1><p id="s-p" style="margin-top:10px;font-size:18px"></p><ul class="ck" id="s-l"></ul><div id="s-x"><div class="hd"><h2>Prix TTC</h2></div><dl class="pr" id="s-pr"></dl></div><p class="mut" id="s-n" style="margin-top:16px"></p><a class="btn" id="s-go" style="margin-top:22px">Demander un devis</a></div></section>
+<section id="v-service" hidden><div class="sp" id="s-im"></div><div class="w"><a class="bk" href="#accueil">‹ Accueil</a><h1 id="s-t"></h1><p id="s-p" style="margin-top:10px;font-size:18px"></p><ul class="ck" id="s-l"></ul><div id="s-x"><div class="hd"><h2>Prix TTC</h2></div><dl class="pr" id="s-pr"></dl></div><p class="mut" id="s-n" style="margin-top:16px"></p><a class="btn g" id="s-sim" href="#simulateur" style="margin-top:22px">Voir les gains par voiture</a><a class="btn" id="s-go" style="margin-top:22px">Demander un devis</a></div></section>
 <style>
 .bar{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0 18px}.bar i{height:6px;border-radius:9px;background:var(--pan2)}.bar i.on{background:var(--red)}
 .ch{display:grid;gap:9px;margin-top:16px}.ch button{display:flex;align-items:center;gap:12px;min-height:58px;padding:9px 16px;background:var(--pan);border:2px solid var(--pan);border-radius:14px;text-align:left}.ch button b{margin-left:auto;white-space:nowrap}.ch button[aria-pressed=true],.mq button[aria-pressed=true]{border-color:var(--red)}.ch button[aria-pressed=true]{background:#2c1318}
@@ -72,6 +73,13 @@ dialog{width:100%;max-width:640px;margin:auto auto 0;border:0;border-radius:26px
 <div id="e2" hidden><div class="mq" id="d-mq"></div><div class="two"><label class="f l" for="marque">Marque<select id="marque"></select></label><label class="f" for="modele">Modèle<input id="modele" placeholder="Clio 4" autocomplete="off"></label><label class="f" for="annee">Année<input id="annee" inputmode="numeric" maxlength="4" placeholder="2016" autocomplete="off"></label><label class="f l" for="moteur">Moteur<input id="moteur" placeholder="1.5 dCi 90" autocomplete="off"></label></div></div>
 <div id="e3" hidden><div class="two" style="margin-top:0"><label class="f l" for="ville">Votre ville<input id="ville" autocomplete="address-level2"></label><label class="f l" for="note">Un détail à ajouter ?<textarea id="note" placeholder="Depuis quand, message affiché, numéro de la pièce…"></textarea></label></div><h3 style="margin-top:22px">Votre message</h3><div class="rec" id="d-r"></div><div class="st"><a class="btn wa" id="wa">Envoyer sur WhatsApp</a><a class="btn g" id="sms">Envoyer par SMS</a></div><p class="mut sm" style="margin-top:12px">Le message s’ouvre déjà écrit. Sur WhatsApp, vous pouvez y ajouter une photo.</p></div>
 <p class="err" id="err" role="alert" hidden></p><button class="btn" id="d-n" style="margin-top:20px">Continuer</button></div></section>
+<style>
+.simc{display:block;position:relative;overflow:hidden;border-radius:18px;margin-top:12px;aspect-ratio:16/9;background:var(--pan) center/cover}.simc::before{content:"";position:absolute;inset:0;background:linear-gradient(#0a0b0e00 20%,#0a0b0ef5 85%)}.simc span{position:absolute;inset:auto 14px 14px}.simc b{display:block;font:700 27px/1.05 BarlowS,Arial,sans-serif}
+.vt button{width:132px;border:2px solid var(--line);background:var(--pan);border-radius:14px;padding:0 0 9px;overflow:hidden;font-weight:600;font-size:15px;line-height:1.2}.vt button[aria-pressed=true]{border-color:var(--red)}.vt img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block;margin-bottom:8px}
+.big{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:20px;display:block;margin-top:16px}.gain{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin:14px 0 4px}.gain b{font:700 58px/1 BarlowS,Arial,sans-serif;color:var(--rt)}.gain span{font-size:19px;font-weight:600}
+.br{margin-top:20px}.br p{display:flex;justify-content:space-between;gap:10px;font-weight:600;margin-bottom:6px}.br i{display:block;height:20px;border-radius:7px;background:#626a78;margin-bottom:12px;transition:width .7s cubic-bezier(.2,.8,.2,1)}.br i.a{background:linear-gradient(90deg,#a80a14,#ff2f3b)}
+</style>
+<section id="v-simulateur" hidden><div class="w" style="padding-top:14px"><h1>Combien de chevaux en plus ?</h1><p class="mut" style="margin:8px 0 16px">Choisissez une voiture proche de la vôtre.</p><div class="sc vt" id="vt"></div><div id="sim" aria-live="polite"></div><a class="btn" id="sim-go" href="#devis" style="margin-top:22px">Demander pour ma voiture</a><p class="mut sm" style="margin-top:16px">Ordre d’idée pour un stage 1, d’après les gains annoncés par des préparateurs. Ce n’est pas un résultat garanti : le chiffre exact dépend du moteur et de son état, contrôlés avant de commencer. Une hausse de puissance se déclare à votre assureur.</p></div></section>
 <style>.gal{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px;margin-top:18px}.gal .pho{width:auto}.pho span{display:block;color:var(--mut);font-size:15px;line-height:1.3}</style>
 <section id="v-travaux" hidden><div class="w" style="padding-top:14px"><h1>Nos vrais travaux</h1><p class="mut" style="margin-top:8px">Photos et vidéos prises à l’atelier et chez nos clients.</p><div class="gal" id="gal"></div><a class="btn g" style="margin-top:26px" href="https://www.instagram.com/oise_performance_motorsport/">Suivre l’atelier sur Instagram</a></div></section>
 <section id="v-contact" hidden><div class="w" style="padding-top:14px"><h1>Oise Performance Motorsport</h1><p style="margin-top:10px;font-size:18px">7 rue de Roye, Parc d’activité de la Clairière, 60280 Clairoix. À côté de Compiègne.</p>
@@ -105,16 +113,23 @@ const L=[
 ['compteur','Compteur éteint','L’afficheur ou l’alimentation du compteur est en panne.','Évitez de rouler : sans vitesse ni voyants, vous ne verriez pas une alerte importante.','compteur',0,1]];
 const T=[['iveco','Clés Iveco','Taillées sur notre machine',1],['r-clio','Renault Clio','Carte de démarrage'],['r-expert','Peugeot Expert','Clé pliante'],['v-ecu-p','Calculateur moteur','Ouvert et débloqué'],['r-ranger','Ford Ranger','Clé pliante'],['module-v','Module BMW','Réparé à l’air chaud',1],['r-scenic','Renault Scénic','Carte de démarrage'],['v-puce','Lecture du processeur','Directement sur la carte'],['v-camion','Poids lourd','Ordinateur branché au moteur'],['v-telesco','New Holland LM7.35','Engin télescopique']];
 const AV=[['Super pro et très rapide pour la reproduction de clé de ma voiture à Compiègne. La clé a été taillée et programmée sur place en quelques minutes, ça fonctionne parfaitement. Je recommande !','Elali S.'],['Le garage a réussi le dépannage de ma Chrysler 300c en panne depuis 6 mois. 3 autres garages n’avait pas trouvé la panne électronique. J’ai récupéré ma voiture en 24 heures.','Bernard T.'],['Un grand merci à Yassine qui a réalisé ma carte, car mon véhicule ne la reconnaissait plus. Intervention rapide, efficace et professionnelle. Tout fonctionne parfaitement maintenant.','Georgina P.']];
+// Origine : chiffres constructeur. Après : gains stage 1 publiés par des préparateurs, arrondis à 5. À remplacer par les mesures de l'atelier.
+const G=[['s-golf7','Volkswagen','Golf 7','2.0 TDI 150',150,180,200,320,385,435],['s-golfgti','Volkswagen','Golf 7 GTI','2.0 TSI 230',230,270,300,350,380,430],['s-golfr','Volkswagen','Golf 8 R','2.0 TSI 320',320,390,390,420,510,510],['s-clio','Renault','Clio 4','1.5 dCi 90',90,110,110,220,260,260],['s-megane','Renault','Mégane 4','1.3 TCe 140',140,165,165,240,300,300],['s-308','Peugeot','308','1.6 BlueHDi 120',120,140,140,300,345,345],['s-320d','BMW','320d F30','2.0 d 184',184,225,225,380,445,445],['s-c220','Mercedes','C220 d W205','2.1 d 170',170,215,220,400,495,500]];
 const MP=['Renault','Peugeot','Volkswagen','BMW','Mercedes','Ford','Fiat','Nissan','Opel'];
 const M=['Abarth','Alfa Romeo','Audi','BMW','Citroën','Cupra','Dacia','DS','Fiat','Ford','Honda','Hyundai','Iveco','Jaguar','Jeep','Kia','Lancia','Land Rover','Mazda','Mercedes','Mini','Mitsubishi','Nissan','Opel','Peugeot','Porsche','Renault','Seat','Skoda','Smart','Suzuki','Tesla','Toyota','Volkswagen','Volvo','Autre marque'];
 const N=[['accueil','maison','Accueil'],['voyants','moteur','Voyants'],['devis','plus','Devis'],['travaux','photo','Travaux'],['contact','lieu','Contact']],F=['marque','modele','annee','moteur','ville'];
+let gi=0;const plage=(a,b)=>a===b?'environ '+a:a+' à '+b;
+const simu=()=>{const g=G[gi],y=$('vt').scrollLeft,[f,m,n,mo,p,p1,p2,c,c1,c2]=g,bar=(t,u,o,a,b,M)=>`<div class="br"><p><span>${t} d’origine</span><span>${o} ${u}</span></p><i style="width:${o/M*100}%"></i><p><span>Après stage 1</span><span>${plage(a,b)} ${u}</span></p><i class="a" style="width:${o/M*100}%" data-w="${b/M*100}"></i></div>`;
+$('vt').innerHTML=G.map((q,i)=>`<button data-i="${i}" aria-pressed="${i===gi}"><img src="${im(q[0]+'.jpg')}" alt="" width="264" height="165">${q[2]}</button>`).join('');$('vt').scrollLeft=y;
+$('sim').innerHTML=`<img class="big" src="${im(f+'.jpg')}" alt="${m} ${n}" width="960" height="540"><div class="gain"><b>+${p1===p2?Math.round((p1-p)/5)*5:p1-p+' à '+(p2-p)} ch</b><span>${m} ${n}, ${mo}</span></div>`+bar('Puissance','ch',p,p1,p2,p2*1.02)+bar('Couple','Nm',c,c1,c2,c2*1.02);
+requestAnimationFrame(()=>requestAnimationFrame(()=>document.querySelectorAll('#sim .a').forEach(e=>e.style.width=e.dataset.w+'%')))};
 let s={svc:'cle',opt:null,e:1,only:0},H=[];
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))||d}catch(e){return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
 $('marque').innerHTML='<option value="">Choisir</option>'+M.map(m=>`<option>${m}</option>`).join('');
 const cv=get('opm-voiture',{});F.forEach(i=>{if(typeof cv[i]==='string')$(i).value=cv[i]});const h0=get('opm-demandes',[]);if(Array.isArray(h0))H=h0;
 const v=i=>$(i).value.trim(),nom=()=>[v('marque'),v('modele')].filter(Boolean).join(' ');
 $('sv').innerHTML=Object.entries(S).map(([k,x])=>`<a class="tap" href="#${k}" style="background-image:url(${im(x.im)})"><span>${x.c==='Clé'?'Clé perdue, double de clé':x.c}<small>${x.sub}</small></span></a>`).join('');
-$('dl').innerHTML=L.map(l=>ic(l[0],32)).join('');
+$('simc').style.backgroundImage=`url(${im('s-golfr.jpg')})`;$('dl').innerHTML=L.map(l=>ic(l[0],32)).join('');
 const pho=t=>`<div class="pho">${t[3]?`<video controls muted playsinline preload="none" poster="${im(t[0]+'.jpg')}" src="${im(t[0]+'.mp4')}"></video>`:`<img src="${im(t[0]+'.jpg')}" alt="" width="480" height="600">`}<b>${t[1]}</b><span>${t[2]}</span></div>`;
 $('gal').innerHTML=T.map(pho).join('');$('tr1').innerHTML=T.filter(t=>!t[3]).slice(0,5).map(pho).join('');
 $('avis').innerHTML=AV.map(a=>`<figure class="av"><div class="stars" role="img" aria-label="5 étoiles sur 5">★★★★★</div><blockquote>${a[0]}</blockquote><figcaption>${a[1]}</figcaption></figure>`).join('');
@@ -132,16 +147,18 @@ $('d-ch').innerHTML=x.o.map((o,i)=>`<button data-i="${i}" aria-pressed="${s.opt=
 $('d-mq').innerHTML=MP.map(m=>`<button data-m="${m}" aria-pressed="${v('marque')===m}"><img src="${im('m-'+m.toLowerCase()+'.jpg')}" alt="" width="280" height="210">${m}</button>`).join('');recap()};
 const step=e=>{s.e=e;devis();scrollTo(0,0)};
 const go=(svc,opt,voy)=>{s={svc,opt,voy,e:opt==null?1:2,only:0};if(location.hash==='#devis')show();else location.hash='devis'};
-const show=()=>{const h=location.hash.slice(1),x=S[h],k=x?'service':N.some(n=>n[0]===h)?h:'accueil';
-for(const i of['accueil','voyants','service','devis','travaux','contact'])$('v-'+i).hidden=i!==k;
-document.querySelectorAll('#nav a').forEach(a=>a.dataset.k===(x?'accueil':k)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
-if(x){s.vu=h;$('s-im').style.backgroundImage=`url(${im(x.im)})`;$('s-t').textContent=x.t;$('s-p').textContent=x.p;$('s-l').innerHTML=x.l.map(l=>`<li>${l}</li>`).join('');$('s-x').hidden=!x.pr;$('s-pr').innerHTML=(x.pr||[]).map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('');$('s-n').textContent=x.n||''}
-if(k==='accueil')home();if(k==='devis')devis();if($('dlg').open)$('dlg').close();scrollTo(0,0)};
+const show=()=>{const h=location.hash.slice(1),x=S[h],k=x?'service':N.some(n=>n[0]===h)||h==='simulateur'?h:'accueil';
+for(const i of['accueil','voyants','service','simulateur','devis','travaux','contact'])$('v-'+i).hidden=i!==k;
+document.querySelectorAll('#nav a').forEach(a=>a.dataset.k===(x||k==='simulateur'?'accueil':k)?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+if(x){s.vu=h;$('s-im').style.backgroundImage=`url(${im(x.im)})`;$('s-t').textContent=x.t;$('s-p').textContent=x.p;$('s-l').innerHTML=x.l.map(l=>`<li>${l}</li>`).join('');$('s-x').hidden=!x.pr;$('s-pr').innerHTML=(x.pr||[]).map(p=>`<div><dt>${p[0]}</dt><dd>${p[1]}</dd></div>`).join('');$('s-n').textContent=x.n||'';$('s-sim').hidden=h!=='reprog'}
+if(k==='accueil')home();if(k==='devis')devis();if(k==='simulateur')simu();if($('dlg').open)$('dlg').close();scrollTo(0,0)};
 document.addEventListener('click',e=>{const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
 if(b.id==='carte-voiture'){s={...s,e:2,only:1};location.hash='devis'}
 else if(b.id==='s-go'){e.preventDefault();go(s.vu,null)}
 else if(b.closest('#nav')&&d.k==='devis'){e.preventDefault();s.only?go(s.svc,null):(location.hash='devis')}
 else if(b.closest('#lamps')){const l=L[d.i];$('g-i').innerHTML=`<span class="lamp${l[6]?' r':''}">${ic(l[0],54)}</span>`;$('g-t').textContent=l[1];$('g-p').textContent=l[2];$('g-q').textContent=l[3];s.l=+d.i;$('dlg').showModal()}
+else if(b.closest('#vt')){gi=+d.i;simu()}
+else if(b.id==='sim-go'){e.preventDefault();const g=G[gi];if(!v('marque')){$('marque').value=g[1];$('modele').value=g[2];$('moteur').value=g[3];sauve()}go('reprog',0)}
 else if(b.id==='g-x')$('dlg').close();
 else if(b.id==='g-go'){const l=L[s.l];$('dlg').close();go(l[4],l[5],l[1])}
 else if(b.closest('#d-ty')){const y=$('d-ty').scrollLeft;s.svc=d.k;s.opt=null;s.voy='';devis();$('d-ty').scrollLeft=y}
