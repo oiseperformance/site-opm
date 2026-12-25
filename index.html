@@ -151,8 +151,9 @@ function liste(r){const ms=M.filter(m=>P.some(p=>p.m===m&&(r==='boutique'||p.r==
  $('fl').hidden=!ms.length;$('lt').hidden=r==='cartes';const ts=[...new Set(P.filter(p=>p.ty&&(r==='boutique'||p.r===r)).map(p=>p.ty))];if(!ts.includes(S.ft))S.ft='';
  $('ft').innerHTML='<option value="">Tous les types</option>'+Object.keys(TY).filter(t=>ts.includes(t)).map(t=>`<option value="${t}">${r==='coques'?CQ[t][0]:TY[t][0]}</option>`).join('');$('ft').value=S.ft;
  $('fm').innerHTML='<option value="">Toutes les marques</option>'+ms.map(m=>`<option>${m}</option>`).join('');$('fm').value=S.fm;mods('fo',S.fm,S.fo);
- const c=sa(S.ch).split(/[^a-z0-9.]+/).filter(Boolean),l=P.filter(p=>(r==='boutique'||p.r===r)&&(!S.ft||p.ty===S.ft)&&(!S.fm||p.m===S.fm)&&(!S.fo||p.v===S.fo)&&c.every(x=>(p.s??=' '+sa(p.n+' '+R[p.r]+' '+(p.r==='coques'?'':(p.f.pu||'')+' '+(p.f.pcf||''))+' '+(p.f.la||'')+' '+p.ref).replace(/[^a-z0-9.]+/g,' ')).includes(' '+x)));
- if(r!=='puces')l.sort((a,b)=>!S.fm&&!c.length&&(TOP.indexOf(b.m)>=0)-(TOP.indexOf(a.m)>=0)||!!a.ex-!!b.ex);
+ const c=sa(S.ch).split(/[^a-z0-9.]+/).filter(Boolean);let l=P.filter(p=>(r==='boutique'||p.r===r)&&(!S.ft||p.ty===S.ft)&&(!S.fm||p.m===S.fm)&&(!S.fo||p.v===S.fo)&&c.every(x=>(p.s??=' '+sa(p.n+' '+R[p.r]+' '+(p.r==='coques'?'':(p.f.pu||'')+' '+(p.f.pcf||''))+' '+(p.f.la||'')+' '+p.ref).replace(/[^a-z0-9.]+/g,' ')).includes(' '+x)));
+ const rg=new Map(l.map(p=>{const n=' '+sa(p.n).replace(/[^a-z0-9.]+/g,' ')+' ';return[p,c.every(x=>n.includes(' '+x+' '))?0:c.every(x=>n.includes(' '+x))?1:2]}));if(c.length>1&&l.some(p=>rg.get(p)<2))l=l.filter(p=>rg.get(p)<2);
+ if(r!=='puces')l.sort((a,b)=>rg.get(a)-rg.get(b)||!S.fm&&!c.length&&(TOP.indexOf(b.m)>=0)-(TOP.indexOf(a.m)>=0)||!!a.ex-!!b.ex);
  $('ti').textContent=S.ch?'« '+S.ch+' »':R[r]+(S.fm?' '+S.fm:'');$('plus').hidden=l.length<=max;$('nr').textContent=nf(l.length,'article','articles');$('li').innerHTML=l.slice(0,max).map(carte).join('');$('ri').hidden=l.length>0}
 const fil=l=>l.map(([t,h])=>h?`<a href="#${h}">${t}</a><span aria-hidden="true">/</span>`:`<span>${t}</span>`).join('');
 function marque(m,x){$('mf').innerHTML=fil(x?[['Marques','marques'],[m,'m-'+slug(m)],[x.mo]]:[['Marques','marques'],[m]]);
@@ -204,7 +205,7 @@ const bon=()=>{const l=lig(),v=auto(l),a=S.mode!=='m3',x=[[v&&!S.marque,'marque2
 if(!x)return true;const c=$(x[1]),q=c.closest('label');(x[1]==='cp'?$('ville').closest('label'):q).after($('err'));$('err').textContent=x[2];c.focus({preventScroll:true});q.scrollIntoView({block:'center'});return false};
 for(const i of['wa','sms','mail'])$(i).addEventListener('click',e=>{if(!bon())e.preventDefault()});
 $('cop').addEventListener('click',()=>{if(bon())navigator.clipboard.writeText(msg()).then(()=>dit('Demande copiée'),()=>dit('Copie refusée par le navigateur'))});
-addEventListener('hashchange',()=>vue(true));
+addEventListener('hashchange',()=>{if(S.ch&&R[page()]&&page()!=='boutique'){S.ch='';$('cher').value=''}vue(true)});
 const go=d=>{if(d&&d.q)S={...S,...d};champs();panier();vue()};const h=window.claude?.hot;h?.snapshot?.(()=>S);h?.ready?h.ready(go):go(h?.data);
 }
 </script></body></html>
