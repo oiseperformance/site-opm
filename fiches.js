@@ -90,6 +90,37 @@ Porsche:[['M','^(Cayenne|Panamera|Macan)$',2009,2017,PO],['P','^Cayenne$',2002,2
 };
 K.Toyota.push(['T','^Aygo$',2005,2005,C107+'89071-0H010'],['M','^Aygo$',2014,2014,C108]);
 K['Citroën']=[['T','^C1$',2005,2005,C107+'6554JZ ou 1608508180'],['S','^C1$',2005,2005,'|||ID4D-70||VA2|'],['M','^C1$',2014,2014,C108],['M','^C4 Aircross$',2012,2012,K.Peugeot[0][4]]];
+// Relevé Key First du 25/12/2026 (19 h) : BMW, Volkswagen, Seat, Skoda, Opel, Chevrolet, Ford, Mini, Smart, Volvo, Land Rover, Fiat, Lancia.
+{const LU=`868 ou ${F}, à lire sur la clé`,CAS=`3|${LU}|FSK|ID46|PCF7942 ou PCF7944 (CAS2)>2008>PCF7945 ou PCF7953 (CAS3)|HU92|CR2450>2008>CR2450 ou rechargeable`,CA3=`3|${LU}|FSK|ID46|PCF7945 ou PCF7953 (CAS3)|HU92|CR2450 ou rechargeable`,
+BF=`3 ou 4|${F} (868 sur certaines versions)|FSK|ID49 (Hitag Pro)|PCF7953P ou PCF7945P|HU100R|CR2450`,BK=`3 ou 4|${F} (868 sur certaines versions)|FSK|ID49 (Hitag Pro)|PCF7945P ou PCF7953P|HU100R|CR2032`,BG=`3 ou 4|${F}|FSK|ID49 (Hitag Pro)|NCF2951|HU100R|CR2032|N5F-ID21A (code FCC, 2016 à 2021)`,
+BE=`3|${F} (868 sur certaines versions)|ASK|ID44|PCF7935|HU92|Rechargeable, intégrée`,BE5=BE.replace('|HU92|','|HU58>2002>HU92 ou HU58|'),
+V=r=>`3|${F}|ASK|ID48||HU66|CR2032|`+r,VQ=(r,l='HU66 ou HU162T')=>`3|${F}|ASK|ID48 MQB (Megamos AES)||${l}|CR2032|`+r,VX=r=>`3|${F}||||HU162T|CR2032|`+(r||''),G='1K0959753G',A5='5K0837202AD',N='1K0959753N',H='7N5837202H',
+OP=(b,p,r)=>`${b}|${F}|ASK|ID46|${p}|HU100|CR2032|${r}`,OJ='13574868 ou 5WK50079',OE='13404602',OH='95528951, 13387370 ou 39178494',
+FP=`3|${F}|ASK|ID4D-63 (80 bits)||HU101|CR2032|5WK50165, 5WK50166 ou AB39-15K601-DA`,FT=`3|${F}|ASK|ID4D-60 ou ID4D-63 selon année||FO21|CR2032|1233203 ou 1699827`,FN=`3|${F}|FSK|ID47 (Hitag Pro)|PCF7945P|HU101|CR2032|2105677 ou DS7T-15K601-B`,FK=`3|${F}|FSK|ID47 (Hitag Pro)|NCF2951|HU101|CR2032|2514052, 2378345 ou K1BT-15K601`,
+VO=`5 ou 6|${F} (868 sur certaines versions)|FSK|ID46|PCF7945 ou PCF7953|HU101|CR2430|30659498 (KR55WK49264)`,LR='LR027451, LR060128 ou LR066836',FI=`3|${F}|ASK|ID46|PCF7946|SIP22|CR2032|7176584 ou 7176585`;
+const N2={
+BMW:[['T','E46|E53|E83|E85|Z8',1998,2003,BE],['T','E39|E38',1995,1995,BE5],['M','E8[17]|E90|E60|E63',2003,2005,CAS],['M','E84|E70|E71|E89',2006,2009,CA3],
+ ['M','F07',2009,2009,BF],['M','\\((F10)\\)',2010,2010,BF+'|9226937-02 (2010 à 2012)'],['M','\\(F(01|06|12)\\)',2008,2012,BF+'|9226937-02 (jusqu’en 2012)'],['M','\\(F(20|22|25|26|30|32|34|36|80|82|87)\\)',2010,2015,BF],
+ ['M','\\(F1[56]\\)',2013,2014,BK+'|>2015>9367398-01'],['M','\\(F(39|40|44|45|46|48|90)\\)',2014,2019,BK],['M','\\(G(01|02|05|06|07|08|11|15|16|20|29|30|32)\\)',2015,2020,BG]],
+Volkswagen:[['P','^(Golf 5|Jetta)$',2003,2005,V(G)],['P','^Golf 6$',2008,2008,V('>2011>'+A5)],['P','^Tiguan$',2007,2007,V(G+' (2007 à 2009)>2011>'+A5)],['P','^Touran$',2003,2003,V(G+'>2011>'+A5)],
+ ['P','^(Eos|Golf Plus|Scirocco|Transporter T5)$',2003,2010,V('>2011>'+A5)],['P','^(Caddy|Sharan)$',2004,2010,V('>2011>'+A5+' (jusqu’en 2016)')],['P','^(Beetle / Coccinelle|Golf Cabriolet)$',2011,2011,V(A5)],['P','^Jetta$',2011,2011,V('>2012>'+A5)],
+ ['P','^Polo$',2009,2009,V('>2011>'+A5+'>2015>5G0959752BA').replace('|ID48|','|ID48>2015>ID48 MQB (Megamos AES)|').replace('|HU66|','|HU66>2015>HU66 ou HU162T|')],
+ ['P','^(Golf 7|Tiguan|e-Golf|Golf Sportsvan)$',2012,2016,VQ('5G0959752BA')],['M','^(Golf 7|e-Golf|Golf Sportsvan|Tiguan)$',2012,2016,VQ('5G0959752BC, 5G0959753AD ou 5G6959752BF')],['P','^(T-Roc|Polo|T-Cross|Touran)$',2015,2019,VQ('5G0959752BA (jusqu’en 2020)')],['M','^T-Roc$',2017,2017,VQ('5G6959752AG, 5G6959752BL ou 5G6959752CJ (2017 à 2020)','HU162T')],
+ ['PM','^T-Cross$',2024,2099,VX()],['M','^Golf 8$',2019,2019,VX('5H0959753M')],['PM','^(ID\\.|Golf 8|Caddy|Multivan T7|Transporter T7|Passat|Tiguan|Tayron|Taigo)',2019,2099,VX()]],
+Seat:[['P','^(Altea|Altea XL.*)$',2004,2006,V('>2009>'+N+'>2010>'+H)],['P','^Leon$',2005,2005,V('>2009>'+N+'>2010>'+N+' ou '+H)],['P','^Toledo$',2004,2004,V('>2009>'+N)],['P','^Ibiza$',2008,2008,V(N+'>2010>'+H)],['P','^Alhambra$',2010,2010,V(H)],['PM','^Leon$',2020,2020,VX()]],
+Skoda:[['P','^Octavia$',2004,2004,V('>2009>'+N)],['P','^Superb$',2008,2008,V(N+'>2010>')],['P','^Yeti$',2009,2009,V(N+'>2010>')],['PM','^(Octavia|Enyaq.*|Elroq|Kodiaq|Superb)$',2020,2099,VX()]],
+Opel:[['TP','^Corsa D$',2006,2006,OP(2,'PCF7941','93189840 ou 95507074')],['TP','^Astra H$',2004,2004,OP(2,'PCF7941 ou PCF7946',OH)],['TP','^Zafira B$',2005,2005,OP(2,'PCF7941 ou PCF7946',OH)],['TP','^(Vectra C|Signum)$',2002,2003,OP(2,'PCF7946','').replace('|HU100|','|HU43 ou HU100>2006>HU100|')],
+ ['P','^(Astra J|Cascada|Karl)$',2009,2015,OP('2 ou 3','PCF7937E',OJ)],['P','^Insignia A$',2008,2008,OP('2 ou 3','PCF7937E',OJ+'>2016>')],['P','^(Adam|Corsa E|Mokka|Zafira Tourer)$',2011,2014,OP(2,'PCF7937E',OE)]],
+Chevrolet:[['P','^(Cruze|Orlando)$',2009,2011,OP('2 ou 3','PCF7937E',OJ)],['P','^Aveo$',2011,2011,OP(2,'PCF7937E',OE)]],
+Ford:[['T','.',1998,2006,FT],['P','^(Focus|Fiesta|Mondeo|S-Max|Galaxy|Kuga|Ranger|B-Max|EcoSport|Tourneo / Transit Courier)$',2004,2010,FP],['P','^(Ranger|B-Max|EcoSport|Tourneo / Transit Courier)$',2011,2014,FP],['P','^C-Max$',2003,2003,FP],['P','^C-Max$',2010,2010,`3|${F}|FSK>2016>|ID4D-63 (80 bits)||HU101|CR2032|5WK49986 ou AM5T-15K601-AF>2016>`],['P','^Tourneo / Transit Connect$',2013,2013,`3|${F}|FSK|ID4D-63 (80 bits)||HU101|CR2032|5WK49986 ou AM5T-15K601-AF`],['P','^Focus$',2011,2011,`3|${F}||ID4D-63 (80 bits)||HU101|CR2032`],
+ ['P','^(Fiesta|Galaxy|Focus|Ka\\+)$',2015,2018,FN],['M','^(Fiesta|Focus|Kuga|Puma)$',2017,2019,FK],['M','^C-Max$',2010,2010,FO.replace('|FSK|','|FSK>2016>|').replace('ID4D-63 (80 bits)','ID4D-63 (80 bits)>2016>ID47 (Hitag Pro)').replace('48801','48801>2016>')]],
+Mini:[['M','R5[5-9]|R61|^Countryman$',2006,2012,`3|${LU}|FSK|ID46|PCF7945|HU92|CR2032|KEYR5602 (code FCC, 2007 à 2014)`],['M','^Clubman$',2007,2007,`3|${LU}>2015>434 MHz|FSK|ID46>2015>ID49 (Hitag Pro)|PCF7945>2015>PCF7953P|HU92>2015>HU100R|CR2032|KEYR5602 (code FCC)>2015>`]],
+Smart:[['T','451',2007,2007,`3|${F}|FSK|ID46|PCF7941A|VA2|CR2016`],['T','^(Fortwo \\(450\\)|Roadster)$',1998,2003,`3|${F}|ASK|Sans transpondeur séparé|||CR1625 ou CR2016|Q0008588V003C22A00 (depuis 2003)`],['T','^Forfour$',2004,2004,`2|${F}|FSK|ID46|PCF7941A||CR2016|MN901621`]],
+Volvo:[['M','^(S80 / V70|V70|XC70|S60 / V60|V40 Cross Country)$',2007,2012,VO]],
+'Land Rover':[['M','^Freelander 2$',2006,2006,`5|${F}|ASK>2013>|ID46|PCF7945 ou PCF7953|HU101|CR2032|LR013005>2013>`],['M','^(Range Rover Sport|Range Rover)$',2002,2005,`5|${F}|>2010>FSK|ID46>2010>ID49 (Hitag Pro)|>2010>PCF7953P|HU92 ou HU101>2010>HU101|CR2032|>2010>${LR}`],['M','^Range Rover( Evoque| Sport)?$',2011,2013,`5|${F}|FSK|ID49 (Hitag Pro)|PCF7953P|HU101|CR2032|${LR}`]],
+Fiat:[['P','^(Panda|Doblo|Fiorino|Qubo)$',2007,2012,FI],['P','^Grande Punto / Punto Evo$',2005,2005,FI]],
+Lancia:[['P','^Ypsilon$',2011,2011,FI]]};
+for(const m in N2)K[m]=[...N2[m],...(K[m]||[])]}
 for(const m in K)L[m]=[...K[m],...L[m]];
 const lit=(m,mo,a,t)=>{for(const [ty,re,y0,y1,s] of L[m]||[])if(ty.includes(t)&&a>=y0&&a<=y1&&new RegExp(re).test(mo)){const [b,f,mod,pu,pcf,la,pi,r]=s.split('|').map(x=>x.trim());return{b,f,mod,pu,pcf,la,pi,r}}return{}};
 // Une clé par période : [{an, f}] ; une seule entrée si rien ne change en cours de série.
