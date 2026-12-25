@@ -16,7 +16,7 @@ main>section{animation:in .28s ease-out}@keyframes in{from{opacity:.2;transform:
 .sc{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-16px;padding:0 16px 6px;scroll-padding-inline:16px;scrollbar-width:none}.sc::-webkit-scrollbar{display:none}.sc>*{flex:none;scroll-snap-align:start}
 .hd{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:34px 0 14px}.hd a{color:var(--rt);font-weight:600;min-height:32px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style><link rel="stylesheet" href="simu.css?v=3"></head><body>
+</style><link rel="stylesheet" href="simu.css?v=4"></head><body>
 <style>
 header{position:sticky;top:0;z-index:4;background:#fff;border-bottom:1px solid var(--line)}header .w{display:flex;align-items:center;justify-content:space-between;min-height:62px;gap:12px}header img{height:36px;display:block}
 #etat{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--bg)}#etat::before{content:"";width:9px;height:9px;border-radius:50%;background:#d97a00}#etat.on::before{background:#159a4c}
@@ -93,7 +93,7 @@ nav{position:fixed;inset:auto 0 0;z-index:5;background:#fff;border-top:1px solid
 </style>
 <nav aria-label="Menu"><div id="nav"></div></nav>
 <dialog id="dlg" aria-labelledby="g-t"><div id="g-i"></div><h2 id="g-t"></h2><p id="g-p"></p><h3>Que faire ?</h3><p id="g-q"></p><button class="btn" id="g-go">Demander un devis</button><button class="btn g" id="g-x">Fermer</button></dialog>
-<script src="gains.js?v=3"></script><script src="simu.js?v=3"></script><script>{
+<script src="gains.js?v=4"></script><script src="simu.js?v=4"></script><script>{
 const $=i=>document.getElementById(i),TEL='33622132561',im=n=>(window.IMG||{})[n]||'img/'+n,esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
 const P={moteur:'M8 8h6l2 2h1v2h2v-2h2v8h-2v-2h-2v2H9l-2-2H5v-3H3m2 0v-3h2zM11 8V5M8 5h6',adblue:'M12 2.500c3 3.500 4.500 6 4.500 8a4.500 4.500 0 0 1-9 0c0-2 1.500-4.500 4.500-8zM3 20.500c1.500-1.500 3-1.500 4.500 0s3 1.500 4.500 0 3-1.500 4.500 0 3 1.500 4.500 0',fap:'M7 7h10l2 2v6l-2 2H7l-2-2V9zM1.500 12H5M19 12h3.500M9 10.500h.01M12 10.500h.01M15 10.500h.01M9 13.500h.01M12 13.500h.01M15 13.500h.01',airbag:'M7.500 6.500a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM5 10l1.500 7H12l2.500 5M7.500 12.500H11M16.500 13a3.500 3.500 0 1 0 0-7 3.500 3.500 0 0 0 0 7z',cle:'M7 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 12h11v3.500M17.500 12v3M7 12h.01',compteur:'M3.500 18a9.500 9.500 0 1 1 17 0M12 14l4.500-5.500M12 14h.01M6 13h1M12 7v1',maison:'M3 11 12 4l9 7v9h-6v-6H9v6H3z',plus:'M12 5v14M5 12h14',photo:'M4 5h16v14H4zM4 16l5-5 4 4 2-2 5 4M15.500 9h.01',lieu:'M12 21s7-6.500 7-12a7 7 0 0 0-14 0c0 5.500 7 12 7 12zM12 11.500a2.500 2.500 0 1 0 0-5 2.500 2.500 0 0 0 0 5z',auto:'M3 16v-3.500l2-1L7 7h10l2 4.500 2 1V16zM5 16v2.500M19 16v2.500M6.500 13.500h1M16.500 13.500h1',fl:'m9 5 7 7-7 7'};
 const ic=(n,s=26)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><path d="${P[n]}"/></svg>`;
