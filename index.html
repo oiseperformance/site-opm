@@ -91,11 +91,15 @@ const CQ={T:['Coque de clé à télécommande','coque-renault'],P:['Coque de cl�
 // Une photo ne sert que pour la marque et les années où la clé a vraiment cette forme.
 // [types, marques, motif du modèle, début mini, maxi, photo]. Pour ajouter une photo : une ligne ici + le fichier dans img/.
 const PH=[
+['M','Audi','^(A4|A5|A5 Cabriolet|Q5)$',2007,2009,'audi-m'],['M','Volkswagen','^(Passat|Passat CC)$',2005,2008,'vw-passat'],['M','Volkswagen','^(Golf 8|ID\\.[345])$',2019,2021,'golf8'],
+['P','Opel','^(Astra J|Corsa E|Insignia A|Mokka|Adam|Cascada|Karl|Meriva B|Zafira Tourer)$',2008,2015,'opel-p3'],['T','Opel','^(Astra H|Corsa D|Zafira B|Vectra C|Signum|Tigra)$',2002,2006,'opel-t'],
+['P','Fiat','^(Punto|Stilo|Panda|Idea)$',1999,2003,'fiat-p2'],['P','Fiat','^Ducato$',2006,2006,'fiat-van'],['P','Fiat','^Doblo$',2001,2001,'fiat-van'],['P','Peugeot','^(Boxer|Bipper)$',2006,2008,'fiat-van'],['P','Citroën','^(Jumper|Nemo)$',2006,2008,'fiat-van'],
+['P','Peugeot','^508$',2010,2010,'psa-p3'],['P','Renault','^(Megane 4|Kadjar|Captur|Clio 5|Twingo 3)$',2013,2019,'renault-p'],['P','Dacia','^(Duster|Logan|Logan MCV|Sandero|Sandero Stepway)$',2012,2018,'renault-p'],
 ['P','Ford','^(Fiesta|Focus|C-Max|Kuga|Mondeo|S-Max|Galaxy|B-Max|EcoSport|Ranger|Tourneo / Transit (Connect|Courier))$',2003,2014,'ford-p'],['M','Ford','^(Fiesta|Focus|C-Max|Kuga|B-Max|EcoSport)$',2010,2013,'ford-m'],['M','Ford','^Fiesta$',2008,2008,'ford-m'],
 ['T','Renault','^(Clio 3|Modus|Twingo 2|Kangoo 2|Kangoo Z.E.|Wind|Logan|Master 3)$',2004,2011,'renault-t'],['T','Dacia','.',2004,2010,'renault-t'],['T','Dacia','.',2012,2013,'dacia-t'],
 ['C','Renault','^(Megane 2|Megane CC 2|Scenic 2|Grand Scenic 2|Clio 3|Modus)$',2002,2005,'carte-megane2'],['C','Renault','^(Laguna 2|Espace 4|Grand Espace 4|Vel Satis)$',2001,2002,'carte-laguna2'],['M','Toyota','^(C-HR|RAV4|Corolla|Camry)$',2016,2019,'toyota-m'],
 ['T','Peugeot','^107$',2005,2005,'psa-t'],['T','Citroën','^C1$',2005,2005,'psa-t'],['T','Toyota','^Aygo$',2005,2005,'psa-t'],
-['P','Peugeot','^(208|e-208|2008|e-2008|301|308|Expert / Traveller|Partner / Rifter)$',2012,2020,'psa-p2'],['P','Citroën','^(C3|C3 Aircross|C4 Cactus|C4 Picasso|C-Elysée|Berlingo|Jumpy / SpaceTourer)$',2012,2020,'psa-p2'],
+['P','Peugeot','^(208|e-208|2008|e-2008|301|308|Expert / Traveller|Partner / Rifter)$',2012,2020,'psa-p3'],['P','Citroën','^(C3|C3 Aircross|C4 Cactus|C4 Picasso|C-Elysée|Berlingo|Jumpy / SpaceTourer)$',2012,2020,'psa-p3'],
 ['P','Peugeot','^(207|307|308|407|807|1007|3008|5008|Expert|Partner|RCZ)$',2001,2011,'psa-p'],['P','Citroën','^(C2|C3|C3 Pluriel|C4|C4 Picasso|C5|C6|C8|Berlingo|Jumpy)$',2001,2008,'psa-p'],['P','Citroën','^(C3|C3 Picasso)$',2009,2009,'psa-p'],
 ['S','Peugeot','^(106|206|306|406|Partner|Expert)$',1995,2000,'psa-s'],['S','Citroën','^(Saxo|Xsara|Xsara Picasso|Berlingo|Jumpy)$',1995,2000,'psa-s'],
 ['P','Opel','^(Astra H|Corsa D|Zafira B|Vectra C|Signum)$',2002,2014,'opel-p2'],['T','Smart','^Fortwo \\(451\\)$',2007,2014,'smart-t'],['M','Honda','^(HR-V|Jazz)$',2015,2019,'honda-m'],
@@ -117,14 +121,14 @@ const PH=[
 ['M','Hyundai','Tucson|Kona|Ioniq$',2015,2019,'hyundai'],['M','Dodge','.',2011,2015,'dodge'],
 ['M','Volvo','^(?!XC90)',2006,2013,'volvo'],
 ['T','Honda','.',2012,2018,'cle-honda'],['S','Mazda','.',2002,2015,'mazda-s'],['S','Ford','^(?!Focus|C-Max|Maverick|Explorer|Cougar)',1994,2002,'cle-simple'],['S','Jaguar','.',1994,2003,'cle-simple']];
-const photo=(m,mo,t,y,c)=>{if(c){if(t==='T'&&mo==='Duster'&&y===2010)return'';if(t==='T'&&y===2005&&/^(107|C1|Aygo)$/.test(mo))return'coque-psa-t';if(t==='P'&&m==='Renault'&&y>=2008&&y<2019)return'coque-renault';if(t==='M'&&m==='Ford'&&y>=2015&&/^(Edge|Galaxy|S-Max|Mustang)$/.test(mo))return'coque-ford';if(t==='C'&&m==='Renault'&&y>=2007&&y<=2013&&!/Zoe/.test(mo))return'carte-grise'}const x=PH.find(x=>x[0]===t&&x[1].split(',').includes(m)&&y>=x[3]&&y<=x[4]&&new RegExp(x[2]).test(mo));return x?x[5]:''};
+const photo=(m,mo,t,y,c)=>{if(c){if(t==='T'&&mo==='Duster'&&y===2010)return'';if(t==='T'&&y===2005&&/^(107|C1|Aygo)$/.test(mo))return'coque-psa-t';if(t==='P'&&m==='Renault'&&y>=2008&&y<2019&&!/^(Megane 4|Kadjar|Captur|Twingo 3)$/.test(mo))return'coque-renault';if(t==='M'&&m==='Ford'&&y>=2015&&/^(Edge|Galaxy|S-Max|Mustang)$/.test(mo))return'coque-ford';if(t==='C'&&m==='Renault'&&y>=2007&&y<=2013&&!/Zoe/.test(mo))return'carte-grise'}const x=PH.find(x=>x[0]===t&&x[1].split(',').includes(m)&&y>=x[3]&&y<=x[4]&&new RegExp(x[2]).test(mo));return x?x[5]:''};
 // Pas de vraie photo pour cette voiture : aucune image. L’article passe en ligne simple, avec sa fiche technique.
 const vue2=(...a)=>{const i=photo(...a);return i?{i}:{ex:1}};
 const sa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),slug=x=>sa(x).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const tarif=(m,k,d)=>{const x=(TARIFS[m]||{})[k];return x?{px:Math.abs(x),pd:x<0}:{px:d}};
 const P=[],MO={},M=Object.keys(VOITURES),BS=Object.fromEntries(M.map(m=>[slug(m),m]));
 for(const m of M){MO[m]=[];for(const x of [...VOITURES[m]].sort((a,b)=>/^(Série|Classe)/.test(b)-/^(Série|Classe)/.test(a))){const [mo,a,ty]=x.split('|'),an=a.endsWith('-')?'depuis '+a.slice(0,4):a.replace('-',' à '),v=mo+', '+an,k=slug(mo+' '+a),y=+a.slice(0,4);MO[m].push({v,mo,an,k});
- for(const t of ty)FICHES(m,mo,a,t).forEach(({f,an:av},i)=>P.push({id:slug(m+' '+mo+' '+a+' '+t+(av?' '+(i+1):'')),r:TY[t][1],ty:t,m,v,mo,an:av||an,vr:!!av,k,h:m+' '+mo,...vue2(m,mo,t,m==='Dacia'&&mo==='Duster'&&t==='T'&&/^2013/.test(av||'')?2013:y),t:/^Sans puce/.test(f.pu||'')&&t==='S'?'Clé simple sans puce':TY[t][0],...tarif(m,mo+'|'+a+'|'+t,PRIX[t]),pr:!/^Sans puce/.test(f.pu||''),f,a}));
+ for(const t of ty)FICHES(m,mo,a,t).forEach(({f,an:av},i)=>P.push({id:slug(m+' '+mo+' '+a+' '+t+(av?' '+(i+1):'')),r:TY[t][1],ty:t,m,v,mo,an:av||an,vr:!!av,k,h:m+' '+mo,...vue2(m,mo,t,m==='Dacia'&&mo==='Duster'&&/[TP]/.test(t)&&/^2013/.test(av||'')?2013:y),t:/^Sans puce/.test(f.pu||'')&&t==='S'?'Clé simple sans puce':TY[t][0],...tarif(m,mo+'|'+a+'|'+t,PRIX[t]),pr:!/^Sans puce/.test(f.pu||''),f,a}));
  for(const t of ty)if(CQ[t])P.push({id:slug(m+' '+mo+' '+a+' coque '+t),r:'coques',ty:t,m,v,mo,an,k,h:m+' '+mo,...vue2(m,mo,t,y,1),t:CQ[t][0],...tarif(m,mo+'|'+a+'|coque'+t,PRIX['coque'+t]),f:FICHES(m,mo,a,t).at(-1).f,a})}}
 const div=(id,r,t,h,i,px)=>P.push({id:slug(id),r,ty:'',m:'',v:'',mo:'',an:'',h,i,t,...tarif('_',h,px)});
 for(const x of PUCES){const [a,b]=x.split('|');div('puce '+a,'puces','Puce antidémarrage',a,'',PRIX.puce)}
