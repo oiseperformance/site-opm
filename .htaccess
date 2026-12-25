@@ -5,3 +5,8 @@ RewriteEngine On
 RewriteCond %{HTTP_HOST} ^www\.cleauto60\.fr$ [NC]
 RewriteCond %{REQUEST_URI} !^/\.well-known/
 RewriteRule ^(.*)$ https://cleauto60.fr/$1 [R=301,L]
+<IfModule mod_headers.c>
+<FilesMatch "\.(html|js)$">
+Header set Cache-Control "no-cache"
+</FilesMatch>
+</IfModule>
