@@ -126,7 +126,7 @@ for(const m of M){MO[m]=[];for(const x of [...VOITURES[m]].sort((a,b)=>/^(Série
 const div=(id,r,t,h,i,px)=>P.push({id:slug(id),r,ty:'',m:'',v:'',mo:'',an:'',h,i,t,...tarif('_',h,px)});
 for(const x of PUCES){const [a,b]=x.split('|');div('puce '+a,'puces','Puce antidémarrage',a,'',PRIX.puce)}
 for(const x of LAMES)div('lame '+x,'puces','Lame de clé, à tailler',x,'',PRIX.lame);
-for(const c of['CR2032','CR2025','CR2016','CR1620','CR1632','CR2450'])div('pile '+c,'piles','Pile bouton 3 V',c,'pile',PRIX.pile);
+for(const c of['CR2032','CR2025','CR2016','CR1620','CR1632','CR2450'])div('pile '+c,'piles','Pile bouton 3 V',c,c==='CR2032'?'pile':'',PRIX.pile);
 for(const p of P)p.f??={};for(const p of P)p.ref='CA60-'+sa(p.m||p.r).replace(/[^a-z]/g,'').slice(0,3).toUpperCase()+'-'+[...p.id].reduce((h,c)=>(h*31+c.charCodeAt(0))>>>0,7).toString(36).slice(-5).toUpperCase();
 for(const p of P)p.n=p.m?p.t+' pour '+p.h+' ('+p.an+')':p.t+' '+p.h;
 const UNE=['peugeot-207-2006-2014-p','renault-clio-4-2012-2019-c','audi-a3-2003-2012-p','peugeot-208-2012-2019-p','renault-megane-3-2008-2016-c','volkswagen-golf-6-2008-2013-p','citroen-c3-2009-2016-p','fiat-500-2007-p'];
@@ -136,7 +136,7 @@ const N={cles:'Clés',cartes:'Cartes',coques:'Coques',puces:'Puces et lames',pil
 const $=i=>document.getElementById(i),eur=x=>x.toLocaleString('fr-FR',{style:'currency',currency:'EUR'}),nf=(n,s,p)=>n.toLocaleString('fr-FR')+' '+(n>1?p:s);
 const ht=p=>p.px==null?'':`<small class="ht">${eur(Math.round(p.px/1.2*100)/100)} HT</small>`;
 const prix=p=>p.px==null?'Prix sur demande':(p.pd?'Dès ':'')+eur(p.px),ajout=p=>p.px==null?'Demander un prix':'Ajouter';
-const img=(p,l=1)=>p.i?`<img src="img/${p.i}.webp" width="800" height="600" alt=""${l?' loading="lazy"':''}>`:p.r==='puces'?`<div class="np"><b>${p.h}</b></div>`:'';
+const img=(p,l=1)=>p.i?`<img src="img/${p.i}.webp" width="800" height="600" alt=""${l?' loading="lazy"':''}>`:p.r==='puces'||p.r==='piles'?`<div class="np"><b>${p.h}</b></div>`:'';
 const bref=p=>{const f=p.f,l=p.r==='coques'?[f.b&&btn(f.b),f.la&&'Lame '+f.la]:[f.b&&btn(f.b),f.f&&f.f.replace('433,92 MHz','433 MHz').replace(', à lire sur la clé','').replace(/ \(868[^)]*\)/,'')+(f.mod?' en '+f.mod:''),/^Infrarouge/.test(f.pu||'')?'':/^(Megamos|Sans|Selon|Puce)/.test(f.pu||'')?f.pu:f.pu&&'puce '+f.pu];const x=l.filter(Boolean);return x.length?`<p class="te2">${x.join(', ')}</p>`:''},btn=b=>/^1$/.test(b)?'1 bouton':b+' boutons';
 const SOUS={S:'Lame fixe, sans bouton',T:'Lame fixe, avec boutons',P:'La lame se replie dans la clé',M:'Sans lame visible, souvent pour démarrage par bouton',C:'Format carte'};
 const carte=p=>`<article><a class="i" href="#p-${p.id}" tabindex="-1" aria-hidden="true">${img(p)}</a><p>${p.t}</p>${p.r!=='coques'&&SOUS[p.ty]?`<p class="sou">${SOUS[p.ty]}</p>`:''}<h3><a href="#p-${p.id}">${p.h}</a></h3><p class="an">${p.an}</p>${bref(p)}<div class="px"><span>${prix(p)}${p.px==null?'':' TTC'}${ht(p)}</span><button class="b" data-add="${p.id}" aria-label="${ajout(p)} : ${p.n}">${p.px==null?'Demander':'Ajouter'}</button></div></article>`;
