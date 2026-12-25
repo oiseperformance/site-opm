@@ -1,0 +1,22 @@
+{
+  "id": "/",
+  "name": "Clé Auto 60",
+  "short_name": "Clé Auto 60",
+  "description": "Clés de voiture, cartes, coques et piles, toutes marques.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0f203f",
+  "icons": [
+    {"src": "img/icone-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "img/icone-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "img/icone-pleine-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ],
+  "shortcuts": [
+    {"name": "Cartes mains-libres", "url": "/#cartes"},
+    {"name": "Toutes les marques", "url": "/#marques"},
+    {"name": "Ma demande", "url": "/#panier"}
+  ]
+}
