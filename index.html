@@ -91,6 +91,7 @@ const CQ={T:['Coque de clé à télécommande','coque-renault'],P:['Coque de cl�
 // Une photo ne sert que pour la marque et les années où la clé a vraiment cette forme.
 // [types, marques, motif du modèle, début mini, maxi, photo]. Pour ajouter une photo : une ligne ici + le fichier dans img/.
 const PH=[
+['T','Peugeot','^107$',2005,2005,'psa-t'],['T','Citroën','^C1$',2005,2005,'psa-t'],['T','Toyota','^Aygo$',2005,2005,'psa-t'],
 ['P','Peugeot','^(208|e-208|2008|e-2008|301|308|Expert / Traveller|Partner / Rifter)$',2012,2020,'psa-p2'],['P','Citroën','^(C3|C3 Aircross|C4 Cactus|C4 Picasso|C-Elysée|Berlingo|Jumpy / SpaceTourer)$',2012,2020,'psa-p2'],
 ['P','Peugeot','^(207|307|308|407|807|1007|3008|5008|Expert|Partner|RCZ)$',2001,2011,'psa-p'],['P','Citroën','^(C2|C3|C3 Pluriel|C4|C4 Picasso|C5|C6|C8|Berlingo|Jumpy)$',2001,2008,'psa-p'],
 ['S','Peugeot','^(106|206|306|406|Partner|Expert)$',1995,2000,'psa-s'],['S','Citroën','^(Saxo|Xsara|Xsara Picasso|Berlingo|Jumpy)$',1995,2000,'psa-s'],
@@ -113,7 +114,7 @@ const PH=[
 ['M','Ford','.',2015,2022,'ford'],['M','Hyundai','Tucson|Kona|Ioniq$',2015,2019,'hyundai'],['M','Dodge','.',2011,2015,'dodge'],
 ['M','Volvo','^(?!XC90)',2006,2013,'volvo'],
 ['T','Honda','.',2012,2018,'cle-honda'],['S','Mazda','.',2002,2015,'mazda-s'],['S','Ford','^(?!Focus|C-Max|Maverick|Explorer|Cougar)',1994,2002,'cle-simple'],['S','Jaguar','.',1994,2003,'cle-simple']];
-const photo=(m,mo,t,y,c)=>{if(c){if(t==='P'&&m==='Renault'&&y>=2008&&y<2019)return'coque-renault';if(t==='M'&&m==='Ford'&&y>=2015)return'coque-ford';if(t==='C'&&m==='Renault'&&y>=2007&&y<=2013&&!/Zoe/.test(mo))return'carte-grise'}const x=PH.find(x=>x[0]===t&&x[1].split(',').includes(m)&&y>=x[3]&&y<=x[4]&&new RegExp(x[2]).test(mo));return x?x[5]:''};
+const photo=(m,mo,t,y,c)=>{if(c){if(t==='T'&&y===2005&&/^(107|C1|Aygo)$/.test(mo))return'coque-psa-t';if(t==='P'&&m==='Renault'&&y>=2008&&y<2019)return'coque-renault';if(t==='M'&&m==='Ford'&&y>=2015)return'coque-ford';if(t==='C'&&m==='Renault'&&y>=2007&&y<=2013&&!/Zoe/.test(mo))return'carte-grise'}const x=PH.find(x=>x[0]===t&&x[1].split(',').includes(m)&&y>=x[3]&&y<=x[4]&&new RegExp(x[2]).test(mo));return x?x[5]:''};
 // Pas de vraie photo pour cette voiture : aucune image. L’article passe en ligne simple, avec sa fiche technique.
 const vue2=(...a)=>{const i=photo(...a);return i?{i}:{ex:1}};
 const sa=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),slug=x=>sa(x).replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
