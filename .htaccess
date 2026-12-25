@@ -1,3 +1,7 @@
 DirectoryIndex index.html
 AddDefaultCharset UTF-8
 RedirectMatch 404 /\.git
+RewriteEngine On
+RewriteCond %{HTTP_HOST} ^www\.cleauto60\.fr$ [NC]
+RewriteCond %{REQUEST_URI} !^/\.well-known/
+RewriteRule ^(.*)$ https://cleauto60.fr/$1 [R=301,L]
