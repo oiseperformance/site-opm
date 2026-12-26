@@ -40,8 +40,14 @@ if (isset($d['libre'])) { // lien envoyé par la boutique, montant convenu avec 
   $ajout('Livraison en France', 590, 1);
 }
 $total = array_sum(array_map(fn($x) => $x['quantity'] * $x['price_data']['unit_amount'], $L));
+$liv = []; // coordonnées de livraison, relues par paye.php pour le mail à la boutique
+foreach (['nom', 'tel', 'adresse', 'voiture'] as $q) {
+  $v = $d['liv'][$q] ?? '';
+  $v = is_string($v) ? mb_substr(trim(preg_replace('/[\x00-\x1F\x7F]+/u', ' ', $v) ?? ''), 0, 200) : '';
+  if ($v !== '') $liv[$q] = $v;
+}
 $b = ['mode' => 'payment', 'allowed_payment_method_types' => ['card'], 'locale' => 'fr', 'client_reference_id' => $n, 'line_items' => $L,
-  'metadata' => ['commande' => $n], 'payment_intent_data' => ['description' => "Commande $n, cleauto60.fr", 'metadata' => ['commande' => $n]],
+  'metadata' => ['commande' => $n] + $liv, 'payment_intent_data' => ['description' => "Commande $n, cleauto60.fr", 'metadata' => ['commande' => $n]],
   'success_url' => "https://cleauto60.fr/payer.html?ok=1&c=$n&s={CHECKOUT_SESSION_ID}",
   'cancel_url' => "https://cleauto60.fr/payer.html?c=$n&p=" . number_format($total / 100, 2, '.', '')];
 $mail = $d['mail'] ?? '';

@@ -39,7 +39,11 @@ $cl = $r['customer_details'] ?? [];
 $nom = net($cl['name'] ?? ''); $mail = net($cl['email'] ?? '');
 $art = '';
 foreach ($r['line_items']['data'] ?? [] as $l) $art .= '- ' . (int) ($l['quantity'] ?? 1) . ' x ' . net($l['description'] ?? '') . ' : ' . $eur($l['amount_total'] ?? 0) . "\n";
-$t = "Un client a payé par carte sur cleauto60.fr.\n\nCommande : $num\nMontant payé : " . $eur($r['amount_total'] ?? 0) . "\nLe : " . date('d/m/Y \à H:i', (int) ($r['created'] ?? time())) . "\n\n$art\nNom sur la carte : $nom\nMail : $mail\n\nÀ faire :\n1. Ouvrir le mail « Commande $num » : il y a la voiture, le téléphone et l'adresse.\n2. Vérifier la clé avec le client, puis envoyer le colis.\n\nL'argent est dans Stripe : https://dashboard.stripe.com/payments\n";
+$m = is_array($r['metadata'] ?? null) ? $r['metadata'] : [];
+[$cnom, $tel, $adr, $voi] = array_map(fn($q) => net($m[$q] ?? ''), ['nom', 'tel', 'adresse', 'voiture']);
+$envoyer = $adr !== '' ? "ENVOYER À :\n" . ($cnom ?: $nom) . "\n" . preg_replace('/, (?=\d{5} )/', "\n", $adr) . "\nTéléphone : $tel\n" . ($voi !== '' ? "Voiture : $voi\n" : '')
+  : "L'adresse et le téléphone sont dans le mail « Commande $num ».\n";
+$t = "Un client a payé par carte. Tu peux préparer son colis.\n\nIL A PAYÉ : " . $eur($r['amount_total'] ?? 0) . "\nCommande : $num\n\nIL A ACHETÉ :\n$art\n$envoyer" . ($mail !== '' ? "Mail : $mail\n" : '') . "\nAvant d'envoyer une clé, vérifie-la avec le client (photo de sa clé).\n\nL'argent est dans Stripe : https://dashboard.stripe.com/payments\n";
 $premier = net($r['line_items']['data'][0]['description'] ?? 'Commande');
 $sujet = 'PAYÉ ' . $eur($r['amount_total'] ?? 0) . " : $premier, $num";
 $e = ['From' => mb_encode_mimeheader('Clé Auto 60', 'UTF-8', 'B') . ' <commande@cleauto60.fr>', 'Reply-To' => filter_var($mail, FILTER_VALIDATE_EMAIL) ? $mail : DEST,
