@@ -42,7 +42,7 @@ if (isset($d['libre'])) { // lien envoyé par la boutique, montant convenu avec 
 $total = array_sum(array_map(fn($x) => $x['quantity'] * $x['price_data']['unit_amount'], $L));
 $b = ['mode' => 'payment', 'allowed_payment_method_types' => ['card'], 'locale' => 'fr', 'client_reference_id' => $n, 'line_items' => $L,
   'metadata' => ['commande' => $n], 'payment_intent_data' => ['description' => "Commande $n, cleauto60.fr", 'metadata' => ['commande' => $n]],
-  'success_url' => "https://cleauto60.fr/payer.html?ok=1&c=$n",
+  'success_url' => "https://cleauto60.fr/payer.html?ok=1&c=$n&s={CHECKOUT_SESSION_ID}",
   'cancel_url' => "https://cleauto60.fr/payer.html?c=$n&p=" . number_format($total / 100, 2, '.', '')];
 $mail = $d['mail'] ?? '';
 if (is_string($mail) && filter_var($mail, FILTER_VALIDATE_EMAIL)) $b['customer_email'] = $mail;
