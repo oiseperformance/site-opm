@@ -58,7 +58,7 @@ if ($nom === '' || $txt === '' || strlen(preg_replace('/\D/', '', $tel)) < 10) f
 $prix = number_format($total, 2, '.', '');
 $payer = $total >= 1 ? "https://cleauto60.fr/payer.html?" . http_build_query(['c' => $num, 'p' => $prix]) : '';
 $afaire = $payer
-  ? "1. Le client peut payer tout seul sur le site. Regarder dans Stripe (ou PayPal) s'il a payé " . number_format($total, 2, ',', ' ') . " €, numéro $num.\n2. Vérifier la clé avec le client, au $tel, avant d'envoyer le colis.\n"
+  ? "1. Le client peut payer tout seul sur le site. Regarder dans Stripe s'il a payé " . number_format($total, 2, ',', ' ') . " €, numéro $num.\n2. Vérifier la clé avec le client, au $tel, avant d'envoyer le colis.\n"
   : "1. Vérifier la clé avec le client, au $tel, et lui donner le prix.\n2. Il paie sur place. Seulement s'il doit payer à distance : https://cleauto60.fr/payer.html?" . http_build_query(['lien' => 1, 'c' => $num, 't' => preg_replace('/\D/', '', $tel)]) . "\n";
 $corps = "Commande n° $num, reçue le $quand sur cleauto60.fr\n\n$txt\n" . ($mail ? "Mail : $mail\n" : '') . "\nÀ faire :\n$afaire";
 if (!poste(DEST, "Commande $num, $nom", $corps, $mail ?: DEST)) fin(500, ['ok' => false]);

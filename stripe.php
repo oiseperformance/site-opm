@@ -40,7 +40,7 @@ if (isset($d['libre'])) { // lien envoyé par la boutique, montant convenu avec 
   $ajout('Livraison en France', 590, 1);
 }
 $total = array_sum(array_map(fn($x) => $x['quantity'] * $x['price_data']['unit_amount'], $L));
-$b = ['mode' => 'payment', 'locale' => 'fr', 'client_reference_id' => $n, 'line_items' => $L,
+$b = ['mode' => 'payment', 'payment_method_types' => ['card'], 'locale' => 'fr', 'client_reference_id' => $n, 'line_items' => $L,
   'metadata' => ['commande' => $n], 'payment_intent_data' => ['description' => "Commande $n, cleauto60.fr", 'metadata' => ['commande' => $n]],
   'success_url' => "https://cleauto60.fr/payer.html?ok=1&c=$n",
   'cancel_url' => "https://cleauto60.fr/payer.html?c=$n&p=" . number_format($total / 100, 2, '.', '')];
