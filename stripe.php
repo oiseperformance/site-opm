@@ -40,15 +40,19 @@ if (isset($d['libre'])) { // lien envoyé par la boutique, montant convenu avec 
   $ajout('Livraison en France', 590, 1);
 }
 $total = array_sum(array_map(fn($x) => $x['quantity'] * $x['price_data']['unit_amount'], $L));
-$b = ['mode' => 'payment', 'payment_method_types' => ['card'], 'locale' => 'fr', 'client_reference_id' => $n, 'line_items' => $L,
+$b = ['mode' => 'payment', 'allowed_payment_method_types' => ['card'], 'locale' => 'fr', 'client_reference_id' => $n, 'line_items' => $L,
   'metadata' => ['commande' => $n], 'payment_intent_data' => ['description' => "Commande $n, cleauto60.fr", 'metadata' => ['commande' => $n]],
   'success_url' => "https://cleauto60.fr/payer.html?ok=1&c=$n",
   'cancel_url' => "https://cleauto60.fr/payer.html?c=$n&p=" . number_format($total / 100, 2, '.', '')];
 $mail = $d['mail'] ?? '';
 if (is_string($mail) && filter_var($mail, FILTER_VALIDATE_EMAIL)) $b['customer_email'] = $mail;
-$h = curl_init(getenv('STRIPE_TEST_URL') ?: 'https://api.stripe.com/v1/checkout/sessions');
-curl_setopt_array($h, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query($b), CURLOPT_USERPWD => $cle . ':', CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15]);
-$r = json_decode((string) curl_exec($h), true);
+$envoi = function (array $b) use ($cle) {
+  $h = curl_init(getenv('STRIPE_TEST_URL') ?: 'https://api.stripe.com/v1/checkout/sessions');
+  curl_setopt_array($h, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query($b), CURLOPT_USERPWD => $cle . ':', CURLOPT_RETURNTRANSFER => true, CURLOPT_TIMEOUT => 15]);
+  return json_decode((string) curl_exec($h), true);
+};
+$r = $envoi($b);
+if (($r['error']['type'] ?? '') === 'invalid_request_error') { unset($b['allowed_payment_method_types']); $r = $envoi($b); } // réglage « carte seule » refusé : on garde les moyens du compte
 $u = is_array($r) ? ($r['url'] ?? '') : '';
 if (!is_string($u) || !str_starts_with($u, 'https://')) { error_log('Stripe : ' . mb_substr((string) ($r['error']['code'] ?? $r['error']['type'] ?? 'pas de réponse'), 0, 80)); fin(502, ['ok' => false]); }
 fin(200, ['ok' => true, 'url' => $u, 'total' => $total / 100]);
