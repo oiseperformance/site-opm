@@ -55,7 +55,12 @@ $tel = ligne($d['tel'] ?? '', 30);
 $total = min(9999, max(0, (float) (is_numeric($d['total'] ?? null) ? $d['total'] : 0)));
 $txt = bloc($d['texte'] ?? '', 6000);
 if ($nom === '' || $txt === '' || strlen(preg_replace('/\D/', '', $tel)) < 10) fin(422, ['ok' => false]);
-$corps = "Commande n° $num, reçue le $quand sur cleauto60.fr\n\n$txt\n" . ($mail ? "Mail : $mail\n" : '') . "\nÀ faire :\n1. Vérifier la clé avec le client, au $tel.\n2. Regarder dans PayPal s'il a déjà payé : le paiement porte le numéro $num. Vérifier que le montant est le bon.\n3. S'il n'a pas payé et que tu veux lui renvoyer la page de paiement : https://cleauto60.fr/payer.html?" . http_build_query(['lien' => 1, 'c' => $num] + ($total > 0 ? ['p' => number_format($total, 2, '.', '')] : []) + ['t' => preg_replace('/\D/', '', $tel)]) . "\n";
+$prix = number_format($total, 2, '.', '');
+$payer = $total >= 1 ? "https://cleauto60.fr/payer.html?" . http_build_query(['c' => $num, 'p' => $prix]) : '';
+$afaire = $payer
+  ? "1. Le client peut payer tout seul sur le site. Regarder dans PayPal s'il a payé " . number_format($total, 2, ',', ' ') . " €, numéro $num.\n2. Vérifier la clé avec le client, au $tel, avant d'envoyer le colis.\n"
+  : "1. Vérifier la clé avec le client, au $tel, et lui donner le prix.\n2. Lui envoyer le lien de paiement : https://cleauto60.fr/payer.html?" . http_build_query(['lien' => 1, 'c' => $num, 't' => preg_replace('/\D/', '', $tel)]) . "\n";
+$corps = "Commande n° $num, reçue le $quand sur cleauto60.fr\n\n$txt\n" . ($mail ? "Mail : $mail\n" : '') . "\nÀ faire :\n$afaire";
 if (!poste(DEST, "Commande $num, $nom", $corps, $mail ?: DEST)) fin(500, ['ok' => false]);
-if ($mail) poste($mail, "Nous avons reçu votre demande $num", "Bonjour,\n\nVotre demande n° $num est bien arrivée le $quand.\n\nNous vérifions la clé avec vous, puis nous vous confirmons le prix et le délai. Si vous avez déjà payé en ligne, PayPal vous envoie un reçu. Sinon, vous n'avez rien à payer pour l'instant.\n\nPour aller plus vite, envoyez une photo de votre clé, recto verso, au 06 36 27 34 56 (WhatsApp), avec ce numéro.\n\nConditions de vente : https://cleauto60.fr/cgv.html" . $pied, DEST);
+if ($mail) poste($mail, "Nous avons reçu votre demande $num", "Bonjour,\n\nVotre demande n° $num est bien arrivée le $quand.\n\n" . ($payer ? "Si vous n'avez pas encore payé, vous pouvez le faire ici, par PayPal ou carte bancaire :\n$payer\n\nNous vérifions la clé avec vous avant l'envoi." : "Nous vérifions la clé avec vous, puis nous vous confirmons le prix et le délai.") . "\n\nPour aller plus vite, envoyez une photo de votre clé, recto verso, au 06 36 27 34 56 (WhatsApp), avec ce numéro.\n\nConditions de vente : https://cleauto60.fr/cgv.html" . $pied, DEST);
 fin(200, ['ok' => true, 'n' => $num]);
