@@ -122,6 +122,14 @@ Fiat:[['P','^(Panda|Doblo|Fiorino|Qubo)$',2007,2012,FI],['P','^Grande Punto / Pu
 Lancia:[['P','^Ypsilon$',2011,2011,FI]]};
 for(const m in N2)K[m]=[...N2[m],...(K[m]||[])]}
 for(const m in K)L[m]=[...K[m],...L[m]];
+// Mise à jour du 28/12/2026 : clés commandées. Lignes prioritaires, puis références d’origine ajoutées quand la fiche n’en avait pas.
+const N3={Renault:[['P','^Clio 3$',2005,2005,`2|${F}|FSK|ID46 (Hitag 2)|PCF7961|VA2||7701210033`],['P','^(Kangoo 2|Master 3)$',2007,2010,`2 ou 3|${F}|ASK ou FSK, à vérifier sur la clé|ID46|PCF7947 ou PCF7961|VA2|CR2016|7701210033 (version FSK)`]],
+BMW:[['T','E60',2003,2003,`3|868 ou ${F}, à lire sur la clé|FSK|ID46 (Hitag 2)|PCF7942 ou PCF7944|HU92|Rechargeable, intégrée`]]};
+for(const m in N3)L[m]=[...N3[m],...L[m]];
+// [marque, types, modèle, début de période mini, maxi, référence]
+const REF=[['Volkswagen','P','^(Golf 7|e-Golf)$',2012,2012,'5G6959752 suivi de lettres'],['Fiat','P','^(Fiorino|Qubo)$',2007,2008,'71765697'],['Peugeot','P','^Bipper$',2008,2008,'71765697'],['Citroën','P','^Nemo$',2008,2008,'71765697'],
+['Renault','T','^(Kangoo 1|Master 2|Trafic 2)$',2001,2002,'91167009'],['Ford','P','^Transit / Transit Custom$',2012,2012,'BK2T-15K601 (puce ID4D-63) ou GK2T-15K601 (puce ID49)'],['Nissan','M','^X-Trail$',2022,2022,'285E3-6TA4B ou S180144508 (3 boutons)']];
+const ref=(m,mo,t,x,r)=>r||(REF.find(z=>z[0]===m&&z[1].includes(t)&&new RegExp(z[2]).test(mo)&&+x.slice(-4)>=z[3]&&+x.slice(-4)<=z[4])||[])[5]||r;
 const lit=(m,mo,a,t)=>{for(const [ty,re,y0,y1,s] of L[m]||[])if(ty.includes(t)&&a>=y0&&a<=y1&&new RegExp(re).test(mo)){const [b,f,mod,pu,pcf,la,pi,r]=s.split('|').map(x=>x.trim());return{b,f,mod,pu,pcf,la,pi,r}}return{}};
 // Une clé par période : [{an, f}] ; une seule entrée si rien ne change en cours de série.
 const num=d=>{const p=d.split('/');return p.length<3?+d*1e4+101:+p[2]*1e4+ +p[1]*100+ +p[0]};
@@ -130,4 +138,5 @@ const val=(v,n)=>{const p=(v||'').split(/>([\d/]+)>/);let r=p[0];for(let i=1;i<p
 return(m,mo,ans,t)=>{const[d,e]=ans.split('-'),f=lit(m,mo,+d,t),fin=e?+e*1e4+1231:99999999;
  const c=[...new Set(Object.values(f).flatMap(v=>[...(v||'').matchAll(/>([\d/]+)(?=>)/g)].map(x=>x[1])))].filter(x=>num(x)>+d*1e4+101&&num(x)<=fin).sort((a,b)=>num(a)-num(b)),b=[d,...c];
  const g=b.map((x,i)=>({x,f:Object.fromEntries(Object.entries(f).map(([k,v])=>[k,val(v,num(x))])),y:b[i+1]?veille(b[i+1]):e||''}));
+ for(const z of g)z.f.r=ref(m,mo,t,z.x,z.f.r);
  return g.map(({x,y,f},i)=>({f,an:g.length<2?'':!y?'depuis '+(x.includes('/')?'le ':'')+x:x===y?x:(x.includes('/')?'du ':y.includes('/')?'de ':'')+x+(y.includes('/')?' au ':' à ')+y}))}})();
