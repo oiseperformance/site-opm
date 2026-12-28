@@ -52,7 +52,7 @@ if (!@mail(DEST, mb_encode_mimeheader($sujet, 'UTF-8', 'B'), chunk_split(base64_
 // confirmation écrite au client ; si elle échoue, le paiement et le mail à la boutique restent bons
 if (filter_var($mail, FILTER_VALIDATE_EMAIL)) {
   $tc = "Bonjour,\n\nNous avons bien reçu votre paiement de " . $eur($r['amount_total'] ?? 0) . " pour la commande $num.\n\nVotre commande :\n$art\n" . ($adr !== '' ? "Livraison : $adr\n\n" : '')
-    . "Avant l'envoi, nous vérifions l'article avec vous. Pour aller plus vite, envoyez une photo de votre clé, recto verso, au 06 36 27 34 56 (WhatsApp), avec ce numéro. S'il ne va pas sur votre voiture, nous vous remboursons tout.\n\nRappel : par colis, une clé arrive avec une lame à tailler, et non programmée.\n\nConditions de vente : https://cleauto60.fr/cgv.html\nChanger d'avis sous 14 jours : https://cleauto60.fr/retractation.html\n\nClé Auto 60, service d'Oise Performance Motorsport\n7 rue de Roye, 60280 Clairoix\n06 36 27 34 56\n";
+    . "Votre colis part sous 24 heures, dès que nous avons vérifié l'article avec vous. Pour aller plus vite, envoyez une photo de votre clé, recto verso, au 06 36 27 34 56 (WhatsApp), avec ce numéro. S'il ne va pas sur votre voiture, nous vous remboursons tout.\n\nRappel : par colis, une clé arrive avec une lame à tailler, et non programmée.\n\nConditions de vente : https://cleauto60.fr/cgv.html\nChanger d'avis sous 14 jours : https://cleauto60.fr/retractation.html\n\nClé Auto 60, service d'Oise Performance Motorsport\n7 rue de Roye, 60280 Clairoix\n06 36 27 34 56\n";
   $e['Reply-To'] = DEST;
   @mail($mail, mb_encode_mimeheader("Commande $num payée, merci", 'UTF-8', 'B'), chunk_split(base64_encode($tc)), $e);
 }
