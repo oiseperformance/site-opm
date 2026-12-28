@@ -54,6 +54,7 @@ if (($d['type'] ?? '') === 'retractation') {
 $tel = ligne($d['tel'] ?? '', 30);
 $total = min(9999, max(0, (float) (is_numeric($d['total'] ?? null) ? $d['total'] : 0)));
 $txt = bloc($d['texte'] ?? '', 6000);
+if ($mail === '') fin(422, ['ok' => false, 'champ' => 'mel']);
 if ($nom === '' || $txt === '' || strlen(preg_replace('/\D/', '', $tel)) < 10) fin(422, ['ok' => false]);
 $prix = number_format($total, 2, '.', '');
 $payer = $total >= 1 ? "https://cleauto60.fr/payer.html?" . http_build_query(['c' => $num, 'p' => $prix]) : '';
@@ -62,5 +63,6 @@ $afaire = $payer
   : "1. Vérifier la clé avec le client, au $tel, et lui donner le prix.\n2. Il paie sur place. Seulement s'il doit payer à distance : https://cleauto60.fr/payer.html?" . http_build_query(['lien' => 1, 'c' => $num, 't' => preg_replace('/\D/', '', $tel)]) . "\n";
 $corps = "Commande n° $num, reçue le $quand sur cleauto60.fr\n\n$txt\n" . ($mail ? "Mail : $mail\n" : '') . "\nÀ faire :\n$afaire";
 if (!poste(DEST, "Commande $num, $nom", $corps, $mail ?: DEST)) fin(500, ['ok' => false]);
-if ($mail) poste($mail, "Nous avons reçu votre demande $num", "Bonjour,\n\nVotre demande n° $num est bien arrivée le $quand.\n\n" . ($payer ? "Si vous n'avez pas encore payé, vous pouvez le faire ici, par carte bancaire ou PayPal :\n$payer\n\nNous vérifions la clé avec vous avant l'envoi." : "Nous vérifions la clé avec vous, puis nous vous confirmons le prix et le délai.") . "\n\nPour aller plus vite, envoyez une photo de votre clé, recto verso, au 06 36 27 34 56 (WhatsApp), avec ce numéro.\n\nConditions de vente : https://cleauto60.fr/cgv.html" . $pied, DEST);
+$recap = trim(preg_replace(['~(https?:|www\.)\S*~i', '/^Bonjour, je souhaite :\s*/u'], '', $txt));
+if ($mail) poste($mail, "Nous avons reçu votre demande $num", "Bonjour,\n\nVotre demande n° $num est bien arrivée le $quand.\n\nVotre demande :\n$recap\n\n" . ($payer ? "Si vous n'avez pas encore payé, vous pouvez le faire ici, par carte bancaire ou PayPal :\n$payer\n\nNous vérifions la clé avec vous avant l'envoi." : "Nous vérifions la clé avec vous, puis nous vous confirmons le prix et le délai.") . "\n\nPour aller plus vite, envoyez une photo de votre clé, recto verso, au 06 36 27 34 56 (WhatsApp), avec ce numéro.\n\nConditions de vente : https://cleauto60.fr/cgv.html\nChanger d'avis sous 14 jours : https://cleauto60.fr/retractation.html" . $pied, DEST);
 fin(200, ['ok' => true, 'n' => $num]);
