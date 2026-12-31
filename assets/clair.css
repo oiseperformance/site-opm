@@ -1,0 +1,33 @@
+/* Thème clair OPM : textes sur fond clair, bandeau, photo d'atelier et pied de page gardés foncés */
+:root{color-scheme:light;--ink:#15181e;--mut:#525a68;--line:#d8dce3;--soft:#fff;--rt:#c60d19;--pan:#fff}
+body{background:#f1f3f6}
+.soft{background:#fff}.band.soft .avis figure,.band.soft .pb a,.band.soft .mq a,.band.soft .db{background:#f6f7f9}
+.bar,.top,.ate,footer,.menu nav{--ink:#f5f6f8;--mut:#b7bbc4;--line:#2c2f37;--rt:#ff555b;color-scheme:dark}
+.bar,.top,.menu nav,footer{background:#15181e}
+.menu nav{color:var(--ink)}
+/* haut des pages */
+.ph{background:#fff;color:var(--ink);border-bottom:1px solid var(--line)}.ph p{color:#3d4552}.ph .pic{box-shadow:0 14px 40px #15181e26}.ph h1 em{color:var(--red)!important}
+.dark{background:#fff;color:var(--ink)}.dark p,.dark li{color:var(--mut)}.dark a:not(.btn){color:var(--rt)}.dark ol.st b{color:var(--ink)}.dark ul.ck li{border-color:var(--line)}
+.prix .p{color:var(--ink)}.prix small{color:var(--mut)}
+/* blocs de l'accueil */
+.duo{background:#fff}.duo .px li{background:#f1f3f6}.duo.rv{background:#f1f3f6}.duo.rv .px li{background:#fff}
+.pc .in,.dv .in{color:#3d4552}
+.dc button{background:#fff;color:var(--ink);border-color:#c3c9d2}.dc button:hover{border-color:#15181e}.dc button[aria-pressed=true]{color:#fff}.dc button:focus-visible{outline-color:#15181e}
+.dp{background:#f1f3f6}.dv input,.fm input,.fm select,.fm textarea,.rbq select{background:#fff;color:var(--ink);border-color:#8a919d}
+.fm ::file-selector-button{background:#e4e7ec;color:var(--ink)}
+.rbq #br p,.rbq #br ul{color:#3d4552}.rbq #br b,.rbq #br .mt{color:var(--ink)}.rbq #br ul{border-color:#b9c0ca}
+.sim{background:#fff!important;color:var(--ink)!important}.sim .vo button{background:#fff;border-color:#b9c0ca;color:var(--ink)}.sim .vo button[aria-pressed=true]{background:#15181e;border-color:#15181e;color:#fff}.sim .st3 a{background:#f6f7f9;border-color:#d8dce3;color:var(--mut)}.sim .st3 b{color:var(--red)}.sim .st3 a:hover{border-color:var(--red)}.sim .no3{color:var(--mut)}.ph2 img{box-shadow:0 14px 40px #15181e26}
+.ge{box-shadow:0 14px 40px #15181e26}.ge{--ink:#fff;color:#fff}.ge p{color:#e4e6ea}.ge .gn{color:#c9ccd3}
+.ved{background:#f1f3f6;color:var(--ink)}.ved h2{color:var(--ink)}.ved em{color:var(--red)}.ved p{color:#3d4552}.vi{box-shadow:0 14px 40px #15181e26}.lamps a{background:#fff;border-color:var(--line);color:var(--ink)}.lamps a:hover{background:#fff;border-color:var(--red)}.lamps span{color:#b45f00}.lamps svg{filter:none}.lamps small{color:var(--mut)}
+.voy span{background:#1b1f27}
+.im2{box-shadow:0 14px 40px #15181e26}
+.cta .btn.w-a{background:#0f7a43;color:#fff}.cta .btn.w-a .ic{color:#fff}
+/* bandeau Clé Auto 60, plus bas dans la page */
+main .cah{border-block:1px solid var(--line);background:linear-gradient(100deg,#fff 45%,#e6ecf6)}
+.hn{margin:16px 0 0}
+/* téléphone : appeler et WhatsApp dès le haut de chaque page */
+@media(max-width:700px){.ph .acts .btn:first-child{display:inline-flex}.ph .acts{margin-top:18px}}
+.top,.bar,footer{color:#f5f6f8}.menu summary{color:#f5f6f8}
+/* simulateur en clair */
+main .simu,main #cherche{--sp:#fff;--si:#15181e;--sm:#525a68;--sl:#cdd3db;--sr:#c60d19;--st:#9a5b00}
+.ph .pe,.ph .pe b{color:var(--ink)!important}
