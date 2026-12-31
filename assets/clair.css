@@ -31,3 +31,4 @@ main .cah{border-block:1px solid var(--line);background:linear-gradient(100deg,#
 /* simulateur en clair */
 main .simu,main #cherche{--sp:#fff;--si:#15181e;--sm:#525a68;--sl:#cdd3db;--sr:#c60d19;--st:#9a5b00}
 .ph .pe,.ph .pe b{color:var(--ink)!important}
+.p150{font:700 34px/1 BarlowS,sans-serif;color:var(--red);white-space:nowrap}
