@@ -22,6 +22,8 @@ if (ligne('site_web', 200) !== '') { header('Location: merci.html', true, 303); 
 
 $nom = ligne('nom', 80); $tel = ligne('tel', 30); $mail = ligne('email', 120);
 $voiture = ligne('voiture', 120); $besoin = ligne('besoin', 60);
+$piece = ligne('piece', 60); $ref = ligne('reference', 80); $adresse = ligne('adresse', 240);
+$fiche = preg_match('/^OPM-\d{6}-[A-Z0-9]{1,3}$/', ligne('fiche', 20)) ? ligne('fiche', 20) : '';
 $msg = isset($_POST['message']) && is_string($_POST['message']) && mb_check_encoding($_POST['message'], 'UTF-8') ? $_POST['message'] : '';
 $msg = mb_substr(trim(preg_replace('/[\x00-\x08\x0B\x0C\x0E-\x1F\x7F]+/u', '', str_replace("\r\n", "\n", $msg))), 0, 4000);
 if ($nom === '' || $msg === '') page('Il manque quelque chose', 'Indiquez votre nom et votre message.');
@@ -29,6 +31,7 @@ if ($mail !== '' && !filter_var($mail, FILTER_VALIDATE_EMAIL)) page('Adresse mai
 if ($mail === '' && strlen(preg_replace('/\D/', '', $tel)) < 9) page('Comment vous répondre ?', 'Laissez un numéro de téléphone ou une adresse mail.');
 
 $corps = "Nouvelle demande depuis le site internet\n\nNom : $nom\nTéléphone : " . ($tel ?: '-') . "\nMail : " . ($mail ?: '-') . "\nVéhicule : " . ($voiture ?: '-') . "\nDemande : " . ($besoin ?: '-') . "\n\nMessage :\n$msg\n";
+if ($piece !== '') $corps = "PIÈCE PAR COLIS" . ($fiche ? " - fiche $fiche" : '') . "\nPièce : $piece\nRéférence : " . ($ref ?: '-') . "\nAdresse de retour : " . ($adresse ?: '-') . "\n\n" . $corps;
 $pieces = []; $total = 0;
 if (isset($_FILES['photos']['name']) && is_array($_FILES['photos']['name'])) {
     $types = ['image/jpeg' => 'jpg', 'image/png' => 'png', 'image/webp' => 'webp', 'image/heic' => 'heic', 'image/heif' => 'heif'];
@@ -53,4 +56,4 @@ $tetes = ['From' => "OPM site internet <$from>", 'Reply-To' => $mail ?: $from, '
 $ok = false;
 foreach ($dest as $d) $ok = mail($d, $sujet, $corps_mime, $tetes, '-f' . $from) || $ok;
 if (!$ok) page('Le message n’est pas parti', 'Un problème technique est survenu. Le plus simple est de nous appeler.');
-header('Location: merci.html', true, 303);
+header('Location: ' . ($piece !== '' ? 'fiche-colis.html?ok=1' : 'merci.html'), true, 303);
