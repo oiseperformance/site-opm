@@ -1,0 +1,9 @@
+(()=>{const $=i=>document.getElementById(i),f=$('env');if(!f)return;const G=window.GAINS||{},S=window.SEULES;
+const opt=(e,l)=>{e.textContent='';for(const x of l)e.add(new Option(x))},ms=()=>(G[$('ma').value]||{})[$('mo').value]||[];
+const gain=()=>{const m=ms().find(m=>m[0]===$('mt').value),g=$('gain');g.textContent='';const a=(t,b,c)=>{const d=document.createElement('div'),s=document.createElement('b');s.textContent=b;d.append(t,s,c);g.append(d)};if(m&&m[3]){a('Origine',m[2]+' ch',m[4]+' Nm');a('Stage 1 estimé',m[3]+' ch',m[5]+' Nm')}$('gn').textContent=m&&m[3]?'Estimation indicative, à confirmer sur le fichier.':'Gain donné après lecture du fichier.'};
+const mot=()=>{opt($('mt'),[...ms().map(m=>m[0]),'Autre moteur']);gain()},mod=()=>{const l=Object.keys(G[$('ma').value]||{});opt($('mo'),[...l,'Autre modèle']);mot()};
+opt($('ma'),[...Object.keys(G),'Autre marque']);$('ma').value='Peugeot';mod();$('ma').onchange=mod;$('mo').onchange=mot;$('mt').onchange=gain;
+const C=[...f.querySelectorAll('[name="presta[]"]')],tot=()=>{$('tot').textContent=C.filter(c=>c.checked).reduce((a,c)=>a+ +c.dataset.prix,0)};
+C.forEach(c=>c.onchange=()=>{if(c.checked)C.forEach(x=>{if(x!==c&&((S.includes(c.value)&&S.includes(x.value))||['or','ck'].includes(c.value)||['or','ck'].includes(x.value)))x.checked=false});tot()});tot();
+$('fi').onchange=e=>{const x=e.target.files[0];$('fn').textContent=x?x.name:'Choisir le fichier lu';$('dz').classList.toggle('on',!!x);$('fe').textContent=x&&x.size>16*1048576?'Ce fichier dépasse 16 Mo.':''};
+f.onsubmit=e=>{if($('fe').textContent){e.preventDefault();return}$('voiture').value=[$('ma').value,$('mo').value.replace(/ \(.*\)/,''),$('mt').value].join(' ');const b=f.querySelector('button');b.disabled=true;b.textContent='Envoi en cours…'};addEventListener('pageshow',()=>{const b=f.querySelector('button');b.disabled=false;b.textContent='Envoyer le fichier'})})();
