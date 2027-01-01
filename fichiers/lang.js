@@ -1,4 +1,10 @@
-(()=>{const T=`Problème AdBlue|AdBlue problem
+(()=>{const T=`Fichier déjà modifié|File already modified
+Oui, tout seul, sur la plupart des Bosch EDC16, EDC17, MED17 et MD1. Pour les autres, votre outil le recalcule à l’écriture. Contrôlez-le toujours avant d’écrire.|Yes, automatically, on most Bosch EDC16, EDC17, MED17 and MD1. For the others, your tool recalculates it when writing. Always check it before writing.
+Corrigé|Corrected
+Déjà juste|Already correct
+À contrôler avec votre outil|To be checked with your tool
+Votre outil doit confirmer le checksum avant l’écriture.|Your tool must confirm the checksum before writing.
+Problème AdBlue|AdBlue problem
 AdBlue|AdBlue
 Autonomie, dosage, urée|Range, dosing, urea
 Problème NOx|NOx problem

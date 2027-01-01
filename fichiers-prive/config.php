@@ -12,7 +12,7 @@ return [
  'prestations'=>[ // code => nom, précision, crédits, catégorie, automatique possible
   's1'=>['Stage 1','Moteur d’origine',80,'Puissance',1],'s2'=>['Stage 2','Pièces changées',120,'Puissance',0],'ec'=>['Éco','Diesel',70,'Puissance',1],
   'e85'=>['Éthanol E85','Essence',100,'Carburant',1],'bv'=>['Boîte auto','DSG, convertisseur',80,'Transmission',1],
-  'ck'=>['Checksum','Correction seule',20,'Contrôle',0],'or'=>['Retour origine','Vous n’avez plus l’original',40,'Contrôle',0],
+  'ck'=>['Checksum','Fichier déjà modifié',20,'Contrôle',0],'or'=>['Retour origine','Vous n’avez plus l’original',40,'Contrôle',0],
   'ss'=>['Start & Stop','Arrêt au démarrage',30,'Options',1],'hs'=>['Démarrage à chaud','Moteur long à repartir',20,'Options',1],'lc'=>['Launch control','Départ arrêté, circuit',45,'Options',1],
   'af'=>['Affichage sport','Puissance et couple au tableau',40,'Options',1],'cy'=>['Cylindres actifs','Plus de coupure de cylindres',20,'Options',1],'vm'=>['Vitesse maxi','Voiture, sur circuit',30,'Options',1],
   'fl'=>['Mode flotte','Vitesse ou puissance bridée',20,'Options',0],
