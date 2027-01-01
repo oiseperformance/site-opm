@@ -18,6 +18,7 @@ return [
  'bonus'=>[200=>10,300=>20,500=>50], // crédits offerts,
  'packs'=>[100,200,300,500], // crédits proposés à la recharge
  'ia_modele'=>'claude-opus-5-6',
+ 'liens_carte'=>[100=>'https://buy.stripe.com/5kQ14n50zbKKaQ28bRbMQ00',200=>'https://buy.stripe.com/cNi00jeB9022f6ieAfbMQ01',300=>'https://buy.stripe.com/28EaEX1On9CC0bo9fVbMQ02',500=>'https://buy.stripe.com/aFaeVddx50223nAfEjbMQ03'], // pages Stripe, utilisées tant que la clé n’est pas posée
  'place'=>1000, // Mo de l’hébergement
  'seules'=>['s1','s2','ec','ck','or'],
 ];
