@@ -80,3 +80,20 @@ html{scroll-behavior:smooth;scroll-padding-top:80px}.h{font-size:clamp(32px,4vw,
 @media(max-width:860px){.app .top .w{padding-inline:16px}}@media(max-width:480px){.top nav{gap:2px}.top nav a:not(.btn){padding:11px 6px}.top .btn.s{padding:8px 10px;font-size:15px}.top nav .lang{display:none}.qui{gap:6px}}
 footer .lang{padding-inline:0;text-align:left}@media(max-width:760px){footer .lang{font-size:inherit}}
 @media(max-width:480px){.kp a:nth-child(3):last-child{grid-column:1/-1}}.app main>.lang{margin:0 0 90px clamp(8px,2.6vw,36px)}
+
+/* v16 : audit téléphone et finitions */
+.exm{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;max-width:none;margin:0;padding:12px 16px;border-top:1px solid var(--l);font-size:15px;line-height:1.35;color:var(--mut)}.exm b{padding:3px 11px;border-radius:7px;background:#45350f;color:#ffdd94;font-size:16px}.exm span{flex:1 1 220px}
+@media(max-width:760px),(max-height:500px) and (pointer:coarse){.ct2{display:none}.cd{grid-template-columns:1fr}}
+.top .w>a{flex:none;display:flex;align-items:center;min-height:44px}.top nav .btn{margin-left:6px}.qui a{min-height:44px;display:inline-flex;align-items:center}.qui .pf1{flex:none}
+@media(max-width:1000px){.top nav .lo[href^="#"]{display:none}}
+@media(max-width:480px){.top img{height:32px}.top nav{gap:4px}.top nav .btn.s{margin-left:8px}.top nav a:not(.btn){padding:11px 4px}}
+@media(max-width:380px){.top img{height:30px}.top nav a:not(.btn),.top nav .btn.s{font-size:14px}.top nav .btn.s{padding:8px 9px}.qui a{padding:9px 10px}}
+::placeholder{color:var(--mut);opacity:1}
+.h+.bx,.h+.kp,.h+.gr{margin-top:22px}.gr:not(.tr):not(.gr2){row-gap:0}form>.btn+.nt,form+.nt{margin-top:16px}.main .lg{margin-bottom:12px}.main h2{margin:0}.co{align-items:baseline}.pli small{font-weight:400}
+.bx>summary{min-height:44px;padding:8px 0;margin:-8px 0}.bx[open]>summary{margin-bottom:8px}.cli>summary{display:flex;align-items:center}
+.pd .acts{gap:0 22px}.pd .acts a,.fiche .np>a,.pa>p>a:only-child:not(.btn),.pg>p>a:only-child:not(.btn){display:inline-flex;align-items:center;min-height:44px}
+.app .pa:has(+.lang){padding-bottom:0}.app main>.lang{margin-bottom:30px}.mt2{display:none}
+@media(max-width:860px){.app main>.lang{margin-bottom:96px}.pf{background:linear-gradient(0deg,rgba(15,18,22,.94) 0,rgba(15,18,22,.55) 60%,rgba(15,18,22,.1) 100%),url(golf.jpg) 50% 40%/cover}}
+@media(max-width:760px){footer p a{display:inline-block;padding:6px 0}footer .lang{min-height:44px}}
+@media(max-width:480px){.acts>.btn:not(.s){flex:1 1 auto}.fi{flex-wrap:wrap}.fi input[type=search]{flex:1 1 100%;font-size:16px}.fi .btn{flex:1}.bar .sg button{flex:1 1 auto;padding:8px 6px;font-size:15px}.mh .pt{display:none}.mt2{display:block;margin:22px 0 0}.mt2 .btn{width:100%}.axe.m span{font-size:13px;white-space:nowrap}.axe.m span:nth-child(odd){visibility:hidden}}
+@media print{.lang{display:none!important}}

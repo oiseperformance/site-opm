@@ -1,4 +1,24 @@
-(()=>{const T=`Cartographies|Maps
+(()=>{const T=`Vous lisez.|You read.
+Nous préparons.|We prepare.
+Vous écrivez.|You write.
+Stage 1, stage 2, éthanol et boîte auto. Le file service des garages et des préparateurs.|Stage 1, stage 2, ethanol and automatic gearbox. The file service for garages and tuners.
+Voir les prix|See prices
+Lecture OBD, 2 Mo|OBD read, 2 MB
+Lu dans le fichier|Read from the file
+Carte de couple|Torque map
+De l’origine au stage 1|From stock to stage 1
+au maximum|at peak
+Un mail prévient l’atelier|An email tells the workshop
+L’original reste dans votre dossier. Vous pouvez le reprendre à tout moment, sans payer.|The original stays in your job. You can get it back at any time, free of charge.
+Déposer|Upload
+Préparer|Prepare
+Écrire|Write
+Ce que vous pouvez demander|What you can order
+Moteur d’origine. Plus de couple et de puissance, réglés sur la lecture de la voiture.|Stock engine. More torque and power, set on the car’s own read.
+par fichier|per file
+Moteurs essence seulement, seul ou avec un stage 1.|Petrol engines only, alone or with a stage 1.
+Pour un moteur avec des pièces changées. Toujours vérifié par l’atelier.|For an engine with upgraded parts. Always checked by the workshop.
+Cartographies|Maps
 Gains|Gains
 Prix|Prices
 Questions|FAQ
@@ -28,7 +48,54 @@ Chaque carte est montée là où le moteur a de la marge, pas d’un pourcentage
 Sur votre lecture|Based on your read
 Le travail part du fichier de la voiture, avec sa version de logiciel.|We work from the car’s own file and software version.
 Votre prix, votre marge|Your price, your margin
-Cartographies d’exemple, faites pour montrer le principe. Elles ne viennent pas d’un véhicule réel.|Sample maps, made to show the principle. They do not come from a real vehicle.
+Exemple|Example
+Chiffres inventés pour montrer le principe. Ils ne viennent d’aucun véhicule.|Made-up figures, to show the principle. They do not come from any vehicle.
+Voir toutes les marques|See all makes
+Ouvrir mon espace|Open my account
+Dodge et RAM|Dodge and RAM
+SsangYong et KGM|SsangYong and KGM
+Client|Customer
+Atelier|Workshop
+Boîte DSG, tout est d’origine.|DSG gearbox, everything is standard.
+Votre fichier demande un travail à la main. L’ingénieur le prépare pendant les heures d’ouverture, du lundi au vendredi de 9 h à 18 h 30 et le samedi de 10 h à 17 h. Vous recevez un mail dès qu’il est prêt.|Your file needs work by hand. The engineer prepares it during opening hours, Monday to Friday 9:00 to 18:30 and Saturday 10:00 to 17:00. You get an email as soon as it is ready.
+Référence|Reference
+Rien de nouveau|Nothing new
+Les nouveaux messages et les fichiers prêts s’affichent ici.|New messages and ready files appear here.
+Dossier remboursé|Job refunded
+Message de l’atelier|Message from the workshop
+Pas encore de message.|No messages yet.
+Aucun dossier ici.|No jobs here.
+Aucun mouvement.|No transactions yet.
+Pas encore de facture. Elles se créent toutes seules à chaque recharge payée.|No invoices yet. They are created automatically at each paid top-up.
+Votre premier fichier|Your first file
+Lisez le calculateur avec votre outil, puis déposez la lecture ici. Vous suivez tout dans le dossier.|Read the ECU with your tool, then upload the read here. You follow everything in the job.
+L’atelier vous contacte pour le paiement. Les crédits arrivent dès qu’il est reçu.|We will contact you about payment. The credits arrive as soon as it is received.
+Adresse de votre société, pour la facture|Your company address, for the invoice
+Cette fiche est prévue pour un fichier de puissance prêt.|This sheet is for a power file that is ready.
+Marque introuvable|Make not found
+Page introuvable|Page not found
+Retour à l’accueil|Back to home
+Mail ou mot de passe incorrect.|Wrong email or password.
+Votre compte n’est pas encore accepté par l’atelier.|Your account has not been approved yet.
+Votre fichier est prêt.|Your file is ready.
+Fichier reçu. Notre ingénieur motoriste prend la main.|File received. Our engine engineer takes over.
+Notre ingénieur motoriste reprend le fichier.|Our engine engineer is reworking the file.
+Expliquez ce qui ne va pas.|Explain what is wrong.
+Fichier pas encore prêt.|File not ready yet.
+Pièce introuvable.|Attachment not found.
+Version introuvable.|Version not found.
+Cette photo est illisible.|This photo cannot be read.
+Ce PDF est illisible.|This PDF cannot be read.
+La page a expiré. Recommencez.|The page has expired. Please try again.
+Envoi trop lourd : 16 Mo maximum.|Upload too large: 16 MB maximum.
+Fichier trop lourd : 16 Mo maximum.|File too large: 16 MB maximum.
+Fichier trop petit pour une lecture de calculateur.|File too small to be an ECU read.
+Le fichier n’est pas arrivé. Vérifiez sa taille : 16 Mo maximum.|The file did not arrive. Check its size: 16 MB maximum.
+Merci. L’atelier vérifie le paiement, puis ajoute vos crédits.|Thank you. We check the payment, then add your credits.
+Paiement en cours de confirmation. Vos crédits arrivent dans quelques minutes.|Payment being confirmed. Your credits arrive in a few minutes.
+Le paiement par carte n’est pas encore ouvert.|Card payment is not open yet.
+Ce lien n’est plus valable|This link is no longer valid
+Le portail OPM File Service, avec les crédits et les dossiers en cours|The OPM File Service portal, with credits and current jobs
 Combien gagne le véhicule de votre client ?|How much will your customer’s vehicle gain?
 Marque|Make
 Modèle|Model
@@ -113,7 +180,7 @@ Remplissez la demande avec votre SIRET. L’atelier vérifie la société, puis 
 Comment payer ?|How do I pay?
 Avec des crédits : 1 crédit = 1 €. Vous rechargez dans votre espace par carte, PayPal, virement ou espèces. Des crédits sont offerts à partir de 200 €.|With credits: 1 credit = €1. Top up in your account by card, PayPal, bank transfer or cash. Bonus credits from €200.
 En combien de temps arrive le fichier ?|How long does the file take?
-Si la version du logiciel est déjà connue du service, le fichier est prêt tout de suite. Sinon notre ingénieur motoriste prend la main et le prépare pendant ses heures d’ouverture et vous recevez un mail. Pour une urgence, appelez.|If we already know the software version, the file is ready straight away. Otherwise our engineer prepares it during opening hours and you get an email. If it is urgent, call.
+Si la version du logiciel est déjà connue du service, le fichier est prêt tout de suite. Sinon, notre ingénieur motoriste le prépare pendant les heures d’ouverture et vous recevez un mail. Pour une urgence, appelez.|If we already know the software version, the file is ready straight away. Otherwise our engineer prepares it during opening hours and you get an email. If it is urgent, call.
 Et si le fichier ne convient pas ?|What if the file is not right?
 Demandez une correction depuis le dossier en décrivant le problème. Le technicien reprend le fichier avec tout l’historique.|Ask for a correction from the job and describe the problem. The technician reworks the file with the full history.
 Peut-on revenir à l’origine ?|Can I go back to the original?
@@ -179,7 +246,8 @@ L’état du véhicule, la compatibilité de votre outil, le checksum avant l’
 Les gains affichés|The gains shown
 Les puissances, les couples et les courbes sont des estimations calculées à partir de notre catalogue. Ce ne sont pas des mesures au banc.|Power, torque and curves are estimates calculated from our catalogue. They are not dyno measurements.
 Vos données|Your data
-Nous gardons votre société, SIRET, téléphone, mail, fichiers et messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : 06 22 13 25 61 ou oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte. Les réponses signées Assistant sont automatiques : le véhicule, le calculateur et les messages du dossier sont alors envoyés à Anthropic, qui fournit l’outil, sans votre société ni vos coordonnées.|We keep your company, SIRET, phone, email, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: +33 6 22 13 25 61 or oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. If you pay online, Stripe or PayPal handles the payment; we never receive your card number. Replies signed Assistant are automatic: the vehicle, the ECU and the job messages are then sent to Anthropic, which provides the tool, without your company or contact details.
+Nous gardons votre société, SIRET, téléphone, mail, fichiers et messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : 06 22 13 25 61 ou oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte. Les réponses signées Assistant sont automatiques : le véhicule, le calculateur et les messages du dossier sont alors envoyés à Anthropic, qui fournit l’outil, sans votre société ni vos coordonnées.|We keep your company, SIRET, phone, email, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: +33 6 22 13 25 61 or oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number. Replies signed Assistant are automatic: the vehicle, the ECU and the job messages are then sent to Anthropic, which provides the tool, without your company or contact details.
+Nous gardons votre société, SIRET, téléphone, mail, fichiers et messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : 06 22 13 25 61 ou oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte.|We keep your company, SIRET, phone, email, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: +33 6 22 13 25 61 or oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number.
 Connectez-vous pour continuer.|Log in to continue.
 Nouveau fichier|New file
 Dossiers|Jobs
@@ -375,12 +443,12 @@ Pièce jointe trop lourde : 8 Mo maximum.|Attachment too large: 8 MB maximum.
 Pièce jointe refusée. Formats acceptés : photo, PDF, CSV, TXT ou LOG.|Attachment refused. Accepted formats: photo, PDF, CSV, TXT or LOG.
 Atelier ouvert|Workshop open
 Fermé|Closed`;
-const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
+const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
 // Noms de prestations dans une ligne de dossier : N° 9, Stage 1 + Éthanol E85, date
 const tr=s=>{const t=s.replace(/\s+/g,' ').trim();if(!t)return null;let r=D.get(t);if(r===undefined)for(const[a,b]of R)if(a.test(t)){r=t.replace(a,b);break}
  if(r===undefined&&(/^N° \d+, /.test(t)||/ \+ /.test(t))){r=t.replace(/^N° /,'No. ').split(', ').map(p=>p.split(' + ').map(q=>D.get(q)||q).join(' + ')).join(', ')}
  if(r===undefined||r===t)return null;return(/^\s/.test(s)?' ':'')+r+(/\s$/.test(s)?' ':'')};
-const no='script,style,.me,[data-fr]',A=['placeholder','aria-label','alt'];
+const no='script,style,.me:not(.lg),[data-fr]',A=['placeholder','aria-label','alt'];
 const noeud=n=>{const p=n.parentElement;if(!p||p.closest(no))return;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);const r=tr(n.data);if(r!==null)n.data=r};
 const passe=e=>{if(e.nodeType===3)return noeud(e);if(e.nodeType!==1)return;const w=document.createTreeWalker(e,4);while(w.nextNode())noeud(w.currentNode);for(const x of[e,...e.querySelectorAll('[placeholder],[aria-label],[alt]')])for(const a of A){const v=x.getAttribute(a),r=v&&tr(v);if(r)x.setAttribute(a,r)}};
 let en=false;try{en=localStorage.getItem('langue')==='en'}catch(e){}
