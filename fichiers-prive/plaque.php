@@ -16,7 +16,7 @@ function plq_appel($plaque,$pays,$cle){$c=curl_init((getenv('FS_PLAQUE_URL')?:'h
  if($n!==200){error_log('OPM plaque : réponse '.$n);return['panne',null];}return['ok',$d];}
 // On ne garde que la fiche technique : ni numéro de châssis, ni rien sur le propriétaire.
 function plq_fiche($d){$e=mb_strtoupper(plq_txt($d['energieNGC']??'').' '.plq_txt($d['type_moteur']??''));$nb=fn($k)=>preg_match('/\d+(?:[.,]\d+)?/',plq_txt($d[$k]??''),$m)?(int)round((float)str_replace(',','.',$m[0])):0;
- $ch=$nb('puisFiscReelCH');$kw=$nb('puisFiscReelKW');if(!$ch&&$kw)$ch=(int)round($kw*1.35962);$dt=plq_txt($d['date1erCir_us']??'',10);
+ $ch=$nb('puisFiscReelCH');$kw=$nb('puisFiscReelKW');if(!$ch&&$kw)$ch=(int)round($kw*1.35962);if(!$ch)$ch=$nb('puisFiscReel');$dt=plq_txt($d['date1erCir_us']??'',10);
  return['marque'=>plq_txt($d['marque']),'modele'=>plq_txt($d['modele']??''),'version'=>plq_txt($d['version']??''),'ch'=>$ch,'kw'=>$kw,'ccm'=>$nb('ccm'),
   'carbu'=>preg_match('/DIESEL|GAZOLE|GASOIL|\bGO\b/',$e)?'d':(preg_match('/ESS|PETROL|GASOLINE|BENZIN|ETHANOL|\bES\b|GPL/',$e)?'e':''),'energie'=>mb_convert_case(mb_strtolower(plq_txt($d['energieNGC']??'',30)),MB_CASE_TITLE),
   'annee'=>preg_match('/^(\d{4})-/',$dt,$m)?(int)$m[1]:0,'date'=>preg_match('/^(\d{4})-(\d\d)/',$dt,$m)?$m[2].'/'.$m[1]:'','moteur'=>str_replace('_',' ',plq_txt($d['code_moteur']??'',60)),
