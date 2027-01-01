@@ -14,7 +14,8 @@ return [
   'da'=>['Panne AdBlue','Diagnostic, système gardé',20,'Panne',0],'df'=>['Panne FAP','Diagnostic, système gardé',20,'Panne',0],'dg'=>['Panne EGR','Diagnostic, système gardé',20,'Panne',0],'dl'=>['Panne lambda','Diagnostic, système gardé',20,'Panne',0],'di'=>['Autre panne','Codes défaut à comprendre',20,'Panne',0]],
  'options'=>['ss','hs','lc','af','cy','vm','fl'],'isolees'=>['or','ck'],'pannes'=>['da','df','dg','dl','di'],
  'types'=>['auto'=>['Voiture ou utilitaire',0],'pl'=>['Poids lourd',180],'tp'=>['Agricole ou TP',180],'mo'=>['Moto ou quad',110],'ba'=>['Bateau ou jet-ski',110]], // prix du stage 1 ; stage 2 : 40 de plus
- 'remise_e85'=>30, // stage 1 + éthanol ensemble
+ 'remise_e85'=>30,'urgent'=>15,'delai'=>[60,30], // priorité, et attente visée en minutes : normale, prioritaire
+  // stage 1 + éthanol ensemble
  'bonus'=>[200=>10,300=>20,500=>50], // crédits offerts,
  'mini'=>10,'maxi'=>1000, // recharge libre, en euros
  'packs'=>[20,50,80,100,200,300,500], // crédits proposés à la recharge
