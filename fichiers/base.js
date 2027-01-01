@@ -1,0 +1,6 @@
+// Envoie les fichiers choisis un par un dans « Ma base »
+(()=>{const f=document.getElementById('bin');if(!f)return;const i=document.getElementById('bif'),t=document.getElementById('bit'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{e.preventDefault();const l=[...i.files];if(!l.length)return;b.disabled=true;let n=0,d=0;const r=[];const garde=x=>{x.preventDefault()};addEventListener('beforeunload',garde);
+for(let k=0;k<l.length;k++){const x=l[k];t.textContent='Fichier '+(k+1)+' sur '+l.length+' : '+x.name;if(x.size>16777216){r.push(x.name+' (plus de 16 Mo)');continue}if(/\.(exe|mp4|jpe?g|png|pdf|apk|rar|7z|mmf|crdownload|html|md|txt)$/i.test(x.name)){r.push(x.name+' (pas un bin)');continue}
+const q=new FormData;q.append('csrf',f.elements.csrf.value);q.append('a','bin');q.append('genre',document.getElementById('big').value);q.append('fichier',x);try{const h=await fetch('?p=base',{method:'POST',body:q,credentials:'same-origin'}),j=await h.json();if(j.ok){n+=j.n;if(!j.n)d++}else r.push(x.name+' : '+j.t)}catch(_){r.push(x.name+' (envoi raté)')}}
+removeEventListener('beforeunload',garde);b.disabled=false;f.reset();t.textContent=n+' rangés'+(d?', '+d+' déjà connus':'')+(r.length?'. Laissés de côté : '+r.join(', '):'')+'.'})})();
