@@ -1,4 +1,29 @@
-(()=>{const T=`Ouvert 24 h/24|Open 24/7
+(()=>{const T=`Envoi du fichier|Sending the file
+Lecture du calculateur|Reading the ECU
+Version du logiciel|Software version
+Recherche du réglage|Looking for the tune
+Préparation du fichier|Preparing the file
+Envoi|Sending
+Lecture|Reading
+Identification|Identifying
+Recherche|Searching
+Préparation|Preparing
+Réglage trouvé|Tune found
+À préparer à la main|To be prepared by hand
+octets modifiés|bytes changed
+Fichier prêt|File ready
+En cours|In progress
+depuis un instant|just now
+depuis|for
+Voir mes dossiers|See my jobs
+Revenir au formulaire|Back to the form
+La connexion a coupé. Votre fichier n’est pas parti, réessayez.|The connection dropped. Your file was not sent, please try again.
+La réponse n’est pas arrivée. Regardez dans vos dossiers avant de renvoyer.|No answer came back. Check your jobs before sending again.
+Votre fichier est en cours|Your file is in progress
+Regardez votre fichier avancer|Watch your file move forward
+Dès l’envoi, vous suivez chaque étape en direct : lecture, calculateur, logiciel, réglage, fichier prêt.|As soon as you send it, you follow each step live: read, ECU, software, tune, file ready.
+Démonstration. Chaque étape affichera les informations de votre fichier.|Demonstration. Each step will show your own file’s information.
+Ouvert 24 h/24|Open 24/7
 ouvert, week-end compris|open, weekends included
 Votre fichier demande un travail à la main. L’ingénieur le prépare dès que possible. Vous recevez un mail dès qu’il est prêt.|Your file needs work by hand. The engineer prepares it as soon as possible. You get an email when it is ready.
 Si la version du logiciel est déjà connue du service, le fichier est prêt tout de suite. Jour et nuit, week-end compris. Sinon, notre ingénieur motoriste le prépare à la main et vous recevez un mail : c’est plus long. En cas d’urgence, cochez la priorité dans la demande.|If we already know the software version, the file is ready straight away, day and night, weekends included. Otherwise our engine engineer prepares it by hand and you get an email: it takes longer. If it is urgent, tick priority in the request.
@@ -365,7 +390,7 @@ Télécharger le fichier|Download the file
 Fiche pour mon client|Sheet for my customer
 Comment s’est passé ce fichier ?|How did this file go?
 Note sur 5|Rating out of 5
-Un mot pour l’atelier, facultatif|A word for the workshop, optional
+Un mot pour nous, facultatif|A word for the workshop, optional
 Envoyer ma note|Send my rating
 Échanges|Messages
 Votre message|Your message
