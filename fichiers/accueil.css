@@ -1,7 +1,7 @@
 /* Accueil du portail */
 .ac{background:#0f1216;border-bottom:1px solid var(--l);overflow:hidden}
 .ac .w{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.08fr);gap:40px clamp(36px,5vw,84px);align-items:center;min-height:min(760px,calc(100vh - 67px));padding-block:56px 64px}
-.ac h1{font-size:clamp(46px,5.05vw,74px);line-height:1;letter-spacing:-.01em;margin:0 0 26px}.ac h1 span{display:block}.ac h1 .r{color:#f0343f}
+.ac h1{font-size:clamp(41px,4.75vw,72px);line-height:1;letter-spacing:-.01em;margin:0 0 26px}.ac h1 span{display:block}.ac h1 .r{color:#f0343f}
 .ac .ch{font-size:20px;color:#d3d8df;max-width:40ch;margin:0}.ac .acts{margin-top:30px}.ac .hs{color:var(--mut);margin-top:26px}
 .dvw{background:var(--p);border:1px solid #465261;border-radius:16px;box-shadow:0 30px 70px rgba(0,0,0,.5);overflow:hidden}
 .dvb{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--l);font-weight:600}.dvb small{font-weight:400;font-size:15px}
@@ -21,3 +21,5 @@
 @media(max-width:480px){.ac .w{padding-block:34px 40px}.ac h1{margin-bottom:18px}.ac .ch{font-size:18px}.dvs{height:392px}.dsc{padding:16px}.dsc.c{padding:0}.dfi{padding:16px;gap:12px}.dle{left:16px}.dva{right:16px}.dva b{font-size:34px}.dvb{padding:12px 16px}.dvt button{font-size:16px}.dok b{font-size:27px}.dco p{grid-template-columns:64px 1fr 62px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.vu .dlu div{opacity:1}.vu .dba i{width:100%}.vu .dco i{transform:scaleX(var(--k))}}
 .dsc:last-child{display:flex;flex-direction:column;justify-content:center}.dvs{height:430px}.dvb{min-height:58px}@media(min-width:1001px){.dvw{transform:perspective(1800px) rotateY(-4deg);transition:transform .5s}.dvw:hover,.dvw:focus-within{transform:none}}@media(max-width:480px){.dvs{height:392px}}@media(prefers-reduced-motion:reduce){.dvw{transform:none}}
+.ac .fsn{font:700 clamp(25px,2.3vw,34px)/1 BarlowS,Arial,sans-serif;color:#fff;margin:0 0 20px;padding-left:16px;border-left:5px solid var(--red)}.ac .fsn b{color:#f0343f}
+@media(max-width:480px){.ac h1{font-size:clamp(36px,12.1vw,52px)}}

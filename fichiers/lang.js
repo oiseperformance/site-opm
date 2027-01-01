@@ -1,4 +1,7 @@
-(()=>{const T=`Vous lisez.|You read.
+(()=>{const T=`Votre atelier.|Your workshop.
+Notre savoir-faire.|Our expertise.
+Envoyez votre lecture, récupérez un fichier prêt à écrire. Stage 1, stage 2, éthanol et boîte auto, pour les garages et les préparateurs.|Send your read, get a file ready to write. Stage 1, stage 2, ethanol and automatic gearbox, for garages and tuners.
+Vous lisez.|You read.
 Nous préparons.|We prepare.
 Vous écrivez.|You write.
 Stage 1, stage 2, éthanol et boîte auto. Le file service des garages et des préparateurs.|Stage 1, stage 2, ethanol and automatic gearbox. The file service for garages and tuners.
