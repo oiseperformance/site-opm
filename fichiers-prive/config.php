@@ -16,9 +16,10 @@ return [
  'types'=>['auto'=>['Voiture ou utilitaire',0],'pl'=>['Poids lourd',180],'tp'=>['Agricole ou TP',180],'mo'=>['Moto ou quad',110],'ba'=>['Bateau ou jet-ski',110]], // prix du stage 1 ; stage 2 : 40 de plus
  'remise_e85'=>30, // stage 1 + éthanol ensemble
  'bonus'=>[200=>10,300=>20,500=>50], // crédits offerts,
- 'packs'=>[100,200,300,500], // crédits proposés à la recharge
+ 'mini'=>10,'maxi'=>1000, // recharge libre, en euros
+ 'packs'=>[20,50,80,100,200,300,500], // crédits proposés à la recharge
  'ia_modele'=>'claude-opus-5-6',
- 'liens_carte'=>[100=>'https://buy.stripe.com/5kQ14n50zbKKaQ28bRbMQ00',200=>'https://buy.stripe.com/cNi00jeB9022f6ieAfbMQ01',300=>'https://buy.stripe.com/28EaEX1On9CC0bo9fVbMQ02',500=>'https://buy.stripe.com/aFaeVddx50223nAfEjbMQ03'], // pages Stripe, utilisées tant que la clé n’est pas posée
+ 'liens_carte'=>[0=>'https://buy.stripe.com/eVq4gz78H4ii5vI63JbMQ08',10=>'https://buy.stripe.com/14A3cv8cL9CC5vI0JpbMQ04',20=>'https://buy.stripe.com/8x2cN5eB9eWWbU68bRbMQ05',50=>'https://buy.stripe.com/3cIeVd2Sr4ii8HUbo3bMQ06',80=>'https://buy.stripe.com/eVq14n1On9CCf6i9fVbMQ07',100=>'https://buy.stripe.com/5kQ14n50zbKKaQ28bRbMQ00',200=>'https://buy.stripe.com/cNi00jeB9022f6ieAfbMQ01',300=>'https://buy.stripe.com/28EaEX1On9CC0bo9fVbMQ02',500=>'https://buy.stripe.com/aFaeVddx50223nAfEjbMQ03'], // 0 : montant libre. Pages Stripe, utilisées tant que la clé n’est pas posée
  'place'=>1000, // Mo de l’hébergement
  'seules'=>['s1','s2','ec','ck','or'],
 ];

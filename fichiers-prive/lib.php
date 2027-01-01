@@ -25,6 +25,8 @@ function credit($u,$n,$motif){global $db;$x=q('UPDATE u SET credits=credits+? WH
 function prix($k,$type){global $P,$C;$b=$C['types'][$type][1]??0;$t=0;foreach($k as$x)$t+=$b&&$x==='s1'?$b:($b&&$x==='s2'?$b+40:$P[$x][2]);return in_array('s1',$k,true)&&in_array('e85',$k,true)?$t-$C['remise_e85']:$t;}
 // Paiement en ligne. La clé Stripe est collée par l’atelier, hors du site.
 function carte_cle(){global $C;$f=$C['donnees'].'/cle-stripe';return is_file($f)?trim((string)file_get_contents($f)):'';}
+function bonus($n){global $C;$b=0;foreach($C['bonus']as$m=>$x)if($n>=$m)$b=$x;return$b;}
+function montant_ok($n){global $C;return$n>=$C['mini']&&$n<=$C['maxi'];}
 function carte_ouverte(){global $C;return carte_cle()!==''||!empty($C['liens_carte']);}
 function stripe($chemin,$d=null,$cle=null){$c=curl_init((getenv('FS_STRIPE_URL')?:'https://api.stripe.com/v1/').$chemin);$o=[CURLOPT_RETURNTRANSFER=>1,CURLOPT_CONNECTTIMEOUT=>6,CURLOPT_TIMEOUT=>20,CURLOPT_HTTPHEADER=>['Authorization: Bearer '.($cle??carte_cle())]];if($d!==null)$o+=[CURLOPT_POST=>1,CURLOPT_POSTFIELDS=>http_build_query($d)];curl_setopt_array($c,$o);$r=json_decode((string)curl_exec($c),true);$n=curl_getinfo($c,CURLINFO_HTTP_CODE);if($n!==200){error_log('OPM paiement : réponse '.$n);return null;}return is_array($r)?$r:null;}
 // Ajoute les crédits d’une recharge, une seule fois
