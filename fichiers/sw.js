@@ -1,0 +1,5 @@
+// Affiche l'alerte : le texte est demandé au site, il ne passe pas par Google ou Apple.
+self.addEventListener('install',()=>self.skipWaiting());self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('push',e=>e.waitUntil((async()=>{let m={t:'OPM File Service',b:'Il y a du nouveau sur votre compte.',u:'?p=connexion'};try{const s=await self.registration.pushManager.getSubscription();if(s){const d=new FormData;d.append('ep',s.endpoint);const r=await fetch('./?p=pnmsg',{method:'POST',body:d});if(r.ok){const x=await r.json();if(x&&x.t)m=x}}}catch(x){}
+await self.registration.showNotification(m.t,{body:m.b,icon:'icone-192.png',badge:'icone-192.png',tag:m.u,renotify:true,data:m.u})})()));
+self.addEventListener('notificationclick',e=>{e.notification.close();const u=new URL(e.notification.data||'?p=connexion',self.registration.scope).href;e.waitUntil((async()=>{for(const c of await self.clients.matchAll({type:'window',includeUncontrolled:true}))if(c.url.startsWith(self.registration.scope)&&'focus'in c){await c.focus();return c.navigate(u)}return self.clients.openWindow(u)})())});

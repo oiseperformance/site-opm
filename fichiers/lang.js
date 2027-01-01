@@ -1,4 +1,70 @@
-(()=>{const T=`Véhicule reconnu dans le fichier|Vehicle recognised from the file
+(()=>{const T=`Tapez le code, la description s’affiche|Type the code, its meaning shows up
+Quel code défaut ?|Which fault code?
+P0401, ou un mot : turbo|P0401, or a word: turbo
+Retirer|Remove
+ABS et roues|ABS and wheels
+Capteur de roue, couronne, jeu de roulement, faisceau.|Wheel sensor, tone ring, bearing play, wiring.
+Filtre à carburant, pression de rampe demandée et mesurée, retours d’injecteurs, régulateur.|Fuel filter, requested and measured rail pressure, injector leak-off, regulator.
+Distribution|Timing
+Calage, niveau et pression d’huile, électrovanne de déphaseur, capteurs d’arbre à cames et de vilebrequin.|Timing marks, oil level and pressure, cam phaser valve, cam and crank sensors.
+Fuite d’admission ou d’échappement avant la sonde, chauffage et faisceau de la sonde, pression d’essence.|Intake or exhaust leak before the sensor, sensor heater and wiring, fuel pressure.
+Durites et échangeur, dépression, géométrie ou wastegate, pression demandée et mesurée.|Hoses and intercooler, vacuum, vanes or wastegate, requested and measured pressure.
+Air et pression|Air and pressure
+Filtre, durites et fuites, connecteur du capteur, valeur lue contact mis puis moteur tournant.|Filter, hoses and leaks, sensor connector, reading with ignition on then engine running.
+Température|Temperature
+Niveau de liquide, thermostat, sonde comparée à la température réelle.|Coolant level, thermostat, sensor compared with real temperature.
+Papillon et pédale|Throttle and pedal
+Propreté du boîtier papillon, connecteurs, valeurs des deux pistes, apprentissage.|Clean throttle body, connectors, values of both tracks, adaptation.
+Capteurs moteur|Engine sensors
+Connecteur, alimentation 5 V, masse, signal à l’oscilloscope.|Connector, 5 V supply, ground, signal on an oscilloscope.
+Allumage|Ignition
+Bougies, bobines (essai en croisant), injecteurs, compression.|Spark plugs, coils (swap test), injectors, compression.
+Préchauffage|Glow plugs
+Résistance de chaque bougie, boîtier et faisceau de préchauffage.|Resistance of each plug, glow control unit and wiring.
+Encrassement de la vanne, du conduit et du refroidisseur, commande et connecteur, débitmètre.|Clogged valve, pipe and cooler, control and connector, air flow meter.
+Fuite d’échappement, ratés d’allumage, comparaison des sondes avant et après.|Exhaust leak, misfires, sensor comparison before and after.
+Vapeurs d’essence|Fuel vapours
+Bouchon de réservoir, électrovanne de purge, tuyaux du canister.|Fuel cap, purge valve, canister hoses.
+Taux de suies et de cendres, tuyaux et capteur de pression différentielle, sondes de température, fin de régénération.|Soot and ash load, differential pressure pipes and sensor, temperature sensors, completed regeneration.
+Clé d’origine, antenne de lecture, batterie, clé apprise dans le calculateur.|Original key, reader coil, battery, key learnt in the ECU.
+Électrique et calculateur|Electrical and ECU
+Batterie, alternateur, masses, relais principal, puis alimentation du calculateur.|Battery, alternator, grounds, main relay, then ECU supply.
+Boîte de vitesses|Gearbox
+Niveau et état d’huile, mécatronique, capteurs de vitesse, embrayage.|Oil level and condition, mechatronics, speed sensors, clutch.
+Hybride|Hybrid
+Intervention réservée à une personne habilitée haute tension.|Work reserved for people qualified for high voltage.
+Volets|Flaps
+Tringlerie et axe des volets, encrassement du collecteur, actionneur et capteur de position.|Flap linkage and shaft, clogged manifold, actuator and position sensor.
+Niveau et qualité de l’AdBlue, cristaux sur l’injecteur, pression de la pompe, chauffage du réservoir.|AdBlue level and quality, crystals on the injector, pump pressure, tank heater.
+Sonde NOx et son faisceau, fuite d’échappement, dosage AdBlue.|NOx sensor and wiring, exhaust leak, AdBlue dosing.
+Réseau CAN|CAN network
+Batterie, fusibles, connecteurs et masses du module absent, résistance de ligne de 60 ohms.|Battery, fuses, connectors and grounds of the missing module, 60 ohm line resistance.
+Codes défaut|Fault codes
+Code ou mot|Code or word
+À contrôler d’abord|Check first
+P0401, turbo, FAP…|P0401, turbo, DPF…
+Un code indique un circuit ou une mesure hors norme, pas toujours la pièce à changer. Les codes en P1, et une partie des P2 et P3, dépendent du constructeur.|A code points to a circuit or a reading out of range, not always the part to replace. P1 codes, and some P2 and P3 codes, are manufacturer specific.
+Envoyer un fichier à l’ingénieur|Send a file to the engineer
+Ce code est propre au constructeur. Envoyez-le-nous avec la voiture : l’ingénieur vous répond.|This code is manufacturer specific. Send it to us with the vehicle: the engineer will reply.
+Aucun code trouvé.|No code found.
+Code propre au constructeur|Manufacturer specific code
+Code absent de notre liste|Code not in our list
+Codes défaut cités|Fault codes mentioned
+Code défaut|Fault code
+Code défaut, par exemple P0401|Fault code, for example P0401
+Chercher le code|Search the code
+Voir tous les codes défaut|See all fault codes
+Pour les fichiers ci-dessous, tout se passe sur votre appareil : rien n’est envoyé.|For the files below, everything happens on your device: nothing is sent.
+Alertes sur cet appareil|Alerts on this device
+Activer les alertes|Turn on alerts
+Soyez prévenu dès qu’il y a du nouveau, même site fermé.|Know as soon as there is news, even with the site closed.
+Activées. Vous êtes prévenu ici, même site fermé.|On. You are notified here, even with the site closed.
+Arrêter|Turn off
+Réessayer|Try again
+Votre navigateur les bloque. Autorisez les notifications de ce site dans ses réglages.|Your browser blocks them. Allow notifications for this site in its settings.
+L’alerte n’a pas pu être activée sur cet appareil.|Alerts could not be turned on for this device.
+Sur iPhone : touchez Partager, puis « Sur l’écran d’accueil ». Ouvrez ensuite l’application pour activer les alertes.|On iPhone: tap Share, then “Add to Home Screen”. Then open the app to turn on alerts.
+Véhicule reconnu dans le fichier|Vehicle recognised from the file
 Fichier lu|File read
 Continuez, puis tapez la plaque : le véhicule s’affiche tout seul.|Continue, then type the plate: the vehicle shows up by itself.
 Continuez, puis choisissez le véhicule.|Continue, then choose the vehicle.
@@ -430,8 +496,8 @@ L’état du véhicule, la compatibilité de votre outil, le checksum avant l’
 Les gains affichés|The gains shown
 Les puissances, les couples et les courbes sont des estimations calculées à partir de notre catalogue. Ce ne sont pas des mesures au banc.|Power, torque and curves are estimates calculated from our catalogue. They are not dyno measurements.
 Vos données|Your data
-Nous gardons votre mail, vos coordonnées de facturation, vos fichiers et vos messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte. Les réponses signées Assistant sont automatiques : le véhicule, le calculateur et les messages du dossier sont alors envoyés à Anthropic, qui fournit l’outil, sans votre société ni vos coordonnées.|We keep your email, billing details, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number. Replies signed Assistant are automatic: the vehicle, the ECU and the job messages are then sent to Anthropic, which provides the tool, without your company or contact details.
-Nous gardons votre mail, vos coordonnées de facturation, vos fichiers et vos messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte.|We keep your email, billing details, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number.
+Nous gardons votre mail, vos coordonnées de facturation, vos fichiers et vos messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous activez les alertes, l’adresse technique de votre navigateur est gardée jusqu’à leur arrêt ; Google, Mozilla, Microsoft ou Apple la reçoit pour réveiller votre appareil, sans le contenu du message. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte. Les réponses signées Assistant sont automatiques : le véhicule, le calculateur et les messages du dossier sont alors envoyés à Anthropic, qui fournit l’outil, sans votre société ni vos coordonnées.|We keep your email, billing details, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number. Replies signed Assistant are automatic: the vehicle, the ECU and the job messages are then sent to Anthropic, which provides the tool, without your company or contact details.
+Nous gardons votre mail, vos coordonnées de facturation, vos fichiers et vos messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous activez les alertes, l’adresse technique de votre navigateur est gardée jusqu’à leur arrêt ; Google, Mozilla, Microsoft ou Apple la reçoit pour réveiller votre appareil, sans le contenu du message. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte.|We keep your email, billing details, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number.
 Connectez-vous pour continuer.|Log in to continue.
 Nouveau fichier|New file
 Dossiers|Jobs
@@ -626,7 +692,7 @@ Pièce jointe trop lourde : 8 Mo maximum.|Attachment too large: 8 MB maximum.
 Pièce jointe refusée. Formats acceptés : photo, PDF, CSV, TXT, LOG, BIN, EEP ou HEX.|Attachment refused. Accepted formats: photo, PDF, CSV, TXT, LOG, BIN, EEP or HEX.
 Atelier ouvert|Workshop open
 Fermé|Closed`;
-const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
+const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(\d+) codes génériques, avec ce qu’il faut contrôler en premier\.$/,'$1 generic codes, with what to check first.'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
 // Noms de prestations dans une ligne de dossier : N° 9, Stage 1 + Éthanol E85, date
 const tr=s=>{const t=s.replace(/\s+/g,' ').trim();if(!t)return null;let r=D.get(t);if(r===undefined)for(const[a,b]of R)if(a.test(t)){r=t.replace(a,b);break}
  if(r===undefined&&(/^N° \d+, /.test(t)||/ \+ /.test(t))){r=t.replace(/^N° /,'No. ').split(', ').map(p=>p.split(' + ').map(q=>D.get(q)||q).join(' + ')).join(', ')}
