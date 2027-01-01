@@ -28,3 +28,7 @@ function plq_ligne($f){return implode(', ',array_filter([trim($f['marque'].' '.$
 function veh_connu($sw){if(!preg_match('/^(?:1037|10SW)\d{6}(?: \+ (?:1037|10SW)\d{6})*$/',$sw))return null;$n=[];foreach(['r','d']as$t)foreach(q('SELECT voiture,COUNT(*) k FROM '.$t.' WHERE sw=? GROUP BY voiture',[$sw])->fetchAll()as$x)$n[$x['voiture']]=($n[$x['voiture']]??0)+$x['k'];if(!$n)return null;
  $c=[];foreach(json_decode((string)file_get_contents(__DIR__.'/gains.json'),true)?:[]as$a=>$l)foreach($l as$o=>$m)foreach($m as$x)$c[$a.' '.preg_replace('/ \(.*\)/','',$o).' '.$x[0]][]=[$a,$o,$x[0]];
  $b=null;$bk=0;$eg=false;foreach($n as$v=>$k)if(isset($c[$v])){if($k>$bk){$b=$c[$v][0];$bk=$k;$eg=false;}elseif($k===$bk)$eg=true;}return$eg?null:$b;}
+
+// Lien secret du connecteur de facturation
+function plq_jeton(){global $C;$f=$C['donnees'].'/jeton-facture';return is_file($f)?trim((string)file_get_contents($f)):'';}
+function plq_nom($f){$t=fn($x)=>implode(' ',array_map(fn($m)=>preg_match('/^[A-ZÀ-Ý\-]{4,}$/u',$m)?mb_convert_case($m,MB_CASE_TITLE):$m,explode(' ',$x)));$n=trim($t($f['marque']).' '.$t($f['modele']).' '.$f['version']);return trim($n.($f['ch']&&!preg_match('/\b'.$f['ch'].' ?ch\b/i',$n)?' '.$f['ch'].' ch':''));}
