@@ -57,7 +57,7 @@ function ap_droit($x){return$x['droit']!==null?(int)$x['droit']===1:!ap_tiers($x
 
 // Deux noms de la même lecture : même date à la seconde, ou même nom une fois les mots du stage enlevés
 function ap_cle($n){$n=mb_strtolower(preg_replace('/\.(bin|ori|fw|dtf|zip)\b/i','',$n));$n=preg_replace('/(?:^|[-_ ]+)(?:ori|orig|original|origine|stock)(?=[-_ ]|$)/','',$n);$n=preg_replace(['/^job_\d+-/','/gamil[ _]charki-/','/_decrypted/','/[-_ ]*(?:stg|stage)[ _]?\d(?:_?v\d)?/','/[-_ ]*(?:e85(?:[_ ](?:flex|conversion))?|flexfuel_e85_plus)(?:_v\d)?/','/ ?\(\d\)/','/[^a-z0-9]+/'],['','','','','','',''],$n);return$n;}
-function ap_meme($a,$b){if(preg_match('/(?<!\d)20\d{12}(?!\d)/',$a,$x)&&preg_match('/(?<!\d)20\d{12}(?!\d)/',$b,$y))return$x[0]===$y[0];$a=ap_cle($a);$b=ap_cle($b);if(min(strlen($a),strlen($b))<14)return false;return$a===$b||str_ends_with($a,$b);}
+function ap_meme($a,$b){if(preg_match('/(?<!\d)20\d{12}(?!\d)/',$a,$x)&&preg_match('/(?<!\d)20\d{12}(?!\d)/',$b,$y))return$x[0]===$y[0];$a=ap_cle($a);$b=ap_cle($b);if($a===$b&&strlen($a)>=10)return true;if(min(strlen($a),strlen($b))<14)return false;return$a===$b||str_ends_with($a,$b);}
 function ap_vin($b){preg_match_all('/(?:WVW|WV[123G]|WAU|WUA|TRU|VSS|TMB|VF[1-9]|VR[137]|UU1|WB[ASYX]|WMW|WD[BDCF]|W1[KNV]|WF0|W0[LV]|VXK|ZFA|ZAR|ZCF|SAL|SAJ|YV1|VNK|SB1|SJN|VSK|KN[AE]|U5Y|KMH|TMA|NLH|WP[01])[A-HJ-NPR-Z0-9]{9}\d{5}/',$b,$m);$x=array_values(array_unique($m[0]));sort($x);return$x;}
 
 // La paire d’un stage de la biblio : son original, et ce qui change entre les deux. Gardée en mémoire une fois trouvée.
