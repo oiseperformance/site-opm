@@ -10,8 +10,9 @@ const z=await new Response(new Blob([o]).stream().pipeThrough(new CompressionStr
 return(await fetch('?p=base',{method:'POST',body:q,credentials:'same-origin'})).json()};
 f.addEventListener('submit',async e=>{e.preventDefault();let off=0,aut=0;const r=[],l=[...$('bif').files].map(x=>[x,'']);for(const x of dos.files){const g=trie(x);if(g==='ok')l.push([x,'Dossier '+x.webkitRelativePath.split('/').slice(0,-1).join(', ')]);else g?off++:aut++}
 if(!l.length){t.textContent=dos.files.length?'Aucune lecture de calculateur dans ce dossier.':'Choisis des fichiers ou un dossier.';return}
-b.disabled=true;let n=0,d=0,g=0,suite=0;const garde=x=>{x.preventDefault()};addEventListener('beforeunload',garde);
+l.sort((x,y)=>(/stages\.zip$/.test(y[0].name)-/stages\.zip$/.test(x[0].name))||(/bins-opm/.test(y[0].name)-/bins-opm/.test(x[0].name))||x[0].size-y[0].size);
+b.disabled=true;let plein=false,n=0,d=0,g=0,suite=0;const garde=x=>{x.preventDefault()};addEventListener('beforeunload',garde);
 for(let k=0;k<l.length;k++){const[x,src]=l[k];t.textContent='Fichier '+(k+1)+' sur '+l.length+' : '+x.name;if(x.size>16777216){r.push(x.name+' (plus de 16 Mo)');continue}if(PAS.test(x.name)){r.push(x.name+' (pas un bin)');continue}
 let j=null;for(let w=0;w<3&&!j;w++)try{j=await envoie(x,src)}catch(_){await new Promise(y=>setTimeout(y,1500*(w+1)))}
-if(!j){r.push(x.name+' (envoi raté)');if(++suite>4){r.push('envoi arrêté, relance pour continuer');break}continue}suite=0;if(j.ok){n+=j.n;g+=j.r||0;if(!j.n&&!j.r)d++}else r.push(x.name+' : '+j.t)}
-removeEventListener('beforeunload',garde);b.disabled=false;f.reset();t.textContent=n+' rangés'+(g?', '+g+' stages appris':'')+(d?', '+d+' déjà connus':'')+(off?', '+off+' fichiers « OFF » laissés de côté':'')+(aut?', '+aut+' autres fichiers ignorés':'')+(r.length?'. Pas pris ('+r.length+') : '+r.slice(0,30).join(', '):'')+'.'})})();
+if(!j){r.push(x.name+' (envoi raté)');if(++suite>4){r.push('envoi arrêté, relance pour continuer');break}continue}suite=0;if(j.plein){plein=l.length-k;break}if(j.ok){n+=j.n;g+=j.r||0;if(!j.n&&!j.r)d++}else r.push(x.name+' : '+j.t)}
+removeEventListener('beforeunload',garde);b.disabled=false;f.reset();t.textContent=(plein?'Ma base est pleine : '+plein+' fichiers pas envoyés. ':'')+n+' rangés'+(g?', '+g+' stages appris':'')+(d?', '+d+' déjà connus':'')+(off?', '+off+' fichiers « OFF » laissés de côté':'')+(aut?', '+aut+' autres fichiers ignorés':'')+(r.length?'. Pas pris ('+r.length+') : '+r.slice(0,30).join(', '):'')+'.'})})();
