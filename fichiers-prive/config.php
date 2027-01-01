@@ -5,7 +5,10 @@ return [
  // accès de secours du patron : empreinte, une seule fois, avant la date
  'cle_secours'=>'fdd03b14c71c541acf47fa1df57b48b1e58c3eee240eaaa25e2d7d12eb4617a2','fin_secours'=>1798973624,
  'mail_atelier'=>'oiseperformance@gmail.com','mail_site'=>'site@oiseperformancemotorsport.fr','url'=>getenv('FS_URL')?:'https://www.oiseperformancemotorsport.fr/fichiers/',
- 'max'=>17*1048576,
+ 'max'=>17*1048576,'tel'=>'06 22 13 25 61','horaires'=>[1=>['09:00','18:30'],2=>['09:00','18:30'],3=>['09:00','18:30'],4=>['09:00','18:30'],5=>['09:00','18:30'],6=>['10:00','17:00']],
+ 'pj'=>['jpg'=>'image/jpeg','jpeg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp','pdf'=>'application/pdf','csv'=>'text/csv','txt'=>'text/plain','log'=>'text/plain'],
+ 'outils'=>['Autotuner','KESS3','K-TAG','Flex','CMDflash','DFox','New Genius','New Trasdata','bFlash','PCMflash','FoxFlash','x17','MPPS','HP Tuners'],
+ 'reponses'=>['Bien reçu, je prépare votre fichier.','Il me faut une lecture complète. Pouvez-vous relire le calculateur ?','Pouvez-vous m’envoyer les codes défaut et une photo du tableau de bord ?','Le moteur a-t-il des pièces changées : turbo, injecteurs, ligne ?','Une nouvelle version du fichier est prête. Dites-moi ce que ça donne.'],
  'prestations'=>[ // code => nom, précision, crédits, catégorie, automatique possible
   's1'=>['Stage 1','Moteur d’origine',80,'Puissance',1],'s2'=>['Stage 2','Pièces changées',120,'Puissance',0],'ec'=>['Éco','Diesel',70,'Puissance',1],
   'e85'=>['Éthanol E85','Essence',100,'Carburant',1],'bv'=>['Boîte auto','DSG, convertisseur',80,'Transmission',1],

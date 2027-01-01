@@ -296,8 +296,86 @@ Pour le mode flotte, écrivez la limite voulue dans la remarque.|For fleet mode,
 Pour une panne, écrivez les codes défaut et ce que fait la voiture dans la remarque.|For a fault, write the fault codes and what the car does in the note.
 Trop d’essais. Réessayez dans 15 minutes.|Too many attempts. Try again in 15 minutes.
 Trop d’essais. Réessayez dans une heure.|Too many attempts. Try again in one hour.
-Merci pour votre note.|Thank you for your rating.`;
-const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
+Merci pour votre note.|Thank you for your rating.
+Le file service des pros de la reprogrammation|The file service for professional tuners
+Le file service des garages et des préparateurs.|The file service for garages and tuners.
+Dépôt des fichiers jour et nuit.|Upload files day and night.
+dépôt et suivi des fichiers|file upload and tracking
+Tout votre travail au même endroit|All your work in one place
+Suivi en direct|Live tracking
+Vous voyez où en est chaque fichier, sans appeler.|See where every file stands, without calling.
+Photos et relevés|Photos and logs
+Joignez une photo du tableau de bord ou un relevé à vos messages.|Attach a dashboard photo or a log to your messages.
+Chaque version gardée|Every version kept
+L’original et toutes les corrections restent dans le dossier.|The original and every correction stay in the job.
+Fiche pour votre client|Sheet for your customer
+Une page à votre nom, avec les gains, prête à imprimer.|A page in your name, with the gains, ready to print.
+Factures avec TVA|VAT invoices
+Elles se créent toutes seules à chaque recharge.|Created automatically at each top-up.
+Écran du portail, avec des dossiers d’exemple.|Portal screen, with sample jobs.
+Votre véhicule est dans le catalogue|Your vehicle is in the catalogue
+Derrière le portail, des gens du métier|Behind the portal, people from the trade
+Notre équipe répare, débloque et reprogramme des calculateurs tous les jours : autos, utilitaires, poids lourds et engins. Si un fichier coince, vous parlez à quelqu’un qui a le même travail que vous.|Our team repairs, unlocks and remaps ECUs every day: cars, vans, trucks and machinery. If a file gives you trouble, you talk to someone who does the same job as you.
+Véhicules|Vehicles
+Outils|Tools
+Gains par véhicule|Gains by vehicle
+Choisissez une marque pour voir ses moteurs, avant et après stage 1.|Choose a make to see its engines, before and after stage 1.
+Votre marque n’est pas là ? Envoyez quand même la lecture : nous vous disons si c’est possible.|Your make is not listed? Send the read anyway: we will tell you if it is possible.
+Toutes les marques|All makes
+Envoyer une lecture|Send a read
+Estimations indicatives tirées de notre catalogue. Ce ne sont pas des mesures au banc, et le gain final dépend du fichier et de l’état du véhicule.|Indicative estimates from our catalogue. Not dyno measurements; the final gain depends on the file and the condition of the vehicle.
+Tout se passe sur votre appareil : ces fichiers ne sont pas envoyés.|Everything happens on your device: these files are not uploaded.
+Analyser ou comparer|Analyse or compare
+Votre fichier|Your file
+Un deuxième, pour comparer|A second one, to compare
+Convertir en BIN|Convert to BIN
+Fichiers Intel HEX et Motorola S19.|Intel HEX and Motorola S19 files.
+Fichier à convertir|File to convert
+Puissance et couple|Power and torque
+Couple en Nm|Torque in Nm
+Régime en tr/min|Engine speed in rpm
+Puissance :|Power:
+Taille|Size
+Matériel|Hardware
+non reconnu|not recognised
+non lu|not read
+Ce fichier semble chiffré ou compressé. Une lecture Slave est souvent dans ce cas.|This file looks encrypted or compressed. Slave reads often are.
+Comparaison|Comparison
+Les deux fichiers n’ont pas la même taille.|The two files are not the same size.
+Les deux fichiers sont identiques.|The two files are identical.
+Octets différents|Different bytes
+Zones|Areas
+Début|Start
+Fin|End
+Octets|Bytes
+Les 20 premières zones sont affichées.|The first 20 areas are shown.
+Ce fichier n’a pas pu être lu.|This file could not be read.
+Ce fichier couvre une zone trop grande pour être converti.|This file covers too large an area to convert.
+Adresse de départ|Start address
+Télécharger le BIN|Download the BIN
+Ce fichier n’est pas un HEX ou un S19 valide.|This is not a valid HEX or S19 file.
+Mon compte|My account
+Adresse de facturation|Billing address
+Enregistrer|Save
+Pour changer de nom, de mail ou de SIRET, appelez le support.|To change your name, email or SIRET, call support.
+Mot de passe actuel|Current password
+Nouveau, 10 caractères minimum|New, at least 10 characters
+Dernières connexions|Latest logins
+Déconnecter mes autres appareils|Log out my other devices
+Ce numéro de téléphone semble incomplet.|This phone number looks incomplete.
+Informations enregistrées.|Details saved.
+Le mot de passe actuel n’est pas bon.|The current password is wrong.
+Mot de passe changé. Vos autres appareils sont déconnectés.|Password changed. Your other devices are logged out.
+Vos autres appareils sont déconnectés.|Your other devices are logged out.
+Support :|Support:
+Lire l’aide|Read the help
+Photo, relevé ou PDF, facultatif|Photo, log or PDF, optional
+Versions livrées|Delivered versions
+Pièce jointe trop lourde : 8 Mo maximum.|Attachment too large: 8 MB maximum.
+Pièce jointe refusée. Formats acceptés : photo, PDF, CSV, TXT ou LOG.|Attachment refused. Accepted formats: photo, PDF, CSV, TXT or LOG.
+Atelier ouvert|Workshop open
+Fermé|Closed`;
+const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
 // Noms de prestations dans une ligne de dossier : N° 9, Stage 1 + Éthanol E85, date
 const tr=s=>{const t=s.replace(/\s+/g,' ').trim();if(!t)return null;let r=D.get(t);if(r===undefined)for(const[a,b]of R)if(a.test(t)){r=t.replace(a,b);break}
  if(r===undefined&&(/^N° \d+, /.test(t)||/ \+ /.test(t))){r=t.replace(/^N° /,'No. ').split(', ').map(p=>p.split(' + ').map(q=>D.get(q)||q).join(' + ')).join(', ')}
@@ -308,6 +386,6 @@ const passe=e=>{if(e.nodeType===3)return noeud(e);if(e.nodeType!==1)return;const
 let en=false;try{en=localStorage.getItem('langue')==='en'}catch(e){}
 const b=document.createElement('button');b.type='button';b.className='lang';b.dataset.fr='';b.textContent=en?'Français':'English';b.lang=en?'fr':'en';
 b.onclick=()=>{try{localStorage.setItem('langue',en?'fr':'en')}catch(e){}location.reload()};
-const n=document.querySelector('.top nav')||document.querySelector('main');if(n.tagName==='NAV')n.prepend(b);else n.append(b);
+const n=document.querySelector('.top nav')||document.querySelector('main');if(n.tagName==='NAV')n.prepend(b);else n.append(b);const ft=document.querySelector('footer .w p:last-child');if(ft){const c=b.cloneNode(true);c.onclick=b.onclick;ft.append(document.createElement('br'),c)}
 if(en){document.documentElement.lang='en';passe(document.body);new MutationObserver(l=>{for(const m of l)m.type==='characterData'?noeud(m.target):m.addedNodes.forEach(passe)}).observe(document.body,{childList:true,subtree:true,characterData:true})}
 window.LANG_TR=tr})();

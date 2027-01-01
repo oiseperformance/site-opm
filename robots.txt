@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
 Sitemap: https://www.oiseperformancemotorsport.fr/sitemap.xml
+Sitemap: https://www.oiseperformancemotorsport.fr/fichiers/?p=plan
