@@ -3,6 +3,8 @@ const PLQ_HOTE='api-plaque-immatriculation-siv.p.rapidapi.com';
 const PLQ_PAYS=['FR'=>'France','ES'=>'Espagne','UK'=>'Royaume-Uni','DE'=>'Allemagne','IT'=>'Italie','PT'=>'Portugal','NL'=>'Pays-Bas'];
 $db->exec('CREATE TABLE IF NOT EXISTS plq(cle TEXT PRIMARY KEY,j TEXT,cree INTEGER);');
 if(!in_array('fiche',array_column($db->query('PRAGMA table_info(d)')->fetchAll(),'name'),true))$db->exec('ALTER TABLE d ADD COLUMN fiche TEXT DEFAULT ""');
+// 1er janvier 2027 : le patron accepte tous les comptes en attente
+if(!is_file($ouv=$C['donnees'].'/attente-ouverte')){file_put_contents($ouv,(string)time(),LOCK_EX);foreach(q('SELECT id,mail FROM u WHERE etat="attente" AND admin=0')->fetchAll()as$x)if(q('UPDATE u SET etat="actif" WHERE id=? AND etat="attente"',[$x['id']])->rowCount())courrier($x['mail'],'Votre compte est ouvert','Votre compte est accepté. Vous pouvez envoyer vos fichiers.');}
 function plq_cle(){global $C;$f=$C['donnees'].'/cle-plaque';return is_file($f)?trim((string)file_get_contents($f)):'';}
 function plq_net($s){return mb_substr((string)preg_replace('/[^A-Z0-9]/','',mb_strtoupper((string)$s)),0,12);}
 function plq_txt($v,$n=80){return is_scalar($v)?mb_substr(trim((string)preg_replace('/\s+/u',' ',strip_tags((string)$v))),0,$n):'';}
