@@ -37,6 +37,7 @@ if($_SERVER['REQUEST_METHOD']==='POST'){
  if($a==='oubli'){$m=mb_strtolower(ch('mail',120));if(!frein("o$ip",5,3600)){essai("o$ip");if($u=q('SELECT id FROM u WHERE mail=? AND etat="actif"',[$m])->fetch()){$t=bin2hex(random_bytes(24));q('UPDATE u SET jeton=?,jeton_fin=? WHERE id=?',[hash('sha256',$t),time()+3600,$u['id']]);courrier($m,'Nouveau mot de passe',"Ouvrez ce lien dans l’heure :\n".$C['url'].'?p=nouveau&t='.$t);}}va('connexion','Si ce compte existe, un mail vient de partir.');}
  if($a==='nouveau'){$w=$_POST['mdp']??'';$u=q('SELECT id FROM u WHERE jeton=? AND jeton_fin>?',[hash('sha256',ch('t',60)),time()])->fetch();if(!$u)va('oubli','Ce lien n’est plus valable.');if(!is_string($w)||strlen($w)<10){$err='Mot de passe : 10 caractères minimum.';$_GET['t']=ch('t',60);$p='nouveau';}else{q('UPDATE u SET mdp=?,jeton=NULL,sess=sess+1 WHERE id=?',[password_hash($w,PASSWORD_DEFAULT),$u['id']]);va('connexion','Mot de passe changé.');}}
  if($a==='sortir'){$_SESSION=[];session_destroy();header('Location: ?p=accueil',true,303);exit;}
+ if($a==='connu'){pro();json(['v'=>veh_connu(ch('sw',60))]);}
  if($a==='plaque'){pro();$pl=plq_net(ch('plaque',20));$py=ch('pays',2);$py=isset(PLQ_PAYS[$py])?$py:'FR';$main='Choisissez le véhicule ci-dessous.';
   if(plq_cle()==='')json(['err'=>'La recherche par plaque est fermée. '.$main]);if(strlen($pl)<4)json(['err'=>'Tapez la plaque complète.']);
   if(!plq_cache($pl,$py)){if(!$moi['admin']&&frein('p'.$moi['id'],20,86400))json(['err'=>'Trop de recherches aujourd’hui. '.$main]);essai('p'.$moi['id']);}

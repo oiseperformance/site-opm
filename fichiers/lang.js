@@ -1,4 +1,10 @@
-(()=>{const T=`Créer mon compte|Create my account
+(()=>{const T=`Véhicule reconnu dans le fichier|Vehicle recognised from the file
+Fichier lu|File read
+Continuez, puis tapez la plaque : le véhicule s’affiche tout seul.|Continue, then type the plate: the vehicle shows up by itself.
+Continuez, puis choisissez le véhicule.|Continue, then choose the vehicle.
+Attention : le fichier semble venir d’une autre marque que cette plaque.|Warning: the file seems to come from a different make than this plate.
+Robotisée|Automated manual
+Créer mon compte|Create my account
 Gratuit, ouvert tout de suite.|Free, open straight away.
 Un mail, un mot de passe, c’est ouvert.|An email, a password, and you’re in.
 Avec votre mail et un mot de passe. Le compte est ouvert tout de suite, c’est gratuit et sans engagement.|With your email and a password. The account opens straight away. It is free, with no commitment.
@@ -442,8 +448,8 @@ Priorité|Priority
 Une question avant d’écrire ?|A question before writing?
 L’atelier répond au|Call us on
 , du lundi au vendredi de 9 h à 18 h 30 et le samedi de 10 h à 17 h.|, Monday to Friday 9:00 to 18:30 and Saturday 10:00 to 17:00.
-1. Véhicule|1. Vehicle
-2. Fichier|2. File
+1. Fichier|1. File
+2. Véhicule|2. Vehicle
 3. Demande|3. Request
 Quel véhicule ?|Which vehicle?
 Précisez le véhicule|Describe the vehicle

@@ -20,7 +20,11 @@ function plq_fiche($d){$e=mb_strtoupper(plq_txt($d['energieNGC']??'').' '.plq_tx
  return['marque'=>plq_txt($d['marque']),'modele'=>plq_txt($d['modele']??''),'version'=>plq_txt($d['version']??''),'ch'=>$ch,'kw'=>$kw,'ccm'=>$nb('ccm'),
   'carbu'=>preg_match('/DIESEL|GAZOLE|GASOIL|\bGO\b/',$e)?'d':(preg_match('/ESS|PETROL|GASOLINE|BENZIN|ETHANOL|\bES\b|GPL/',$e)?'e':''),'energie'=>mb_convert_case(mb_strtolower(plq_txt($d['energieNGC']??'',30)),MB_CASE_TITLE),
   'annee'=>preg_match('/^(\d{4})-/',$dt,$m)?(int)$m[1]:0,'date'=>preg_match('/^(\d{4})-(\d\d)/',$dt,$m)?$m[2].'/'.$m[1]:'','moteur'=>str_replace('_',' ',plq_txt($d['code_moteur']??'',60)),
-  'boite'=>['M'=>'Manuelle','A'=>'Automatique'][mb_strtoupper(plq_txt($d['boite_vitesse']??'',3))]??'','genre'=>plq_txt($d['genreVCGNGC']??'',20)];}
+  'boite'=>['M'=>'Manuelle','B'=>'Manuelle','A'=>'Automatique','V'=>'Automatique','S'=>'Automatique','X'=>'Robotisée'][mb_strtoupper(plq_txt($d['boite_vitesse']??'',3))]??'','genre'=>plq_txt($d['genreVCGNGC']??'',20)];}
 function plq_cache($p,$pays){$x=q('SELECT j FROM plq WHERE cle=? AND cree>?',[hash('sha256',$pays.$p),time()-31536000])->fetch();return $x?json_decode($x['j'],true):null;}
 function plq_cherche($p,$pays){if($f=plq_cache($p,$pays))return['ok',$f];[$c,$d]=plq_appel($p,$pays,plq_cle());if($c!=='ok')return[$c,null];$f=plq_fiche($d);q('INSERT OR REPLACE INTO plq(cle,j,cree)VALUES(?,?,?)',[hash('sha256',$pays.$p),json_encode($f,JSON_UNESCAPED_UNICODE),time()]);return['ok',$f];}
 function plq_ligne($f){return implode(', ',array_filter([trim($f['marque'].' '.$f['modele'].' '.$f['version']),$f['ch']?$f['ch'].' ch':'',$f['ccm']?$f['ccm'].' cm³':'',$f['energie'],$f['moteur']!==''?'moteur '.$f['moteur']:'',$f['date']]));}
+// Véhicule le plus souvent vu avec ce logiciel. Ne sort que des noms du catalogue, jamais un texte écrit par un client.
+function veh_connu($sw){if(!preg_match('/^(?:1037|10SW)\d{6}(?: \+ (?:1037|10SW)\d{6})*$/',$sw))return null;$n=[];foreach(['r','d']as$t)foreach(q('SELECT voiture,COUNT(*) k FROM '.$t.' WHERE sw=? GROUP BY voiture',[$sw])->fetchAll()as$x)$n[$x['voiture']]=($n[$x['voiture']]??0)+$x['k'];if(!$n)return null;
+ $c=[];foreach(json_decode((string)file_get_contents(__DIR__.'/gains.json'),true)?:[]as$a=>$l)foreach($l as$o=>$m)foreach($m as$x)$c[$a.' '.preg_replace('/ \(.*\)/','',$o).' '.$x[0]][]=[$a,$o,$x[0]];
+ $b=null;$bk=0;$eg=false;foreach($n as$v=>$k)if(isset($c[$v])){if($k>$bk){$b=$c[$v][0];$bk=$k;$eg=false;}elseif($k===$bk)$eg=true;}return$eg?null:$b;}
