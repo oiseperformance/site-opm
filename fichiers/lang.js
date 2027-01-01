@@ -1,0 +1,313 @@
+(()=>{const T=`Cartographies|Maps
+Gains|Gains
+Prix|Prices
+Questions|FAQ
+Connexion|Log in
+Mon espace|My account
+Ouvrir un compte|Open an account
+Vos fichiers moteur, préparés à l’atelier|Your engine files, prepared in our workshop
+Vous lisez le calculateur, nous préparons la cartographie, vous l’écrivez. Stage 1, stage 2, éthanol et boîte auto, pour les garages et les préparateurs.|You read the ECU, we prepare the map, you write it back. Stage 1, stage 2, ethanol and automatic gearbox, for garages and tuners.
+Ouvrir un compte pro|Open a trade account
+Voir un gain|See a gain
+motorisations au catalogue|engines in the catalogue
+10 ans|10 years
+environ de reprogrammation|or so of tuning
+sur 104 avis Google|from 104 Google reviews
+un vrai atelier, dans l’Oise|a real workshop, in France
+Regardez ce qui change dans la cartographie|See what changes in the map
+Pression turbo|Boost pressure
+Couple|Torque
+Injection|Injection
+Origine|Original
+Valeurs|Values
+en|in
+, selon le régime et la charge|, by engine speed and load
+Valeur modifiée|Changed value
+Zone par zone|Area by area
+Chaque carte est montée là où le moteur a de la marge, pas d’un pourcentage partout.|Each map is raised where the engine has margin, not by one percentage everywhere.
+Sur votre lecture|Based on your read
+Le travail part du fichier de la voiture, avec sa version de logiciel.|We work from the car’s own file and software version.
+Votre prix, votre marge|Your price, your margin
+Cartographies d’exemple, faites pour montrer le principe. Elles ne viennent pas d’un véhicule réel.|Sample maps, made to show the principle. They do not come from a real vehicle.
+Combien gagne le véhicule de votre client ?|How much will your customer’s vehicle gain?
+Marque|Make
+Modèle|Model
+Moteur|Engine
+Gain|Gain
+Estimation indicative tirée de notre catalogue. Ce n’est pas une mesure au banc.|Indicative estimate from our catalogue. Not a dyno measurement.
+Gain donné après lecture du fichier.|Gain given once the file has been read.
+Puissance (ch)|Power (hp)
+Couple (Nm)|Torque (Nm)
+Composez la demande, le prix suit|Build your request, the price follows
+Moteur d’origine|Standard engine
+Pièces changées|Upgraded parts
+Éco|Eco
+Essence|Petrol
+Éthanol E85|Ethanol E85
+Boîte auto|Automatic gearbox
+DSG, convertisseur|DSG, torque converter
+Correction seule|Correction only
+Retour origine|Back to original
+Vous n’avez plus l’original|You no longer have the original
+Ajouter une option|Add an option
+Start & Stop, démarrage à chaud, vitesse maxi…|Start & Stop, hot start, top speed…
+Arrêt au démarrage|Off at start-up
+Démarrage à chaud|Hot start
+Moteur long à repartir|Engine slow to restart
+Départ arrêté, circuit|Standing start, track use
+Affichage sport|Sport display
+Puissance et couple au tableau|Power and torque on the dash
+Cylindres actifs|Cylinders always on
+Plus de coupure de cylindres|No more cylinder cut-off
+Vitesse maxi|Top speed
+Voiture, sur circuit|Car, track use
+Mode flotte|Fleet mode
+Vitesse ou puissance bridée|Limited speed or power
+Un voyant allumé ?|Warning light on?
+AdBlue, FAP, EGR, lambda : on cherche la panne|AdBlue, DPF, EGR, lambda: we look for the fault
+Panne AdBlue|AdBlue fault
+Panne FAP|DPF fault
+Panne EGR|EGR fault
+Panne lambda|Lambda fault
+Autre panne|Other fault
+Diagnostic, système gardé|Diagnosis, system kept
+Codes défaut à comprendre|Fault codes to understand
+Votre demande|Your request
+Véhicule|Vehicle
+Voiture ou utilitaire|Car or van
+Poids lourd|Truck
+Agricole ou TP|Farm or construction
+Moto ou quad|Motorbike or quad
+Bateau ou jet-ski|Boat or jet ski
+crédits|credits
+1 crédit = 1 €. Crédits rendus si nous ne pouvons pas faire le fichier.|1 credit = €1. Credits returned if we cannot make the file.
+De la lecture à l’écriture|From reading to writing
+Déposez la lecture|Upload your read
+Le véhicule, le fichier lu par votre outil et ce que vous voulez.|The vehicle, the file read by your tool and what you want.
+Le logiciel est identifié|The software is identified
+Calculateur et version sont lus dans le fichier. Une version déjà connue part en automatique.|ECU and version are read from the file. A version we already know is handled automatically.
+Notre ingénieur motoriste prend la main|Our engine engineer takes over
+Si le réglage n’est pas encore dans la base, il prépare le fichier à la main et vous répond dans le dossier.|If the setting is not in our base yet, he prepares the file by hand and replies in your job.
+Récupérez et écrivez|Download and write
+Un mail vous prévient. L’original reste dans le dossier, toujours disponible.|You get an email. The original stays in the job, always available.
+Prêt|Ready
+Fichier reçu|File received
+Logiciel lu|Software read
+Préparation|Preparation
+Prêt à écrire|Ready to write
+Demande|Request
+Calculateur|ECU
+Outil|Tool
+Exemple de dossier|Sample job
+Vos outils|Your tools
+Lecture OBD, bench ou boot, en fichier complet non chiffré. Votre outil est en version Slave ? Indiquez-le dans la demande. Il n’est pas dans la liste ? Appelez avant d’envoyer.|OBD, bench or boot read, as a full unencrypted file. Is your tool a Slave version? Say so in the request. Not on the list? Call before you send.
+Voir les calculateurs et l’aide|See supported ECUs and help
+Derrière le site, un atelier d’électronique|Behind the site, an electronics workshop
+Oise Performance Motorsport répare, débloque et reprogramme des calculateurs tous les jours : autos, utilitaires, poids lourds et engins. Si un fichier coince, vous parlez à quelqu’un qui a le même travail que vous.|Oise Performance Motorsport repairs, unlocks and remaps ECUs every day: cars, vans, trucks and machinery. If a file gives you trouble, you talk to someone who does the same job as you.
+Lundi à vendredi, 9 h à 18 h 30. Samedi, 10 h à 17 h.|Monday to Friday, 9:00 to 18:30. Saturday, 10:00 to 17:00.
+4,8/5 sur 104 avis Google|4.8/5 from 104 Google reviews
+Avis laissés par des clients de l’atelier.|Reviews left by workshop customers, in French.
+Questions fréquentes|Frequently asked questions
+Comment ouvrir un compte ?|How do I open an account?
+Remplissez la demande avec votre SIRET. L’atelier vérifie la société, puis vous recevez un mail. C’est gratuit et sans engagement.|Fill in the form with your SIRET (French company number). We check the company, then you get an email. Free, no commitment.
+Comment payer ?|How do I pay?
+Avec des crédits : 1 crédit = 1 €. Vous rechargez dans votre espace par carte, PayPal, virement ou espèces. Des crédits sont offerts à partir de 200 €.|With credits: 1 credit = €1. Top up in your account by card, PayPal, bank transfer or cash. Bonus credits from €200.
+En combien de temps arrive le fichier ?|How long does the file take?
+Si la version du logiciel est déjà connue du service, le fichier est prêt tout de suite. Sinon notre ingénieur motoriste prend la main et le prépare pendant ses heures d’ouverture et vous recevez un mail. Pour une urgence, appelez.|If we already know the software version, the file is ready straight away. Otherwise our engineer prepares it during opening hours and you get an email. If it is urgent, call.
+Et si le fichier ne convient pas ?|What if the file is not right?
+Demandez une correction depuis le dossier en décrivant le problème. Le technicien reprend le fichier avec tout l’historique.|Ask for a correction from the job and describe the problem. The technician reworks the file with the full history.
+Peut-on revenir à l’origine ?|Can I go back to the original?
+Oui. Le fichier que vous avez envoyé reste dans votre dossier et se reprend sans payer. Le retour origine à 40 crédits sert quand vous n’avez plus l’original d’un véhicule préparé ailleurs, et si nous pouvons le retrouver.|Yes. The file you sent stays in your job and can be downloaded free of charge. The 40-credit back to original is for a vehicle tuned elsewhere when you no longer have its original, if we can find it.
+Un voyant AdBlue, FAP, EGR ou lambda ?|AdBlue, DPF, EGR or lambda light on?
+Choisissez la panne, déposez la lecture et écrivez les codes défaut dans la remarque. Nous cherchons la cause avec vous, et l’atelier répare les calculateurs et nettoie les FAP. Nous ne supprimons pas ces systèmes.|Choose the fault, upload the read and write the fault codes in the note. We look for the cause with you, and the workshop repairs ECUs and cleans DPFs. We do not remove these systems.
+Le checksum est-il corrigé ?|Is the checksum corrected?
+La plupart des outils le recalculent à l’écriture. Contrôlez-le toujours. Si le vôtre ne le fait pas, demandez la correction seule.|Most tools recalculate it when writing. Always check it. If yours does not, order the correction only.
+Envoyez votre première lecture|Send your first read
+Aide et calculateurs|Help and ECUs
+Conditions et données|Terms and data
+Mentions légales|Legal notice
+Le site de l’atelier|Workshop website
+Accueil|Home
+Cartographie|Map
+Cartographie en relief, à faire tourner avec le doigt ou la souris|3D map, turn it with your finger or mouse
+Puissance, courbe indicative|Power, indicative curve
+Couple, courbe indicative|Torque, indicative curve
+Exemple de dossier : Golf 7 2.0 TDI 150, stage 1, fichier prêt|Sample job: Golf 7 2.0 TDI 150, stage 1, file ready
+Notre établi d’électronique, avec ordinateur et microscope|Our electronics bench, with computer and microscope
+Ordinateur branché sur le moteur d’un poids lourd|Computer connected to a truck engine
+Lecture d’un processeur sur la carte d’un calculateur|Reading a processor on an ECU board
+Fichiers moteur préparés à l’atelier, à Clairoix.|Engine files prepared in our workshop in Clairoix, France.
+Gratuit. L’atelier vérifie chaque société, puis vous recevez un mail.|Free. We check every company, then you get an email.
+Société|Company
+SIRET|SIRET (French company number)
+Téléphone|Phone
+Adresse complète|Full address
+Mail|Email
+Mot de passe, 10 caractères minimum|Password, at least 10 characters
+Demander mon compte|Request my account
+Vos informations servent seulement à gérer votre compte et vos dossiers.|Your details are only used to manage your account and jobs.
+Vos fichiers et vos crédits vous attendent.|Your files and credits are waiting for you.
+Mot de passe|Password
+Se connecter|Log in
+Mot de passe oublié|Forgotten password
+Nouveau mot de passe|New password
+10 caractères minimum|At least 10 characters
+Changer|Change
+Recevoir un lien|Get a link
+Aide|Help
+Avant d’envoyer|Before you send
+Branchez un chargeur de batterie stable, lisez le calculateur en entier, puis gardez une copie de l’original chez vous. Une lecture coupée ou déjà modifiée change le travail : dites-le dans la remarque.|Connect a stable battery charger, read the whole ECU, then keep a copy of the original. A partial or already modified read changes the job: say so in the note.
+OBD, bench ou boot|OBD, bench or boot
+: par la prise diagnostic, calculateur monté.|: through the diagnostic socket, ECU fitted.
+: calculateur débranché, sur la table, sans l’ouvrir.|: ECU unplugged, on the table, without opening it.
+: calculateur ouvert. Indiquez toujours la méthode, le fichier rendu doit repartir par la même.|: ECU opened. Always state the method: the file must be written back the same way.
+Master ou Slave|Master or Slave
+Un outil|A
+donne un fichier ouvert. Un outil|tool gives an open file. A
+donne un fichier chiffré, lié à un outil Master : l’atelier vérifie d’abord qu’il peut l’ouvrir.|tool gives an encrypted file tied to a Master tool: we first check that we can open it.
+Après l’écriture|After writing
+Contrôlez le checksum avec votre outil, effacez les défauts, puis faites un essai avec relevés : pression de turbo demandée et mesurée, pression de rampe, températures. Un écart ? Demandez une correction dans le dossier.|Check the checksum with your tool, clear the faults, then do a test drive with logging: requested and measured boost, rail pressure, temperatures. Something off? Ask for a correction in the job.
+Calculateurs reconnus à la lecture|ECUs recognised from the read
+Siemens et Continental SID|Siemens and Continental SID
+Reconnu ne veut pas dire que chaque réglage est déjà prêt. Les autres calculateurs passent par l’ingénieur, qui vous dit s’il peut le faire.|Recognised does not mean every setting is ready. Other ECUs go to the engineer, who tells you whether he can do it.
+Une question ?|A question?
+Le service|The service
+Réservé aux professionnels équipés d’un outil de lecture et d’écriture. Oise Performance Motorsport travaille le fichier fourni par le professionnel. 1 crédit = 1 €. Les crédits d’un dossier sont rendus si nous ne pouvons pas le réaliser.|For professionals with a read and write tool only. Oise Performance Motorsport works on the file supplied by the professional. 1 credit = €1. The credits for a job are returned if we cannot do it.
+Les crédits offerts avec une recharge s’utilisent comme les autres et ne sont pas remboursables en argent.|Bonus credits from a top-up are used like any others and cannot be refunded in money.
+Ce que vous vérifiez|What you check
+L’état du véhicule, la compatibilité de votre outil, le checksum avant l’écriture et la sauvegarde du fichier d’origine. Vous informez votre client qu’une hausse de puissance ou l’éthanol modifie le véhicule par rapport à sa carte grise, et qu’il doit voir l’homologation et l’assurance.|The condition of the vehicle, the compatibility of your tool, the checksum before writing and the backup of the original file. You tell your customer that more power or ethanol changes the vehicle from its registration document, and that approval and insurance must be checked.
+Les gains affichés|The gains shown
+Les puissances, les couples et les courbes sont des estimations calculées à partir de notre catalogue. Ce ne sont pas des mesures au banc.|Power, torque and curves are estimates calculated from our catalogue. They are not dyno measurements.
+Vos données|Your data
+Nous gardons votre société, SIRET, téléphone, mail, fichiers et messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : 06 22 13 25 61 ou oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte. Les réponses signées Assistant sont automatiques : le véhicule, le calculateur et les messages du dossier sont alors envoyés à Anthropic, qui fournit l’outil, sans votre société ni vos coordonnées.|We keep your company, SIRET, phone, email, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: +33 6 22 13 25 61 or oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. If you pay online, Stripe or PayPal handles the payment; we never receive your card number. Replies signed Assistant are automatic: the vehicle, the ECU and the job messages are then sent to Anthropic, which provides the tool, without your company or contact details.
+Connectez-vous pour continuer.|Log in to continue.
+Nouveau fichier|New file
+Dossiers|Jobs
+Crédits|Credits
+Bonjour|Hello
+crédits disponibles|credits available
+chez l’ingénieur|with the engineer
+fichiers prêts|files ready
+fichier prêt|file ready
+Derniers dossiers|Latest jobs
+Prêt, automatique|Ready, automatic
+Chez l’ingénieur|With the engineer
+Priorité|Priority
+Une question avant d’écrire ?|A question before writing?
+L’atelier répond au|Call us on
+, du lundi au vendredi de 9 h à 18 h 30 et le samedi de 10 h à 17 h.|, Monday to Friday 9:00 to 18:30 and Saturday 10:00 to 17:00.
+1. Véhicule|1. Vehicle
+2. Fichier|2. File
+3. Demande|3. Request
+Quel véhicule ?|Which vehicle?
+Précisez le véhicule|Describe the vehicle
+Plaque ou référence, facultatif|Number plate or reference, optional
+Votre fichier d’origine|Your original file
+Choisir le fichier|Choose the file
+Le fichier lu par votre outil, 16 Mo maximum|The file read by your tool, 16 MB maximum
+Lu avec quel outil ?|Read with which tool?
+Autre|Other
+Autre marque|Other make
+Autre modèle|Other model
+Autre moteur|Other engine
+Lecture bench, boot ou outil Slave ?|Bench or boot read, or Slave tool?
+Sinon, ne touchez à rien|Otherwise leave this as it is
+Lecture|Read
+Slave : le fichier est chiffré. L’atelier vérifie qu’il peut l’ouvrir. Sinon, vos crédits sont rendus.|Slave: the file is encrypted. We check that we can open it. If not, your credits are returned.
+Que voulez-vous ?|What do you want?
+Quelque chose à nous dire ? Facultatif|Anything to tell us? Optional
+Passer en priorité : 15 crédits, rendus si le fichier part tout seul|Priority: 15 credits, returned if the file is automatic
+Retour|Back
+Continuer|Continue
+Solde :|Balance:
+Envoyer le fichier|Send the file
+Envoi en cours…|Sending…
+Une hausse de puissance ou l’éthanol modifie le véhicule par rapport à sa carte grise : informez votre client.|More power or ethanol changes the vehicle from its registration document: tell your customer.
+Marque, modèle, moteur, puissance, année|Make, model, engine, power, year
+Pièces changées, codes défaut…|Upgraded parts, fault codes…
+Écrivez ici les codes défaut, ou la limite voulue pour le mode flotte.|Write the fault codes here, or the limit you want for fleet mode.
+Ajoutez d’abord le fichier lu par votre outil.|First add the file read by your tool.
+Ce fichier dépasse 16 Mo.|This file is over 16 MB.
+Pack stage 1 + éthanol|Stage 1 + ethanol pack
+Mes dossiers|My jobs
+Chercher|Search
+Tous|All
+Prêts|Ready
+Remboursé|Refunded
+Voiture, référence ou fichier|Car, reference or file
+Recharger|Top up
+Combien voulez-vous mettre ?|How much do you want to add?
+Vous recevez|You receive
+Payer par carte|Pay by card
+Payer avec PayPal|Pay with PayPal
+Virement ou espèces|Bank transfer or cash
+Carte et PayPal : page de paiement sécurisée, crédits ajoutés dès que le paiement est vérifié. Le montant est libre, de 10 à 1000 €. Nous ne voyons jamais votre numéro de carte.|Card and PayPal: secure payment page, credits added once the payment is verified. Any amount from €10 to €1000. We never see your card number.
+Mes factures|My invoices
+Historique|History
+Se déconnecter|Log out
+Montant en euros|Amount in euros
+Factures|Invoices
+Alertes|Alerts
+Tout marquer lu|Mark all as read
+Fichier prêt|File ready
+Votre fichier est prêt|Your file is ready
+Contrôlez le checksum avec votre outil avant l’écriture.|Check the checksum with your tool before writing.
+Télécharger le fichier|Download the file
+Fiche pour mon client|Sheet for my customer
+Comment s’est passé ce fichier ?|How did this file go?
+Note sur 5|Rating out of 5
+Un mot pour l’atelier, facultatif|A word for the workshop, optional
+Envoyer ma note|Send my rating
+Échanges|Messages
+Votre message|Your message
+Envoyer le message|Send the message
+Un souci avec ce fichier ?|A problem with this file?
+Ce qui ne va pas|What is wrong
+Demander une correction|Ask for a correction
+Logiciel|Software
+Fichier|File
+Reçu le|Received
+Reprendre l’original|Download the original
+Voyant, code défaut, ressenti…|Warning light, fault code, feel…
+Retour au dossier|Back to the job
+Imprimer ou enregistrer en PDF|Print or save as PDF
+La modification change les caractéristiques du véhicule par rapport à sa carte grise. Le propriétaire doit voir l’homologation et son assurance. Le fichier d’origine est conservé : le retour est possible.|The change alters the vehicle from its registration document. The owner must check approval and insurance. The original file is kept, so it can be restored.
+Dossier introuvable.|Job not found.
+Demande reçue. L’atelier vérifie votre compte, puis vous recevez un mail.|Request received. We check your account, then you get an email.
+Mot de passe changé.|Password changed.
+Si ce compte existe, un mail vient de partir.|If this account exists, an email has just been sent.
+Demande envoyée. L’atelier vous contacte pour le paiement.|Request sent. We will contact you about payment.
+Indiquez l’adresse de votre société, pour la facture.|Enter your company address, for the invoice.
+Indiquez l’adresse de votre société, pour les factures.|Enter your company address, for invoices.
+Le paiement par carte ne s’est pas ouvert. Vous n’avez rien payé. Réessayez ou appelez l’atelier.|Card payment did not open. You have not paid anything. Try again or call us.
+Paiement reçu. Vos crédits sont ajoutés.|Payment received. Your credits have been added.
+Trop d’essais aujourd’hui. Appelez l’atelier.|Too many attempts today. Please call us.
+Une demande est déjà en cours.|A request is already in progress.
+Ce lien n’est plus valable.|This link is no longer valid.
+Ces prestations ne vont pas ensemble.|These services cannot be combined.
+Cochez au moins une prestation.|Choose at least one service.
+Indiquez la voiture.|Enter the car.
+Indiquez votre société et votre téléphone.|Enter your company and phone number.
+Le SIRET contient 14 chiffres.|The SIRET has 14 digits.
+L’adresse mail semble mal écrite.|The email address looks wrong.
+L’éthanol est réservé aux moteurs essence.|Ethanol is for petrol engines only.
+Mot de passe : 10 caractères minimum.|Password: at least 10 characters.
+Pour le mode flotte, écrivez la limite voulue dans la remarque.|For fleet mode, write the limit you want in the note.
+Pour une panne, écrivez les codes défaut et ce que fait la voiture dans la remarque.|For a fault, write the fault codes and what the car does in the note.
+Trop d’essais. Réessayez dans 15 minutes.|Too many attempts. Try again in 15 minutes.
+Trop d’essais. Réessayez dans une heure.|Too many attempts. Try again in one hour.
+Merci pour votre note.|Thank you for your rating.`;
+const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
+// Noms de prestations dans une ligne de dossier : N° 9, Stage 1 + Éthanol E85, date
+const tr=s=>{const t=s.replace(/\s+/g,' ').trim();if(!t)return null;let r=D.get(t);if(r===undefined)for(const[a,b]of R)if(a.test(t)){r=t.replace(a,b);break}
+ if(r===undefined&&(/^N° \d+, /.test(t)||/ \+ /.test(t))){r=t.replace(/^N° /,'No. ').split(', ').map(p=>p.split(' + ').map(q=>D.get(q)||q).join(' + ')).join(', ')}
+ if(r===undefined||r===t)return null;return(/^\s/.test(s)?' ':'')+r+(/\s$/.test(s)?' ':'')};
+const no='script,style,.me,[data-fr]',A=['placeholder','aria-label','alt'];
+const noeud=n=>{const p=n.parentElement;if(!p||p.closest(no))return;if(p.tagName==='OPTION'&&!p.hasAttribute('value'))p.setAttribute('value',p.text);const r=tr(n.data);if(r!==null)n.data=r};
+const passe=e=>{if(e.nodeType===3)return noeud(e);if(e.nodeType!==1)return;const w=document.createTreeWalker(e,4);while(w.nextNode())noeud(w.currentNode);for(const x of[e,...e.querySelectorAll('[placeholder],[aria-label],[alt]')])for(const a of A){const v=x.getAttribute(a),r=v&&tr(v);if(r)x.setAttribute(a,r)}};
+let en=false;try{en=localStorage.getItem('langue')==='en'}catch(e){}
+const b=document.createElement('button');b.type='button';b.className='lang';b.dataset.fr='';b.textContent=en?'Français':'English';b.lang=en?'fr':'en';
+b.onclick=()=>{try{localStorage.setItem('langue',en?'fr':'en')}catch(e){}location.reload()};
+const n=document.querySelector('.top nav')||document.querySelector('main');if(n.tagName==='NAV')n.prepend(b);else n.append(b);
+if(en){document.documentElement.lang='en';passe(document.body);new MutationObserver(l=>{for(const m of l)m.type==='characterData'?noeud(m.target):m.addedNodes.forEach(passe)}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+window.LANG_TR=tr})();

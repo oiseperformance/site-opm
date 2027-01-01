@@ -2,6 +2,8 @@
 return [
  'donnees'=>getenv('FS_DONNEES')?:dirname(__DIR__,2).'/opmfs-donnees', // hors du site, jamais accessible par le web
  'cle_installation'=>getenv('FS_CLE')?hash('sha256',getenv('FS_CLE')):'252126836bc078b0a79c83ca5e3e33779c76c3d1d61eaf34a0f71115d0b888be', // empreinte ; ne sert qu'une fois, pour créer le compte atelier
+ // accès de secours du patron : empreinte, une seule fois, avant la date
+ 'cle_secours'=>'fdd03b14c71c541acf47fa1df57b48b1e58c3eee240eaaa25e2d7d12eb4617a2','fin_secours'=>1798973624,
  'mail_atelier'=>'oiseperformance@gmail.com','mail_site'=>'site@oiseperformancemotorsport.fr','url'=>getenv('FS_URL')?:'https://www.oiseperformancemotorsport.fr/fichiers/',
  'max'=>17*1048576,
  'prestations'=>[ // code => nom, précision, crédits, catégorie, automatique possible
@@ -17,6 +19,7 @@ return [
  'remise_e85'=>30,'urgent'=>15,'delai'=>[60,30], // priorité, et attente visée en minutes : normale, prioritaire
   // stage 1 + éthanol ensemble
  'bonus'=>[200=>10,300=>20,500=>50], // crédits offerts,
+ 'societe'=>['Oise Performance Motorsport (OPM)','SAS au capital de 1 000 €','7 rue de Roye, 60280 Clairoix','SIREN 953 163 433','TVA FR54953163433'],'tva'=>20,
  'mini'=>10,'maxi'=>1000, // recharge libre, en euros
  'packs'=>[20,50,80,100,200,300,500], // crédits proposés à la recharge
  'ia_modele'=>'claude-opus-5-6',
