@@ -44,3 +44,4 @@ body{font-size:16px;letter-spacing:-.005em;-webkit-font-smoothing:antialiased}h1
 .kp b,.ga b,.su .t,.tk4{font-variant-numeric:normal}.su .t small,.so small{letter-spacing:0}.dz svg{display:block;margin-inline:auto}.dz>span{width:100%}.su .fj{width:100%}.pld dd{font-size:17px}@media(max-width:860px){.cote{background:#0d1017}.qui a[href="?p=credits"]{padding:9px 10px;font-size:14px}}
 .me{font-size:15px}.me .pjl{display:block}
 .tkh,.tk{grid-template-columns:minmax(0,1.6fr) minmax(0,1.2fr) 92px 60px 190px}@media(min-width:901px){.app:has(#son) .tkh,.app:has(#son) .tk{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 92px 56px 270px}}
+.nt.ast{margin:10px 0 0;font-size:13px;line-height:1.5;color:var(--mut);max-width:70ch}

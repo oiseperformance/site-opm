@@ -10,6 +10,7 @@ Fichier prêt en quelques secondes si votre lecture est bien d’origine. Les au
 Annuler ma demande|Cancel my request
 Votre demande n’est pas dans la liste ?|Is your request not in the list?
 Autre demande spécifique|Other specific request
+* Nommez votre fichier simplement, par exemple Marque_Modele_SW.bin. Un problème AdBlue, FAP, EGR ou des codes défaut ? Cochez la case et décrivez la panne : l’atelier vous répond rapidement.|* Keep the file name simple, for example Make_Model_SW.bin. A problem with AdBlue, DPF, EGR or fault codes? Tick the box and describe the fault: the workshop will reply quickly.
 Tableau de bord|Dashboard
 Déposer un fichier|Submit a file
 Déposer une lecture|Submit a read
