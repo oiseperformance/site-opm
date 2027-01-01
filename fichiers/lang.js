@@ -10,6 +10,77 @@ Fichier prêt en quelques secondes si votre lecture est bien d’origine. Les au
 Annuler ma demande|Cancel my request
 Votre demande n’est pas dans la liste ?|Is your request not in the list?
 Autre demande spécifique|Other specific request
+Tableau de bord|Dashboard
+Déposer un fichier|Submit a file
+Déposer une lecture|Submit a read
+Mes tickets|My tickets
+Tickets|Tickets
+Catalogue & Gains|Catalogue & gains
+Catalogue et gains|Catalogue & gains
+Crédits & Factures|Credits & invoices
+Crédits disponibles|Credits available
+Prêts à télécharger|Ready to download
+Total véhicules|Total vehicles
+Derniers tickets|Latest tickets
+Tout voir|See all
+État|Status
+Date|Date
+⚡ Instant|⚡ Instant
+⚡ Instantané|⚡ Instant
+⚡ Instantané 24h/24|⚡ Instant 24/7
+⚡ Livraison instantanée|⚡ Instant delivery
+⚡ Livraison instantanée 24h/24 et 7j/7|⚡ Instant delivery 24/7
+Atelier EN LIGNE|Workshop ONLINE
+Atelier HORS LIGNE|Workshop OFFLINE
+Demandes manuelles, objectif|Manual requests, target
+Temps moyen des demandes manuelles|Average time for manual requests
+20 à 40 min en horaires ouvrés|20 to 40 min in working hours
+File Service Professionnel|Professional File Service
+Livraison instantanée 24/7 et support atelier|24/7 instant delivery and workshop support
+Logiciel connu de notre base : votre fichier est prêt en quelques secondes. Sinon, l’atelier le prépare à la main.|Software already in our database: your file is ready in seconds. Otherwise the workshop prepares it by hand.
+Ouvrir un compte garage|Open a garage account
+Combien gagne votre véhicule ?|How much does your vehicle gain?
+Préparer ce véhicule|Prepare this vehicle
+Base SW automatisée|Automated software database
+Logiciel reconnu dans le fichier|Software recognised in the file
+Vos outils acceptés|Your tools accepted
+Livraison rapide|Fast delivery
+Quelques secondes si le logiciel est connu|A few seconds if the software is known
+Paiement et factures PDF|Payment and PDF invoices
+Carte ou PayPal, TVA détaillée|Card or PayPal, VAT detailed
+dépôt ouvert, week-end compris|open for uploads, weekends included
+Testez votre lecture, sans rien envoyer|Test your read without sending anything
+Le fichier est lu sur votre appareil. Vous voyez tout de suite le calculateur, le logiciel et la taille.|The file is read on your device. You see the ECU, software and size right away.
+Cherchez un véhicule : puissance d’origine, gains et options possibles.|Search for a vehicle: stock power, gains and possible options.
+Recherche rapide|Quick search
+Par marque|By brand
+Options possibles|Possible options
+si la version du logiciel est dans notre base|if the software version is in our database
+Déposer le fichier de ce véhicule|Submit this vehicle's file
+Choisir la marque|Choose the brand
+Choisissez d’abord la marque.|Choose the brand first.
+Précisez le véhicule.|Specify the vehicle.
+Choisissez au moins une option.|Choose at least one option.
+1. Véhicule|1. Vehicle
+2. Fichier et outil|2. File and tool
+3. Options|3. Options
+4. Validation|4. Confirm
+Glissez votre fichier ici|Drop your file here
+Vérifiez et envoyez|Check and send
+Non, garder mon choix|No, keep my choice
+Fichier lu, il correspond au véhicule choisi|File read, it matches the chosen vehicle
+Ou choisissez votre montant|Or choose your amount
+Pour démarrer|To get started
+Toutes mes factures|All my invoices
+Une facture PDF avec TVA se crée toute seule à chaque recharge payée.|A PDF invoice with VAT is created automatically for every paid top-up.
+Télécharger le PDF|Download the PDF
+Exporter mes véhicules|Export my vehicles
+Vos fichiers restent téléchargeables tant que votre compte existe.|Your files stay downloadable for as long as your account exists.
+Aucun ticket ici.|No tickets here.
+Batterie|Battery
+Laissez votre outil le contrôler avant d’écrire.|Let your tool check it before writing.
+Branchez une alimentation stabilisée. La tension doit rester stable pendant toute l’écriture.|Connect a stabilised power supply. Voltage must stay stable during the whole write.
+Outils fichiers|File tools
 Reçu|Received
 Analyse Auto-ID|Auto-ID analysis
 Prêt à télécharger|Ready to download

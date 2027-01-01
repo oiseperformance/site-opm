@@ -24,7 +24,8 @@ return [
  'types'=>['auto'=>['Voiture ou utilitaire',0],'pl'=>['Poids lourd',180],'tp'=>['Agricole ou TP',180],'mo'=>['Moto ou quad',110],'ba'=>['Bateau ou jet-ski',110]], // prix du stage 1 ; stage 2 : 40 de plus
  'remise_e85'=>30,'remise_panne'=>10,'urgent'=>15,'delai'=>[60,30], // priorité, et attente visée en minutes : normale, prioritaire
   // stage 1 + éthanol ensemble
- 'bonus'=>[200=>10,300=>20,500=>50], // crédits offerts,
+ 'bonus'=>[200=>10,300=>20,500=>50,1000=>120], // crédits offerts à partir de ce montant
+ 'formules'=>['Starter'=>[100,'Pour démarrer'],'Atelier'=>[300,'Pour un garage actif'],'Pro'=>[1000,'Le meilleur prix par fichier']],
  'societe'=>['Oise Performance Motorsport (OPM)','SAS au capital de 1 000 €','7 rue de Roye, 60280 Clairoix','SIREN 953 163 433','TVA FR54953163433'],'tva'=>20,
  'mini'=>10,'maxi'=>1000, // recharge libre, en euros
  'packs'=>[20,50,80,100,200,300,500], // crédits proposés à la recharge

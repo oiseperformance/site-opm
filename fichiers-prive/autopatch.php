@@ -102,6 +102,7 @@ function ap_note($id,$x){q('UPDATE d SET ap=? WHERE id=?',[json_encode($x,JSON_U
 function ap_traite($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev']))return['manuel',null]; // une révision n’est jamais renvoyée toute seule
  if($d['presta']==='ck'){[$x,$t]=auto_essaie($d,$b);if($x!==null&&livre($d,$x,'Moteur',$t,1)){ap_note($d['id'],['e'=>'ck','le'=>time()]);return['livre',$x];}q('UPDATE d SET raison=? WHERE id=?',[$t,$d['id']]);ap_note($d['id'],['e'=>'manuel','non'=>$t,'le'=>time()]);return['manuel',null];}
  [,$non]=auto_essaie($d,$b);$r=$non===null?ap_cherche($d,$b):['non'=>$non];
+ if($non===null&&isset($r['non'])&&preg_match('/^(SW inconnu|Taille différente|Combinaison exacte non trouvée)/u',$r['non'])&&($fx=fx_essaie($d,$b)))return$fx;
  if(isset($r['out'])){$e=ing_controle($b,$r['out']);if($e['stop'])$r=['non'=>'contrôle du fichier patché : '.$e['stop']];}
  if(isset($r['non'])){q('UPDATE d SET raison=? WHERE id=?',[$r['non'],$d['id']]);ap_note($d['id'],['e'=>'manuel','non'=>$r['non'],'le'=>time()]);propose($d,$b);return['manuel',null];}
  [$out,$ck]=livre_ck($d,$r['out']);$rap=$r['rap']+['ck'=>$ck,'sw'=>$d['sw'],'le'=>time(),'ms'=>(int)round((microtime(true)-$t0)*1000)];
