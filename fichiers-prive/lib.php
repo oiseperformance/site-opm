@@ -1,4 +1,4 @@
-<?php date_default_timezone_set('Europe/Paris');require __DIR__.'/moteur.php';
+<?php date_default_timezone_set('Europe/Paris');require __DIR__.'/moteur.php';require __DIR__.'/ingenieur.php';
 $C=require __DIR__.'/config.php';$P=$C['prestations'];
 foreach([$C['donnees'],$C['donnees'].'/f'] as $d)if(!is_dir($d))mkdir($d,0700,true);
 $db=new PDO('sqlite:'.$C['donnees'].'/base.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);

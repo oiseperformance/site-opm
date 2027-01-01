@@ -9,6 +9,7 @@ return [
   'e85'=>['Éthanol E85','Essence',100,'Carburant',1],'bv'=>['Boîte auto','DSG, convertisseur',80,'Transmission',1],
   'ck'=>['Checksum','Correction seule',20,'Contrôle',0],'or'=>['Retour origine','Vous n’avez plus l’original',40,'Contrôle',0]],
  'packs'=>[100,200,300,500], // crédits proposés à la recharge
+ 'ia_modele'=>'claude-opus-5-6',
  'place'=>1000, // Mo de l’hébergement
  'seules'=>['s1','s2','ec','ck','or'],
 ];
