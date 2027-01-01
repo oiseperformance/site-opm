@@ -63,7 +63,7 @@ function ap_vin($b){preg_match_all('/(?:WVW|WV[123G]|WAU|WUA|TRU|VSS|TMB|VF[1-9]
 // La paire d’un stage de la biblio : son original, et ce qui change entre les deux. Gardée en mémoire une fois trouvée.
 function ap_paire($s,$neuf=false){
  $o=q('SELECT id,nom,f FROM b WHERE sw=? AND taille=? AND genre!="modifie" ORDER BY genre="origine" DESC,id LIMIT 40',[$s['sw'],$s['taille']])->fetchAll();$sig=count($o).'.'.($o?max(array_column($o,'id')):0);
- $c=json_decode((string)$s['paire'],true);if(!$neuf&&$c&&$c['sig']===$sig)return$c;
+ $c=json_decode((string)$s['paire'],true);if(!$neuf&&$c&&$c['sig']===$sig&&(isset($c['non'])||isset($c['h'])))return$c;
  $r=['sig'=>$sig,'non'=>'aucun original de ce SW dans la biblio'];
  if($s['sw']==='')$r['non']='SW non lisible';
  elseif($o){usort($o,fn($a,$b)=>ap_meme($s['nom'],$b['nom'])<=>ap_meme($s['nom'],$a['nom']));$m=b_lit($s);$vm=ap_vin($m);$best=null;
@@ -71,7 +71,7 @@ function ap_paire($s,$neuf=false){
    $mm=ap_meme($s['nom'],$x['nom']);$vo=ap_vin($b);if($vo!==$vm&&$vo&&$vm){$r['non']='les originaux de ce SW viennent d’une autre voiture';continue;}
    if($e['n']>strlen($b)*.03){$r['non']='trop de différences avec l’original : '.round($e['n']/strlen($b)*100,1).' % du fichier';continue;}
    $cp=c_coupe($b,$m);if($cp>=3){$r['non']='ce fichier efface '.$cp.' blocs : il contient sûrement une suppression';if($mm)break;continue;}
-   if(!$best||$mm||$e['n']<$best['n'])$best=['o'=>$x['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>$mm&&!$cp,'cp'=>$cp,'sig'=>$sig];if($mm)break;}
+   if(!$best||$mm||$e['n']<$best['n'])$best=['o'=>$x['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>$mm&&!$cp,'cp'=>$cp,'sig'=>$sig,'h'=>substr(hash('sha256',$b^$m),0,16)];if($mm)break;}
   if($best)$r=$best;}
  q('UPDATE b SET paire=? WHERE id=?',[json_encode($r,JSON_UNESCAPED_UNICODE),$s['id']]);return$r;
 }
@@ -83,11 +83,12 @@ function ap_cherche($d,$b){
  $non=null;$doute=null;
  foreach(q('SELECT * FROM r WHERE sw=? AND taille=? AND presta=? AND derive=0 ORDER BY modele,id DESC LIMIT 10',[$sw,$L,$dem])->fetchAll()as$r){$z=json_decode($r['z'],true);$a=m_appliquer(f_lit($r['o']),f_lit($r['m']),$z,$r['sw'],$b);
   if(isset($a['out']))return['out'=>$a['out'],'rap'=>['src'=>'Réglages appris','fichier'=>$r['voiture'],'origine'=>'','r'=>(int)$r['id'],'n'=>(int)$r['n'],'z'=>count($z),'sur'=>1,'route'=>$r['modele']?0:1]];$non='SW trouvé, mais '.$a['non'];}
- $off=0;$bloq=0;$flou=0;
+ $off=0;$bloq=0;$flou=0;$surs=[];
  foreach(q('SELECT * FROM b WHERE sw=? AND taille=? AND genre="modifie" ORDER BY id LIMIT 40',[$sw,$L])->fetchAll()as$s){$k=ap_dem($s);if($k==='off'){$off++;continue;}if($k===''){$flou++;continue;}if($k!==$dem)continue;if(!ap_droit($s)){$bloq++;continue;}
   $p=ap_paire($s);if(isset($p['non'])){$non??='stage trouvé, mais '.$p['non'];continue;}$o=q('SELECT * FROM b WHERE id=?',[$p['o']])->fetch();if(!$o)continue;$x=b_lit($o);$m=b_lit($s);$e=m_apprendre($x,$m);if(isset($e['err']))continue;
   $a=m_appliquer($x,$m,$e['z'],$sw,$b);if(!isset($a['out'])){$non='SW trouvé, mais '.$a['non'];continue;}
-  $t=['out'=>$a['out'],'rap'=>['src'=>'Biblio','fichier'=>$s['nom'],'origine'=>$o['nom'],'b'=>(int)$s['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>$p['sur']?1:0,'cp'=>$p['cp']??0,'route'=>0]];if($p['sur'])return$t;$doute??=$t;}
+  $t=['out'=>$a['out'],'rap'=>['src'=>'Biblio','fichier'=>$s['nom'],'origine'=>$o['nom'],'b'=>(int)$s['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>$p['sur']?1:0,'cp'=>$p['cp']??0,'route'=>0]];if($p['sur'])$surs[hash('sha256',$a['out'])]??=$t;else$doute??=$t;}
+ if($surs){$t=reset($surs);if(count($surs)>1){$t['rap']['sur']=0;$t['rap']['plus']=count($surs);}return$t;}
  if($doute)return$doute;if($non)return['non'=>$non];
  if($bloq)return['non'=>'le stage de ce SW vient d’un autre service : à autoriser dans Auto-patch'];
  if($off)return['non'=>'Combinaison exacte non trouvée en Biblio : ce SW n’existe qu’avec des suppressions (FAP, EGR, AdBlue…)'];
@@ -123,7 +124,7 @@ function ap_bloc($d){$a=ap_lu($d);if(!$a)return'';$l=[];$e=$a['e'];$rep=$d['etat
  elseif($e==='manuel')[$t,$c]=[$rep?'Resté en manuel':'Traité à la main','inconnu'];
  elseif($e==='pret')[$t,$c]=['Auto-patch SW : prêt, à valider',$a['sur']?'origine':'inconnu'];
  else[$t,$c]=['Traité par : auto-patch SW','origine'];
- if($e==='manuel')$l['Pourquoi']=$a['non'];elseif($e!=='ck'){$l['SW']=$a['sw'];$l['Fichier source']=$a['fichier'];if($a['origine']!=='')$l['Son original']=$a['origine'];$l['Changements']=number_format($a['n'],0,',',' ').' octets dans '.$a['z'].' zones';$l['Checksum']=$a['ck']==='Corrigé'?'corrigé par le site, l’outil doit le confirmer':'à corriger par l’outil de lecture/écriture';$l['Essai sur route']=$a['route']?'oui, tu l’as noté':'pas noté';if($e==='livre')$l['Envoi']=$a['mode']==='auto'?'livraison instantanée':'validé par toi';if(!$a['sur'])$l['À regarder']=(empty($a['cp'])?'l’original retrouvé vient d’une autre lecture du même SW':'ce stage efface '.$a['cp'].' bloc'.($a['cp']>1?'s':'').' : vérifie que ce n’est pas une suppression').'. Jamais envoyé tout seul.';}
+ if($e==='manuel')$l['Pourquoi']=$a['non'];elseif($e!=='ck'){$l['SW']=$a['sw'];$l['Fichier source']=$a['fichier'];if($a['origine']!=='')$l['Son original']=$a['origine'];$l['Changements']=number_format($a['n'],0,',',' ').' octets dans '.$a['z'].' zones';$l['Checksum']=$a['ck']==='Corrigé'?'corrigé par le site, l’outil doit le confirmer':'à corriger par l’outil de lecture/écriture';$l['Essai sur route']=$a['route']?'oui, tu l’as noté':'pas noté';if($e==='livre')$l['Envoi']=$a['mode']==='auto'?'livraison instantanée':'validé par toi';if(!$a['sur'])$l['À regarder']=(!empty($a['plus'])?'tu as '.$a['plus'].' versions différentes de ce réglage pour ce SW. Ouvre Ma Biblio, cherche ce SW, et décoche « J’ai le droit » sur celles à ne pas donner':(empty($a['cp'])?'l’original retrouvé vient d’une autre lecture du même SW':'ce stage efface '.$a['cp'].' bloc'.($a['cp']>1?'s':'').' : vérifie que ce n’est pas une suppression')).'. Jamais envoyé tout seul.';}
  $l=['Mode de traitement'=>$e==='manuel'?'Manuel':($e==='ck'?'Checksum automatique':'Auto-patch SW')]+$l;if($d['livre'])$l['Temps de traitement']=(isset($a['ms'])?'patch fait en '.str_replace('.',',',(string)round($a['ms']/1000,1)).' s, ':'').'livré '.($d['livre']-$d['cree']<60?max(0,$d['livre']-$d['cree']).' s':attente($d['livre']-$d['cree'])).' après le dépôt';
  $h='<div class="bx tch '.$c.'"><h2 class="m">'.$t.'</h2>';if($l){$h.='<dl class="apl">';foreach($l as$k=>$v)$h.='<div><dt>'.$k.'</dt><dd>'.h($v).'</dd></div>';$h.='</dl>';}
  $f=fn($x,$y,$g='')=>'<form method="post">'.jeton().'<input type="hidden" name="a" value="'.$x.'"><input type="hidden" name="id" value="'.$d['id'].'"><button class="btn'.$g.'">'.$y.'</button></form>';
@@ -133,4 +134,7 @@ function ap_bloc($d){$a=ap_lu($d);if(!$a)return'';$l=[];$e=$a['e'];$rep=$d['etat
  return$h.'</div>';}
 function ap_apprenable($p){global $P;foreach(explode(',',$p)as$k)if(empty($P[$k][4]))return false;return true;}
 // Les stages de la biblio, avec leur état
+// Réglages en double : même SW, même taille, même demande, mais des valeurs différentes
+function ap_doubles($L){$g=[];foreach($L as$s)if(ap_etat($s)[0]==='ok')$g[$s['sw'].'|'.$s['taille'].'|'.ap_dem($s)][json_decode($s['paire'],true)['h']??'']=1;return array_filter(array_map('count',$g),fn($n)=>$n>1);}
+function ap_cle_double($s){return$s['sw'].'|'.$s['taille'].'|'.ap_dem($s);}
 function ap_etat($s){$k=ap_dem($s);if($k==='off')return['non','Étiquette OFF : jamais envoyé'];if($k==='')return['non','À vérifier : on ne sait pas quel stage c’est'];if($s['sw']==='')return['non','SW non lisible'];$p=json_decode((string)$s['paire'],true);if(!$p)return['att','À vérifier'];if(isset($p['non']))return['non',ucfirst($p['non'])];if(!ap_droit($s))return['bloq','Paire trouvée, à autoriser'];return$p['sur']?['ok','Prêt pour l’envoi automatique']:['doute','Prêt, mais toujours à valider'];}
