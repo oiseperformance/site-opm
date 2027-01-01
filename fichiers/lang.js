@@ -1,6 +1,6 @@
 (()=>{const T=`Tapez le code, la description s’affiche|Type the code, its meaning shows up
-Quel code défaut ?|Which fault code?
-P0401, ou un mot : turbo|P0401, or a word: turbo
+Marquez tous vos codes défaut|Enter all your fault codes
+P0401, P2463… ou un mot : turbo|P0401, P2463… or a word: turbo
 Retirer|Remove
 ABS et roues|ABS and wheels
 Capteur de roue, couronne, jeu de roulement, faisceau.|Wheel sensor, tone ring, bearing play, wiring.
