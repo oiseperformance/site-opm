@@ -1,4 +1,8 @@
-(()=>{const T=`S’inscrire|Sign up
+(()=>{const T=`Ouvert 24 h/24|Open 24/7
+ouvert, week-end compris|open, weekends included
+Votre fichier demande un travail à la main. L’ingénieur le prépare dès que possible. Vous recevez un mail dès qu’il est prêt.|Your file needs work by hand. The engineer prepares it as soon as possible. You get an email when it is ready.
+Si la version du logiciel est déjà connue du service, le fichier est prêt tout de suite. Jour et nuit, week-end compris. Sinon, notre ingénieur motoriste le prépare à la main et vous recevez un mail : c’est plus long. En cas d’urgence, cochez la priorité dans la demande.|If we already know the software version, the file is ready straight away, day and night, weekends included. Otherwise our engine engineer prepares it by hand and you get an email: it takes longer. If it is urgent, tick priority in the request.
+S’inscrire|Sign up
 Votre fichier.|Your file.
 Notre précision.|Our precision.
 Déposez votre lecture, choisissez la préparation, récupérez un fichier prêt à écrire.|Upload your read, choose the tune, get a file ready to write.

@@ -65,14 +65,9 @@ function apprend($v,$p,$o,$m){$a=m_apprendre($o,$m);if(isset($a['err']))return$a
  q('INSERT INTO r(voiture,presta,ecu,sw,taille,n,z,o,m,cree,modele)VALUES(?,?,?,?,?,?,?,?,?,?,?)',[$v,$p,$a['ecu'],$a['sw'],strlen($o),$a['n'],json_encode($a['z']),f_ecrit($o),f_ecrit($m),time(),$modele]);
  foreach(q('SELECT * FROM d WHERE etat="atelier" AND presta=?',[$p])->fetchAll()as$d){$b=f_lit($d['origine']);[$x,$t]=auto_essaie($d,$b);if($x!==null)livre($d,$x,'Moteur',$t,1);else propose($d,$b);}
  return$a+['modele'=>$modele,'coupe'=>$coupe,'cartes'=>count(c_cartes($o,$m)[1])];}
-// Disponibilité de l’atelier : horaires, jours fériés, congés ou ouverture forcée pour la journée
+// Service ouvert jour et nuit ; seuls les congés le ferment
 function etat_site(){global $C;static $e;return$e??=(is_file($f=$C['donnees'].'/etat.json')?(json_decode((string)file_get_contents($f),true)?:[]):[])+['mode'=>'auto','jour'=>'','fin'=>'','annonce'=>''];}
-function ferie($t){$a=(int)date('Y',$t);$g=$a%19;$c=intdiv($a,100);$k=$a%100;$h=(19*$g+$c-intdiv($c,4)-intdiv($c-intdiv($c+8,25)+1,3)+15)%30;$l=(32+2*($c%4)+2*intdiv($k,4)-$h-$k%4)%7;$m=intdiv($g+11*$h+22*$l,451);$o=$h+$l-7*$m+114;$p=strtotime(sprintf('%d-%02d-%02d 12:00',$a,intdiv($o,31),$o%31+1));$l=['01-01','05-01','05-08','07-14','08-15','11-01','11-11','12-25'];foreach([1,39,50]as$n)$l[]=date('m-d',strtotime("+$n days",$p));return in_array(date('m-d',$t),$l,true);}
-function statut($n=null){$n??=time();$e=etat_site();$j=date('Y-m-d',$n);$f=fn($x)=>(int)substr($x,0,2).' h'.(substr($x,3)==='00'?'':' '.substr($x,3));global $C;
- if($e['mode']==='conges'&&$j<$e['fin'])return[false,'Fermé, reprise le '.date('d/m',strtotime($e['fin']))];
- if($e['mode']==='ouvert'&&$e['jour']===$j)return[true,'Atelier ouvert'];
- $d=['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
- for($i=0;$i<12;$i++){$t=strtotime("+$i days",strtotime($j.' 12:00'));$h=$C['horaires'][(int)date('w',$t)]??null;if(!$h||ferie($t))continue;$a=strtotime(date('Y-m-d',$t).' '.$h[0]);$b=strtotime(date('Y-m-d',$t).' '.$h[1]);if($n>=$a&&$n<$b)return[true,'Ouvert jusqu’à '.$f($h[1])];if($n<$a)return[false,'Fermé, reprise '.($i===0?'aujourd’hui':($i===1?'demain':$d[(int)date('w',$t)])).' à '.$f($h[0])];}return[false,'Fermé'];}
+function statut($n=null){$n??=time();$e=etat_site();if($e['mode']==='conges'&&date('Y-m-d',$n)<$e['fin'])return[false,'Fermé, reprise le '.date('d/m',strtotime($e['fin']))];return[true,'Ouvert 24 h/24'];}
 function pastille(){[$o,$t]=statut();return'<span class="ouv'.($o?' on1':'').'">'.$t.'</span>';}
 // Une copie de la base par jour, 14 gardées
 function sauvegarde(){global $C,$db;$r=$C['donnees'].'/sauvegardes';if(!is_dir($r))@mkdir($r,0700,true);$f=$r.'/'.date('Y-m-d').'.sqlite';if(is_file($f))return;try{$db->exec('VACUUM INTO '.$db->quote($f));@chmod($f,0600);$l=glob($r.'/*.sqlite')?:[];sort($l);foreach(array_slice($l,0,-14)as$x)@unlink($x);}catch(Throwable $e){error_log('OPM sauvegarde : '.$e->getMessage());}}
