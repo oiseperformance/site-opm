@@ -107,3 +107,7 @@ footer .lang{padding-inline:0;text-align:left}@media(max-width:760px){footer .la
 .tvo{position:fixed;inset:0;z-index:50;overflow:auto;display:grid;place-items:center;padding:18px;background:#1a232e url(circuit.svg) 50%/cover;animation:app .3s}@keyframes app{from{opacity:0}}.tvc{width:100%;max-width:680px;background:#1b2430;border:1px solid #465466;border-radius:18px;padding:24px 28px;box-shadow:0 30px 80px rgba(0,0,0,.5)}.tvt{margin:0 0 6px;text-align:center;font-weight:600;color:#fff;overflow-wrap:anywhere;max-width:none}.tve{margin:0;max-width:none;color:#fff}.tve.ko{margin:10px 0 14px;padding:14px 16px;border-radius:10px;background:#54202a}
 @media(max-width:520px){.tvh{height:190px}.tvp{width:136px;height:136px;border-radius:16px}.tvp b{font-size:36px}.tvp.attente b{font-size:27px}.tvp span{font-size:15px;max-width:112px}.tvc{padding:18px 16px}.tvl li{padding:9px 0;font-size:16px}.tvo{padding:10px}}
 @media(prefers-reduced-motion:reduce){.tvp.calcule,.tvl .c::before,.tvo{animation:none}}
+
+/* Problèmes signalés : cases serrées, toutes visibles */
+.tp{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr))}.ca h3+p{margin:-4px 0 12px;max-width:none}.pbs{display:flex;flex-wrap:wrap;gap:8px}.pbs b{padding:8px 14px;border-radius:8px;background:#ffc14d;color:#201600}
+@media(max-width:760px){.ti.tp{grid-template-columns:1fr 1fr!important;gap:8px}.ti.tp label{grid-template-columns:1fr 22px;min-height:84px;padding:10px 11px;gap:6px;overflow-wrap:anywhere}.ti.tp svg{display:none}.ti.tp small{font-size:14px}}

@@ -16,10 +16,12 @@ return [
   'ss'=>['Start & Stop','Arrêt au démarrage',30,'Options',1],'hs'=>['Démarrage à chaud','Moteur long à repartir',20,'Options',1],'lc'=>['Launch control','Départ arrêté, circuit',45,'Options',1],
   'af'=>['Affichage sport','Puissance et couple au tableau',40,'Options',1],'cy'=>['Cylindres actifs','Plus de coupure de cylindres',20,'Options',1],'vm'=>['Vitesse maxi','Voiture, sur circuit',30,'Options',1],
   'fl'=>['Mode flotte','Vitesse ou puissance bridée',20,'Options',0],
-  'da'=>['Panne AdBlue','Diagnostic, système gardé',20,'Panne',0],'df'=>['Panne FAP','Diagnostic, système gardé',20,'Panne',0],'dg'=>['Panne EGR','Diagnostic, système gardé',20,'Panne',0],'dl'=>['Panne lambda','Diagnostic, système gardé',20,'Panne',0],'di'=>['Autre panne','Codes défaut à comprendre',20,'Panne',0]],
- 'options'=>['ss','hs','lc','af','cy','vm','fl'],'isolees'=>['or','ck'],'pannes'=>['da','df','dg','dl','di'],
+  'pb'=>['Pops & Bangs','Circuit',40,'Options',0],'rg'=>['Limiteur de régime','Circuit',30,'Options',0],'fd'=>['Démarrage à froid','Long à démarrer le matin',20,'Options',0],
+  // Problèmes signalés par le client : pour information, l’atelier s’en occupe
+  'da'=>['Problème AdBlue','Autonomie, dosage, urée',20,'Panne',0],'dn'=>['Problème NOx','Capteur avant ou arrière',20,'Panne',0],'df'=>['Problème FAP','Colmaté, régénération',20,'Panne',0],'dg'=>['Problème EGR','Vanne, encrassement',20,'Panne',0],'dl'=>['Problème Lambda','Sonde, richesse',20,'Panne',0],'dk'=>['Problème Catalyseur','Efficacité, P0420',20,'Panne',0],'dv'=>['Problème Volets d’admission','Swirl, collecteur',20,'Panne',0],'dm'=>['Problème Débitmètre','Mesure d’air',20,'Panne',0],'dt'=>['Problème Turbo','Pression, géométrie',20,'Panne',0],'dr'=>['Problème Injection','Rampe, injecteurs',20,'Panne',0],'dd'=>['Problème Démarrage','Ne démarre pas, cale',20,'Panne',0],'dp'=>['Problème Mode dégradé','Manque de puissance',20,'Panne',0],'di'=>['Problème Codes défaut (DTC)','À écrire plus bas',20,'Panne',0]],
+ 'options'=>['ss','hs','lc','af','cy','vm','fl','pb','rg','fd'],'isolees'=>['or','ck'],'pannes'=>['da','dn','df','dg','dl','dk','dv','dm','dt','dr','dd','dp','di'],
  'types'=>['auto'=>['Voiture ou utilitaire',0],'pl'=>['Poids lourd',180],'tp'=>['Agricole ou TP',180],'mo'=>['Moto ou quad',110],'ba'=>['Bateau ou jet-ski',110]], // prix du stage 1 ; stage 2 : 40 de plus
- 'remise_e85'=>30,'urgent'=>15,'delai'=>[60,30], // priorité, et attente visée en minutes : normale, prioritaire
+ 'remise_e85'=>30,'remise_panne'=>10,'urgent'=>15,'delai'=>[60,30], // priorité, et attente visée en minutes : normale, prioritaire
   // stage 1 + éthanol ensemble
  'bonus'=>[200=>10,300=>20,500=>50], // crédits offerts,
  'societe'=>['Oise Performance Motorsport (OPM)','SAS au capital de 1 000 €','7 rue de Roye, 60280 Clairoix','SIREN 953 163 433','TVA FR54953163433'],'tva'=>20,

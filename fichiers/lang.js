@@ -1,4 +1,52 @@
-(()=>{const T=`Envoi du fichier|Sending the file
+(()=>{const T=`Problème AdBlue|AdBlue problem
+AdBlue|AdBlue
+Autonomie, dosage, urée|Range, dosing, urea
+Problème NOx|NOx problem
+NOx|NOx
+Capteur avant ou arrière|Front or rear sensor
+Problème FAP|DPF problem
+FAP|DPF
+Colmaté, régénération|Clogged, regeneration
+Problème EGR|EGR problem
+EGR|EGR
+Vanne, encrassement|Valve, clogging
+Problème Lambda|Lambda problem
+Lambda|Lambda
+Sonde, richesse|Sensor, mixture
+Problème Catalyseur|Catalyst problem
+Catalyseur|Catalyst
+Efficacité, P0420|Efficiency, P0420
+Problème Volets d’admission|Swirl flaps problem
+Volets d’admission|Swirl flaps
+Swirl, collecteur|Swirl, manifold
+Problème Débitmètre|MAF sensor problem
+Débitmètre|MAF sensor
+Mesure d’air|Air measurement
+Problème Turbo|Turbo problem
+Turbo|Turbo
+Pression, géométrie|Boost, geometry
+Problème Injection|Injection problem
+Injection|Injection
+Rampe, injecteurs|Rail, injectors
+Problème Démarrage|Starting problem
+Démarrage|Starting
+Ne démarre pas, cale|Does not start, stalls
+Problème Mode dégradé|Limp mode problem
+Mode dégradé|Limp mode
+Manque de puissance|Lack of power
+Problème Codes défaut (DTC)|Fault codes (DTC) problem
+Codes défaut (DTC)|Fault codes (DTC)
+À écrire plus bas|To be written below
+Un problème sur le véhicule ?|A problem with the vehicle?
+Cochez tout ce qui pose problème. 20 crédits le premier, 10 les suivants.|Tick everything that is causing trouble. 20 credits for the first, 10 for each one after.
+Plusieurs problèmes|Several problems
+Limiteur de régime|Rev limiter
+Circuit|Track
+Démarrage à froid|Cold start
+Long à démarrer le matin|Slow to start in the morning
+Écrivez les codes défaut et ce que fait la voiture dans la remarque.|Write the fault codes and what the car does in the note.
+Cochez le problème, déposez la lecture et écrivez les codes défaut dans la remarque. Nous cherchons la cause avec vous. Nous ne supprimons pas ces systèmes.|Tick the problem, upload the read and write the fault codes in the note. We look for the cause with you. We do not remove these systems.
+Envoi du fichier|Sending the file
 Lecture du calculateur|Reading the ECU
 Version du logiciel|Software version
 Recherche du réglage|Looking for the tune
