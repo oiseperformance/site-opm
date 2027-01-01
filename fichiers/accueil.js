@@ -1,16 +1,12 @@
-// Démonstration de l'accueil : déposer, préparer, écrire. Exemple, sans données réelles.
-(()=>{const v=document.getElementById('demo');if(!v)return;const S=[...v.querySelectorAll('.dsc')],T=v.querySelector('.dvt'),B=[...T.children],cv=v.querySelector('canvas'),nb=v.querySelector('.dva b'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches,NX=17,NY=13;
-const s=(x,a,b)=>{x=Math.max(0,Math.min(1,(x-a)/(b-a)));return x*x*(3-2*x)},O=(x,y)=>320*Math.pow(y,.9)*(.62+.38*s(x,0,.3))*(1-.34*s(x,.6,1)),P=(x,y)=>65*s(y,.45,.95)*(.5+.5*s(x,0,.3))*(1-.2*s(x,.7,1));
-const coul=z=>{const c=[[38,84,164],[40,160,170],[92,190,96],[240,196,60],[226,46,44]],q=Math.max(0,Math.min(.999,z))*4,i=q|0,f=q-i;return c[i].map((a,n)=>Math.round(a+(c[i+1][n]-a)*f))};
-const dess=(t,ang)=>{const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,devicePixelRatio||1);if(!w)return;if(cv.width!==Math.round(w*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}const c=cv.getContext('2d');c.setTransform(d,0,0,d,0,0);c.clearRect(0,0,w,h);const k=Math.min(w*.62,h*1.02),ca=Math.cos(ang),sa=Math.sin(ang),pr=(x,y,z)=>{const a=x-.5,b=y-.5,X=a*ca-b*sa,Y=a*sa+b*ca;return[w/2+X*k*1.12,h*.72+Y*k*.44-z*k*.8,Y]},V=(x,y)=>(O(x,y)+P(x,y)*t)/400;
-c.strokeStyle='rgba(174,182,194,.2)';c.beginPath();for(let i=0;i<=8;i++)for(const[a,b]of[[pr(i/8,0,0),pr(i/8,1,0)],[pr(0,i/8,0),pr(1,i/8,0)]]){c.moveTo(a[0],a[1]);c.lineTo(b[0],b[1])}c.stroke();
-const F=[];for(let i=0;i<NX-1;i++)for(let j=0;j<NY-1;j++){const q=[[i,j],[i+1,j],[i+1,j+1],[i,j+1]].map(([a,b])=>pr(a/(NX-1),b/(NY-1),V(a/(NX-1),b/(NY-1))));F.push([q.reduce((a,b)=>a+b[2],0),q,V((i+.5)/(NX-1),(j+.5)/(NY-1))])}F.sort((a,b)=>a[0]-b[0]);
-for(const[,q,z]of F){c.beginPath();q.forEach((p,n)=>n?c.lineTo(p[0],p[1]):c.moveTo(p[0],p[1]));c.closePath();c.fillStyle=`rgb(${coul(z)})`;c.fill();c.strokeStyle='rgba(12,15,19,.5)';c.stroke()}
-nb.textContent=Math.round(320+65*t)+' Nm'};
-let n=-1,tm=0,af=0,auto=!calme,vu=true;const va=i=>{n=i;S.forEach((x,k)=>{x.classList.toggle('vu',k===i);x.setAttribute('aria-hidden',k!==i)});B.forEach((x,k)=>x.setAttribute('aria-pressed',k===i));cancelAnimationFrame(af);if(i===1){if(calme){dess(1,-.72);return}const t0=performance.now(),f=()=>{const e=performance.now()-t0;dess(s(e,1100,3000),-1+.36*Math.min(1,e/5200));if(n===1&&e<5400)af=requestAnimationFrame(f)};f()}};
-const suite=()=>{clearTimeout(tm);if(auto&&vu)tm=setTimeout(()=>{va((n+1)%3);suite()},5200)};
-B.forEach((x,i)=>x.onclick=()=>{auto=false;clearTimeout(tm);T.classList.remove('auto');va(i)});if(auto)T.classList.add('auto');va(calme?1:0);suite();addEventListener('resize',()=>{if(n===1)dess(1,-.72)});
-if('IntersectionObserver'in window)new IntersectionObserver(l=>{const x=l[0].isIntersecting;if(x===vu)return;vu=x;if(auto){if(vu)va(n);suite()}}).observe(v)})();
+// Accueil : lecture du fichier sur l'appareil, sans envoi
+(()=>{const $=i=>document.getElementById(i),z=$('dz'),f=$('df');if(!z)return;const t=x=>(window.LANG_TR&&window.LANG_TR(x))||x;
+const lire=async x=>{if(!x)return;z.classList.add('lit');z.querySelector('b').textContent=x.name;z.querySelector('span').textContent='';const n=x.size>33554432?null:new Uint8Array(await x.arrayBuffer());await new Promise(r=>setTimeout(r,900));z.classList.remove('lit');if(!n||!n.length){$('dn').textContent=t('Ce fichier n’a pas pu être lu.');return}
+let s='';for(let i=0;i<n.length;i+=32768)s+=String.fromCharCode.apply(null,n.subarray(i,i+32768));const u=r=>[...new Set(s.match(r)||[])].sort(),e=u(/EDC1[5-7][A-Z_]*\d*(?:CP\d+)?|MEV?D17[._]?\d*(?:\.\d+)*|M[DG]1C[SP]\d{3}|SIMOS ?\d+|SID\d{3}|DCM\d\.\d\w?/g).sort((a,b)=>b.length-a.length)[0];
+const c=new Float64Array(256);for(const b of n)c[b]++;let h=0;for(const q of c)if(q)h-=q/n.length*Math.log2(q/n.length);
+const m=(i,v,d)=>{$(i).textContent=v||t(d);$(i).classList.toggle('lu',!!v)};m('d1',(e||'').replace(/_/g,''),'non reconnu');m('d2',u(/028[01]\d{6}|0261[A-Z0-9]\d{5}/g)[0],'non lu');m('d3',u(/(?:1037|10SW)\d{6}/g).reverse()[0],'non lu');m('d4',n.length>=1048576&&n.length%1048576===0?n.length/1048576+' Mo':Math.round(n.length/1024)+' Ko');
+$('dn').textContent=t(h>7.95?'Ce fichier semble chiffré. Une lecture Slave est souvent dans ce cas.':'Fichier lu sur votre appareil. Rien n’a été envoyé.');$('dc').hidden=false};
+const go=x=>lire(x).catch(()=>{z.classList.remove('lit');$('dn').textContent=t('Ce fichier n’a pas pu être lu.')});
+f.onchange=()=>go(f.files[0]);for(const e of['dragenter','dragover'])z.addEventListener(e,x=>{x.preventDefault();z.classList.add('sur')});for(const e of['dragleave','drop'])z.addEventListener(e,x=>{x.preventDefault();z.classList.remove('sur')});z.addEventListener('drop',x=>go(x.dataTransfer.files[0]))})();
 // Décor : pistes de circuit, avec des impulsions qui courent vers le portail
 (()=>{const cv=document.getElementById('deco');if(!cv)return;const c=cv.getContext('2d'),calme=matchMedia('(prefers-reduced-motion:reduce)').matches;let W=0,H=0,D=1,T=[],I=[],fond,voile,af=0,vu=true,der=0;
 const alea=g=>()=>(g=Math.imul(g^g>>>15,g|1),g^=g+Math.imul(g^g>>>7,g|61),((g^g>>>14)>>>0)/4294967296);

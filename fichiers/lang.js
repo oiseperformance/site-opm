@@ -1,8 +1,37 @@
-(()=>{const T=`Votre outil aussi|So is your tool
+(()=>{const T=`S’inscrire|Sign up
+Votre fichier.|Your file.
+Notre précision.|Our precision.
+Déposez votre lecture, choisissez la préparation, récupérez un fichier prêt à écrire.|Upload your read, choose the tune, get a file ready to write.
+Déposez votre fichier ici|Drop your file here
+ou touchez pour le choisir|or tap to choose it
+à lire|to be read
+Essai gratuit : le fichier est lu sur votre appareil, il n’est pas envoyé.|Free test: the file is read on your device, it is not sent.
+Ce fichier semble chiffré. Une lecture Slave est souvent dans ce cas.|This file looks encrypted. Slave reads often are.
+Fichier lu sur votre appareil. Rien n’a été envoyé.|File read on your device. Nothing was sent.
+Envoyer ce fichier|Send this file
+Ouvrir un compte pour l’envoyer|Open an account to send it
+marques|makes
+outils de lecture acceptés|read tools accepted
+dépôt des fichiers|file upload
+Comment ça marche|How it works
+Ouvrez un compte|Open an account
+Gratuit, avec votre SIRET.|Free, with your company number.
+Prenez des crédits|Buy credits
+1 crédit = 1 €, sans abonnement.|1 credit = €1, no subscription.
+Déposez la lecture|Upload the read
+Choisissez le véhicule et la préparation.|Choose the vehicle and the tune.
+Récupérez le fichier|Get the file
+Un mail vous prévient dès qu’il est prêt.|An email tells you as soon as it is ready.
+Support par message, dans chaque dossier.|Support by message, in every job.
+Nous écrire|Write to us
+Remplissez la demande avec votre SIRET. Nous vérifions la société, puis vous recevez un mail. C’est gratuit et sans engagement.|Fill in the request with your company number. We check the company, then you get an email. It is free, with no commitment.
+Si la version du logiciel est déjà connue du service, le fichier est prêt tout de suite. Sinon, notre ingénieur motoriste le prépare pendant les heures d’ouverture et vous recevez un mail. En cas d’urgence, cochez la priorité dans la demande.|If we already know the software version, the file is ready straight away. Otherwise our engine engineer prepares it during opening hours and you get an email. If it is urgent, tick priority in the request.
+Choisissez la panne, déposez la lecture et écrivez les codes défaut dans la remarque. Nous cherchons la cause avec vous. Nous ne supprimons pas ces systèmes.|Choose the fault, upload the read and write the fault codes in the note. We look for the cause with you. We do not remove these systems.
+Votre outil aussi|So is your tool
 Calculateur moteur au microscope|Engine ECU under the microscope
 Reprise d’une soudure|Soldering repair
 Lecture sur un poids lourd|Reading a truck ECU
-Lecture OBD, bench ou boot, en fichier complet non chiffré. Outil en version Slave, ou absent de la liste ? Appelez avant d’envoyer.|OBD, bench or boot read, as a full unencrypted file. Slave tool, or not on the list? Call before sending.
+Lecture OBD, bench ou boot, en fichier complet non chiffré. Outil en version Slave, ou absent de la liste ? Écrivez-nous avant d’envoyer.|OBD, bench or boot read, as a full unencrypted file. Slave tool, or not on the list? Write to us before sending.
 Votre atelier.|Your workshop.
 Notre savoir-faire.|Our expertise.
 Envoyez votre lecture, récupérez un fichier prêt à écrire. Stage 1, stage 2, éthanol et boîte auto, pour les garages et les préparateurs.|Send your read, get a file ready to write. Stage 1, stage 2, ethanol and automatic gearbox, for garages and tuners.
@@ -77,14 +106,14 @@ Aucun mouvement.|No transactions yet.
 Pas encore de facture. Elles se créent toutes seules à chaque recharge payée.|No invoices yet. They are created automatically at each paid top-up.
 Votre premier fichier|Your first file
 Lisez le calculateur avec votre outil, puis déposez la lecture ici. Vous suivez tout dans le dossier.|Read the ECU with your tool, then upload the read here. You follow everything in the job.
-L’atelier vous contacte pour le paiement. Les crédits arrivent dès qu’il est reçu.|We will contact you about payment. The credits arrive as soon as it is received.
+Nous vous contactons pour le paiement. Les crédits arrivent dès qu’il est reçu.|We will contact you about payment. The credits arrive as soon as it is received.
 Adresse de votre société, pour la facture|Your company address, for the invoice
 Cette fiche est prévue pour un fichier de puissance prêt.|This sheet is for a power file that is ready.
 Marque introuvable|Make not found
 Page introuvable|Page not found
 Retour à l’accueil|Back to home
 Mail ou mot de passe incorrect.|Wrong email or password.
-Votre compte n’est pas encore accepté par l’atelier.|Your account has not been approved yet.
+Votre compte n’est pas encore accepté.|Your account has not been approved yet.
 Votre fichier est prêt.|Your file is ready.
 Fichier reçu. Notre ingénieur motoriste prend la main.|File received. Our engine engineer takes over.
 Notre ingénieur motoriste reprend le fichier.|Our engine engineer is reworking the file.
@@ -99,7 +128,7 @@ Envoi trop lourd : 16 Mo maximum.|Upload too large: 16 MB maximum.
 Fichier trop lourd : 16 Mo maximum.|File too large: 16 MB maximum.
 Fichier trop petit pour une lecture de calculateur.|File too small to be an ECU read.
 Le fichier n’est pas arrivé. Vérifiez sa taille : 16 Mo maximum.|The file did not arrive. Check its size: 16 MB maximum.
-Merci. L’atelier vérifie le paiement, puis ajoute vos crédits.|Thank you. We check the payment, then add your credits.
+Merci. Nous vérifions le paiement, puis nous ajoutons vos crédits.|Thank you. We check the payment, then add your credits.
 Paiement en cours de confirmation. Vos crédits arrivent dans quelques minutes.|Payment being confirmed. Your credits arrive in a few minutes.
 Le paiement par carte n’est pas encore ouvert.|Card payment is not open yet.
 Ce lien n’est plus valable|This link is no longer valid
@@ -212,7 +241,7 @@ Notre établi d’électronique, avec ordinateur et microscope|Our electronics b
 Ordinateur branché sur le moteur d’un poids lourd|Computer connected to a truck engine
 Lecture d’un processeur sur la carte d’un calculateur|Reading a processor on an ECU board
 Fichiers moteur préparés à l’atelier, à Clairoix.|Engine files prepared in our workshop in Clairoix, France.
-Gratuit. L’atelier vérifie chaque société, puis vous recevez un mail.|Free. We check every company, then you get an email.
+Gratuit. Nous vérifions chaque société, puis vous recevez un mail.|Free. We check every company, then you get an email.
 Société|Company
 SIRET|SIRET (French company number)
 Téléphone|Phone
@@ -239,7 +268,7 @@ OBD, bench ou boot|OBD, bench or boot
 Master ou Slave|Master or Slave
 Un outil|A
 donne un fichier ouvert. Un outil|tool gives an open file. A
-donne un fichier chiffré, lié à un outil Master : l’atelier vérifie d’abord qu’il peut l’ouvrir.|tool gives an encrypted file tied to a Master tool: we first check that we can open it.
+donne un fichier chiffré, lié à un outil Master : nous vérifions d’abord que nous pouvons l’ouvrir.|tool gives an encrypted file tied to a Master tool: we first check that we can open it.
 Après l’écriture|After writing
 Contrôlez le checksum avec votre outil, effacez les défauts, puis faites un essai avec relevés : pression de turbo demandée et mesurée, pression de rampe, températures. Un écart ? Demandez une correction dans le dossier.|Check the checksum with your tool, clear the faults, then do a test drive with logging: requested and measured boost, rail pressure, temperatures. Something off? Ask for a correction in the job.
 Calculateurs reconnus à la lecture|ECUs recognised from the read
@@ -254,8 +283,8 @@ L’état du véhicule, la compatibilité de votre outil, le checksum avant l’
 Les gains affichés|The gains shown
 Les puissances, les couples et les courbes sont des estimations calculées à partir de notre catalogue. Ce ne sont pas des mesures au banc.|Power, torque and curves are estimates calculated from our catalogue. They are not dyno measurements.
 Vos données|Your data
-Nous gardons votre société, SIRET, téléphone, mail, fichiers et messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : 06 22 13 25 61 ou oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte. Les réponses signées Assistant sont automatiques : le véhicule, le calculateur et les messages du dossier sont alors envoyés à Anthropic, qui fournit l’outil, sans votre société ni vos coordonnées.|We keep your company, SIRET, phone, email, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: +33 6 22 13 25 61 or oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number. Replies signed Assistant are automatic: the vehicle, the ECU and the job messages are then sent to Anthropic, which provides the tool, without your company or contact details.
-Nous gardons votre société, SIRET, téléphone, mail, fichiers et messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : 06 22 13 25 61 ou oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte.|We keep your company, SIRET, phone, email, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: +33 6 22 13 25 61 or oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number.
+Nous gardons votre société, SIRET, téléphone, mail, fichiers et messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte. Les réponses signées Assistant sont automatiques : le véhicule, le calculateur et les messages du dossier sont alors envoyés à Anthropic, qui fournit l’outil, sans votre société ni vos coordonnées.|We keep your company, SIRET, phone, email, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number. Replies signed Assistant are automatic: the vehicle, the ECU and the job messages are then sent to Anthropic, which provides the tool, without your company or contact details.
+Nous gardons votre société, SIRET, téléphone, mail, fichiers et messages pour gérer votre compte et vos dossiers. Ils ne sont pas vendus. Pour les consulter ou les faire supprimer : oiseperformance@gmail.com. Un seul cookie est utilisé, pour rester connecté. La date, l’adresse IP et l’appareil de chaque connexion sont gardés 90 jours, pour la sécurité du compte. Si vous payez en ligne, Stripe ou PayPal traite le paiement ; nous ne recevons pas votre numéro de carte.|We keep your company, SIRET, phone, email, files and messages to manage your account and jobs. They are not sold. To see them or have them deleted: oiseperformance@gmail.com. Only one cookie is used, to keep you logged in. The date, IP address and device of each login are kept for 90 days, for account security. If you pay online, Stripe or PayPal handles the payment; we never receive your card number.
 Connectez-vous pour continuer.|Log in to continue.
 Nouveau fichier|New file
 Dossiers|Jobs
@@ -349,15 +378,15 @@ Retour au dossier|Back to the job
 Imprimer ou enregistrer en PDF|Print or save as PDF
 La modification change les caractéristiques du véhicule par rapport à sa carte grise. Le propriétaire doit voir l’homologation et son assurance. Le fichier d’origine est conservé : le retour est possible.|The change alters the vehicle from its registration document. The owner must check approval and insurance. The original file is kept, so it can be restored.
 Dossier introuvable.|Job not found.
-Demande reçue. L’atelier vérifie votre compte, puis vous recevez un mail.|Request received. We check your account, then you get an email.
+Demande reçue. Nous vérifions votre compte, puis vous recevez un mail.|Request received. We check your account, then you get an email.
 Mot de passe changé.|Password changed.
 Si ce compte existe, un mail vient de partir.|If this account exists, an email has just been sent.
-Demande envoyée. L’atelier vous contacte pour le paiement.|Request sent. We will contact you about payment.
+Demande envoyée. Nous vous contactons pour le paiement.|Request sent. We will contact you about payment.
 Indiquez l’adresse de votre société, pour la facture.|Enter your company address, for the invoice.
 Indiquez l’adresse de votre société, pour les factures.|Enter your company address, for invoices.
-Le paiement par carte ne s’est pas ouvert. Vous n’avez rien payé. Réessayez ou appelez l’atelier.|Card payment did not open. You have not paid anything. Try again or call us.
+Le paiement par carte ne s’est pas ouvert. Vous n’avez rien payé. Réessayez ou écrivez-nous.|Card payment did not open. You have not paid anything. Try again or call us.
 Paiement reçu. Vos crédits sont ajoutés.|Payment received. Your credits have been added.
-Trop d’essais aujourd’hui. Appelez l’atelier.|Too many attempts today. Please call us.
+Trop d’essais aujourd’hui. Écrivez-nous.|Too many attempts today. Please call us.
 Une demande est déjà en cours.|A request is already in progress.
 Ce lien n’est plus valable.|This link is no longer valid.
 Ces prestations ne vont pas ensemble.|These services cannot be combined.
@@ -433,7 +462,7 @@ Ce fichier n’est pas un HEX ou un S19 valide.|This is not a valid HEX or S19 f
 Mon compte|My account
 Adresse de facturation|Billing address
 Enregistrer|Save
-Pour changer de nom, de mail ou de SIRET, appelez le support.|To change your name, email or SIRET, call support.
+Pour changer de nom, de mail ou de SIRET, écrivez-nous.|To change your name, email or SIRET, call support.
 Mot de passe actuel|Current password
 Nouveau, 10 caractères minimum|New, at least 10 characters
 Dernières connexions|Latest logins
@@ -464,4 +493,4 @@ const b=document.createElement('button');b.type='button';b.className='lang';b.da
 b.onclick=()=>{try{localStorage.setItem('langue',en?'fr':'en')}catch(e){}location.reload()};
 const n=document.querySelector('.top nav')||document.querySelector('main');if(n.tagName==='NAV')n.prepend(b);else n.append(b);const ft=document.querySelector('footer .w p:last-child');if(ft){const c=b.cloneNode(true);c.onclick=b.onclick;ft.append(document.createElement('br'),c)}
 if(en){document.documentElement.lang='en';passe(document.body);new MutationObserver(l=>{for(const m of l)m.type==='characterData'?noeud(m.target):m.addedNodes.forEach(passe)}).observe(document.body,{childList:true,subtree:true,characterData:true})}
-window.LANG_TR=tr})();
+window.LANG_TR=en?tr:()=>null})();
