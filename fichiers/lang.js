@@ -1,4 +1,9 @@
-(()=>{const T=`Votre atelier.|Your workshop.
+(()=>{const T=`Votre outil aussi|So is your tool
+Calculateur moteur au microscope|Engine ECU under the microscope
+Reprise d’une soudure|Soldering repair
+Lecture sur un poids lourd|Reading a truck ECU
+Lecture OBD, bench ou boot, en fichier complet non chiffré. Outil en version Slave, ou absent de la liste ? Appelez avant d’envoyer.|OBD, bench or boot read, as a full unencrypted file. Slave tool, or not on the list? Call before sending.
+Votre atelier.|Your workshop.
 Notre savoir-faire.|Our expertise.
 Envoyez votre lecture, récupérez un fichier prêt à écrire. Stage 1, stage 2, éthanol et boîte auto, pour les garages et les préparateurs.|Send your read, get a file ready to write. Stage 1, stage 2, ethanol and automatic gearbox, for garages and tuners.
 Vous lisez.|You read.
