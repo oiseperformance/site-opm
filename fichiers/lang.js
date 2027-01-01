@@ -569,6 +569,7 @@ Tout marquer lu|Mark all as read
 Fichier prêt|File ready
 Votre fichier est prêt|Your file is ready
 Contrôlez le checksum avec votre outil avant l’écriture.|Check the checksum with your tool before writing.
+Checksum à corriger : faites-le avec votre outil de lecture/écriture avant d’écrire le fichier.|Checksum to correct: do it with your read/write tool before writing the file.
 Télécharger le fichier|Download the file
 Fiche pour mon client|Sheet for my customer
 Comment s’est passé ce fichier ?|How did this file go?

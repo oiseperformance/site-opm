@@ -10,7 +10,7 @@ return [
  'outils'=>['Autotuner','KESS3','K-TAG','Flex','CMDflash','DFox','New Genius','New Trasdata','bFlash','PCMflash','FoxFlash','x17','MPPS','HP Tuners'],
  'reponses'=>['Bien reçu, je prépare votre fichier.','Il me faut une lecture complète. Pouvez-vous relire le calculateur ?','Pouvez-vous m’envoyer les codes défaut et une photo du tableau de bord ?','Le moteur a-t-il des pièces changées : turbo, injecteurs, ligne ?','Une nouvelle version du fichier est prête. Dites-moi ce que ça donne.'],
  'prestations'=>[ // code => nom, précision, crédits, catégorie, automatique possible
-  's1'=>['Stage 1','Moteur d’origine',80,'Puissance',1],'s2'=>['Stage 2','Pièces changées',120,'Puissance',0],'ec'=>['Éco','Diesel',70,'Puissance',1],
+  's1'=>['Stage 1','Moteur d’origine',80,'Puissance',1],'s2'=>['Stage 2','Pièces changées',120,'Puissance',1],'ec'=>['Éco','Diesel',70,'Puissance',1],
   'e85'=>['Éthanol E85','Essence',100,'Carburant',1],'bv'=>['Boîte auto','DSG, convertisseur',80,'Transmission',1],
   'ck'=>['Checksum','Fichier déjà modifié',20,'Contrôle',0],'or'=>['Retour origine','Vous n’avez plus l’original',40,'Contrôle',0],
   'ss'=>['Start & Stop','Arrêt au démarrage',30,'Options',1],'hs'=>['Démarrage à chaud','Moteur long à repartir',20,'Options',1],'lc'=>['Launch control','Départ arrêté, circuit',45,'Options',1],

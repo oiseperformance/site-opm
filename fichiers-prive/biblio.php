@@ -1,4 +1,4 @@
-<?php // Ma base : les fichiers de l'atelier, rangés et compressés. Privé, jamais montré aux clients, jamais utilisé par le moteur de réglages.
+<?php // Ma base : les fichiers de l'atelier, rangés et compressés. Privé, jamais montré aux clients. Les paires origine + stage servent à l’auto-patch (autopatch.php).
 $db->exec('CREATE TABLE IF NOT EXISTS b(id INTEGER PRIMARY KEY,sha TEXT UNIQUE,nom TEXT,genre TEXT,source TEXT,ecu TEXT,sw TEXT,taille INTEGER,emp TEXT,f TEXT,cree INTEGER)');
 if(!in_array('z',array_column($db->query('PRAGMA table_info(b)')->fetchAll(),'name'),true))$db->exec('ALTER TABLE b ADD COLUMN z INTEGER DEFAULT 0');
 // L'hébergement fait 100 Go : ma base ne prend jamais plus que sa part, pour laisser vivre le site et les dossiers des clients

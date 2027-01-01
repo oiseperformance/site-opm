@@ -130,3 +130,6 @@ footer .lang{padding-inline:0;text-align:left}@media(max-width:760px){footer .la
 
 .tch{border-left:6px solid #8a94a3}.tch.touche{border-color:#ff5252;background:#331a1e}.tch.touche h2{color:#ff9a9a}.tch.origine{border-color:#4fc98a}.tch p{margin-bottom:0}.tcc{margin-top:16px;padding:12px 14px;border-left:4px solid #ffb648;background:#0000003d}
 .bb b,.bb small{display:block;overflow-wrap:anywhere}.bb small{color:var(--mut);font-size:15px}
+.apl{margin:12px 0 0}.apl div{display:grid;grid-template-columns:150px 1fr;gap:2px 14px;padding:8px 0;border-top:1px solid var(--l)}.apl dt{color:var(--mut)}.apl dd{margin:0;overflow-wrap:anywhere}@media(max-width:600px){.apl div{grid-template-columns:1fr}}
+.aps summary{cursor:pointer;overflow-wrap:anywhere}.aps summary small{display:block;color:var(--mut);font-weight:400;margin-top:4px}.aps form{margin-top:16px}a.ouv{text-decoration:underline}
+.do .lg b{overflow-wrap:anywhere}.do .lg>span:first-child{min-width:0}a.ouv{display:inline-block;margin-top:6px}

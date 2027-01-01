@@ -1,0 +1,3 @@
+// Vérifie les paires de la biblio par petits lots, sans bloquer la page.
+(()=>{const z=document.getElementById('apa'),t=document.getElementById('apt'),f=document.getElementById('apf');if(!z||!+z.dataset.n)return;
+f.addEventListener('submit',async e=>{e.preventDefault();const b=f.querySelector('button');b.disabled=true;let rate=0;for(;;){const d=new FormData(f);d.set('a','apanalyse');let r;try{r=await(await fetch('?p=autopatch',{method:'POST',body:d})).json()}catch(x){if(++rate>3){t.textContent='La vérification s’est arrêtée. Recharge la page, puis recommence.';b.disabled=false;return}continue}rate=0;t.textContent=r.reste+' fichiers à vérifier.';if(!r.reste||!r.fait)break}location.reload()})})();
