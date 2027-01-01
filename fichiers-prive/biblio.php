@@ -1,8 +1,8 @@
 <?php // Ma base : les fichiers de l'atelier, rangés et compressés. Privé, jamais montré aux clients, jamais utilisé par le moteur de réglages.
 $db->exec('CREATE TABLE IF NOT EXISTS b(id INTEGER PRIMARY KEY,sha TEXT UNIQUE,nom TEXT,genre TEXT,source TEXT,ecu TEXT,sw TEXT,taille INTEGER,emp TEXT,f TEXT,cree INTEGER)');
 if(!in_array('z',array_column($db->query('PRAGMA table_info(b)')->fetchAll(),'name'),true))$db->exec('ALTER TABLE b ADD COLUMN z INTEGER DEFAULT 0');
-// L'hébergement fait 1 000 Mo : ma base ne prend jamais plus que sa part, pour laisser vivre le site et les dossiers des clients
-function b_max(){return(int)(getenv('FS_BASE_MAX')?:600)*1048576;}
+// L'hébergement fait 100 Go : ma base ne prend jamais plus que sa part, pour laisser vivre le site et les dossiers des clients
+function b_max(){return(int)(getenv('FS_BASE_MAX')?:80000)*1048576;}
 function b_pris(){return n1('SELECT COALESCE(SUM(z),0) FROM b');}
 function b_plein($n=0){return b_pris()+$n>b_max();}
 const BG=['origine'=>'Origine','backup'=>'Full backup','modifie'=>'Modifié'];
