@@ -1,5 +1,19 @@
 (()=>{const T=`Tapez le code, la description s’affiche|Type the code, its meaning shows up
 Marquez tous vos codes défaut|Enter all your fault codes
+Livraison instantanée|Instant delivery
+Instantané|Instant
+Logiciel (SW)|Software (SW)
+Matériel (HW)|Hardware (HW)
+Stage 1 + éthanol|Stage 1 + ethanol
+Stage 2 + éthanol|Stage 2 + ethanol
+Fichier prêt en quelques secondes si votre lecture est bien d’origine. Les autres demandes sont préparées par l’atelier.|File ready in seconds if your reading is really stock. Other requests are prepared by the workshop.
+Annuler ma demande|Cancel my request
+Votre demande n’est pas dans la liste ?|Is your request not in the list?
+Autre demande spécifique|Other specific request
+Traitement manuel, prix confirmé par message|Handled by hand, price confirmed by message
+Sur devis|On quote
+Écrivez ici votre demande, les codes défaut, ou la limite voulue pour le mode flotte.|Write your request here, the fault codes, or the limit you want for fleet mode.
+Annuler et récupérer mes crédits|Cancel and get my credits back
 P0401, P2463… ou un mot : turbo|P0401, P2463… or a word: turbo
 Retirer|Remove
 ABS et roues|ABS and wheels

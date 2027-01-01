@@ -1,4 +1,4 @@
-// Envoie les fichiers choisis, ou tout un dossier, un par un dans « Ma base »
+// Envoie les fichiers choisis, ou tout un dossier, un par un dans « Ma Biblio »
 (()=>{const f=document.getElementById('bin');if(!f)return;const $=x=>document.getElementById(x),t=$('bit'),b=f.querySelector('button'),dos=$('bid');
 if(matchMedia('(pointer:coarse)').matches&&!matchMedia('(any-pointer:fine)').matches)$('bidl').hidden=true;
 const PAS=/\.(exe|mp4|jpe?g|png|pdf|apk|rar|7z|mmf2?|crdownload|html|md|txt)$/i,OUI=/\.(bin|ori|mpc|mod|fls|flash|dtf|hex|e2p|epr)$/i;

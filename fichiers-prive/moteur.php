@@ -1,8 +1,20 @@
 <?php // Moteur : apprend une modification et la refait sur un fichier du même logiciel
+// Numéros de logiciel hors Bosch : [calculateur si on ne le lit pas ailleurs, numéro principal, compléments]. La même liste sert dans la page du client.
+const M_ID=[
+ ['CRD','CRD[23][A-Z]?-[0-9A-Z]{3}-[0-9A-Z]{5,12}',['(?<!\\d)6519\\d00\\d{3}(?!\\d)']],
+ ['DCM PSA','\\d[A-Z]PSA[A-Z]{3}_[A-Z]\\d{3}[A-Z]\\d{2}',['(?<!\\d)9[678]\\d{6}80(?!\\d)']],
+ ['SID321','REB\\d{5}(?!\\d)',['(?<!\\d)237[01]\\d{5}[A-Z](?![0-9A-Z])']],
+ ['','(?<!\\d)237[01]\\d{5}[A-Z](?![0-9A-Z])',['ZRF[A-Z]\\d{3}[A-Z]\\d{6}']],
+ ['','(?:0[1-9][A-Z]|(?<![0-9A-Z])(?:1K|3G|4[FGL]|5[GQ]|7N|8[KREUVW])[0-9])(?:906|907|997)\\d{3}[A-Z]{0,2}(?![0-9A-Z])',['CAS[A-Z][0-9A-Z]{4}']],
+ ['','[0-9A-Z]{4}-12A650-[A-Z]{2}(?![A-Z])',[]],
+ ['DENSO','(?<!\\d)89663-[0-9A-Z]{5}(?![0-9A-Z])',[]]];
+const M_CAS=['CASM2'=>'PCR2.1','CASN'=>'PPD1','CASA'=>'SIMOS10','CASC'=>'SIMOS18','ZRF'=>'SID310'];
 function m_ident(string $b): array {
   $u=function($r)use($b){preg_match_all($r,$b,$m);$x=array_values(array_unique($m[0]));sort($x);return $x;};
   $e=$u('/(?:EDC1[5-7][A-Z_]*\d*(?:CP\d+)?|MEV?D17[._]?\d*(?:\.\d+)*|M[DG]1C[SP]\d{3}|SIMOS ?\d+|SID\d{3}|DCM\d\.\d\w?)/');usort($e,fn($x,$y)=>strlen($y)-strlen($x));
-  return ['ecu'=>str_replace('_','',$e[0]??''),'hw'=>$u('/028[01]\d{6}|0261[A-Z0-9]\d{5}/')[0]??'','sw'=>implode(' + ',$u('/(?:1037|10SW)\d{6}/'))];
+  $ecu=str_replace('_','',$e[0]??'');$sw=$u('/(?:1037|10SW)\d{6}/');
+  if(!$sw)foreach(M_ID as[$n,$r,$plus]){if(!($sw=array_slice($u('/'.$r.'/'),0,4)))continue;foreach($plus as$p)$sw=array_merge($sw,array_slice($u('/'.$p.'/'),0,4));if($ecu==='')$ecu=$n==='CRD'?substr($sw[0],0,4):$n;foreach(M_CAS as$k=>$v)if($ecu===''&&preg_grep('/^'.$k.'/',$sw))$ecu=$v;break;}
+  return ['ecu'=>$ecu,'hw'=>$u('/028[01]\d{6}|0261[A-Z0-9]\d{5}/')[0]??'','sw'=>implode(' + ',$sw)];
 }
 function m_apprendre(string $o,string $m): array {
   if(strlen($o)!==strlen($m))return['err'=>'Les deux fichiers n’ont pas la même taille.'];
