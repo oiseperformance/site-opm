@@ -1,4 +1,4 @@
-<?php date_default_timezone_set('Europe/Paris');require __DIR__.'/moteur.php';require __DIR__.'/ingenieur.php';require __DIR__.'/cartes.php';
+<?php date_default_timezone_set('Europe/Paris');require __DIR__.'/moteur.php';require __DIR__.'/ingenieur.php';require __DIR__.'/cartes.php';require __DIR__.'/plans.php';
 $C=require __DIR__.'/config.php';$P=$C['prestations'];$OFF=[];if(is_file($rf=$C['donnees'].'/reglages.json')){$x=json_decode((string)file_get_contents($rf),true)?:[];foreach($x['prix']??[]as$k=>$n)if(isset($P[$k]))$P[$k][2]=(int)$n;$OFF=array_values(array_intersect($x['off']??[],array_keys($P)));}
 foreach([$C['donnees'],$C['donnees'].'/f'] as $d)if(!is_dir($d))mkdir($d,0700,true);
 $db=new PDO('sqlite:'.$C['donnees'].'/base.sqlite',null,null,[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
@@ -11,6 +11,7 @@ CREATE TABLE IF NOT EXISTS c(id INTEGER PRIMARY KEY,u INTEGER,n INTEGER,motif TE
 CREATE TABLE IF NOT EXISTS t(id INTEGER PRIMARY KEY,u INTEGER,n INTEGER,etat TEXT DEFAULT "attente",cree INTEGER);
 CREATE TABLE IF NOT EXISTS f(id INTEGER PRIMARY KEY,an INTEGER,num INTEGER,t INTEGER UNIQUE,u INTEGER,n INTEGER,bonus INTEGER,mode TEXT,societe TEXT,siret TEXT,adresse TEXT,cree INTEGER,UNIQUE(an,num));
 CREATE TABLE IF NOT EXISTS v(id INTEGER PRIMARY KEY,d INTEGER,f TEXT,qui TEXT,cree INTEGER);
+CREATE TABLE IF NOT EXISTS p(id INTEGER PRIMARY KEY,voiture TEXT,ecu TEXT,sw TEXT,taille INTEGER,n INTEGER,o TEXT,j TEXT,r INTEGER DEFAULT 0,cree INTEGER);
 CREATE TABLE IF NOT EXISTS j(id INTEGER PRIMARY KEY,u INTEGER,ip TEXT,app TEXT,cree INTEGER);
 CREATE TABLE IF NOT EXISTS e(cle TEXT,cree INTEGER);');
 $mm=(int)$db->query('SELECT COALESCE(MAX(id),0) FROM m')->fetchColumn();foreach(['m'=>['pj'=>'TEXT DEFAULT ""','pjn'=>'TEXT DEFAULT ""'],'u'=>['sess'=>'INTEGER DEFAULT 0','remise'=>'INTEGER DEFAULT 0','adresse'=>'TEXT DEFAULT ""'],'d'=>['interne'=>'TEXT DEFAULT ""','urgent'=>'INTEGER DEFAULT 0','ouvert'=>'INTEGER DEFAULT 1','livre'=>'INTEGER DEFAULT 0','vu_u'=>'INTEGER DEFAULT '.$mm,'vu_a'=>'INTEGER DEFAULT '.$mm,'propose'=>'TEXT','propose_j'=>'TEXT','type'=>'TEXT DEFAULT "auto"','note'=>'INTEGER DEFAULT 0','avis'=>'TEXT DEFAULT ""'],'r'=>['modele'=>'INTEGER DEFAULT 0'],'t'=>['mode'=>'TEXT DEFAULT ""','ref'=>'TEXT DEFAULT ""','bonus'=>'INTEGER DEFAULT 0']]as$t=>$l){$x=array_column($db->query('PRAGMA table_info('.$t.')')->fetchAll(),'name');foreach($l as$k=>$v)if(!in_array($k,$x,true))$db->exec('ALTER TABLE '.$t.' ADD COLUMN '.$k.' '.$v);}
