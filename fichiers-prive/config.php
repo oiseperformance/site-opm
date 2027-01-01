@@ -7,6 +7,8 @@ return [
  'prestations'=>[ // code => nom, précision, crédits, catégorie, automatique possible
   's1'=>['Stage 1','Moteur d’origine',45,'Puissance',1],'s2'=>['Stage 2','Pièces changées',75,'Puissance',0],'ec'=>['Éco','Diesel',45,'Puissance',1],
   'e85'=>['Éthanol E85','Essence',90,'Carburant',1],'bv'=>['Boîte auto','DSG, convertisseur',45,'Transmission',1],
-  'ck'=>['Checksum','Correction et contrôle',20,'Contrôle',0],'or'=>['Origine','Remise d’origine',20,'Contrôle',0]],
+  'ck'=>['Checksum','Correction seule',20,'Contrôle',0],'or'=>['Retour origine','Vous n’avez plus l’original',35,'Contrôle',0]],
+ 'packs'=>[50,100,200,500], // crédits proposés à la recharge
+ 'place'=>1000, // Mo de l’hébergement
  'seules'=>['s1','s2','ec','ck','or'],
 ];

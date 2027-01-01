@@ -8,7 +8,9 @@ CREATE TABLE IF NOT EXISTS d(id INTEGER PRIMARY KEY,u INTEGER REFERENCES u(id),v
 CREATE TABLE IF NOT EXISTS m(id INTEGER PRIMARY KEY,d INTEGER REFERENCES d(id),qui TEXT,texte TEXT,cree INTEGER);
 CREATE TABLE IF NOT EXISTS r(id INTEGER PRIMARY KEY,voiture TEXT,presta TEXT,ecu TEXT,sw TEXT,taille INTEGER,n INTEGER,z TEXT,o TEXT,m TEXT,cree INTEGER);
 CREATE TABLE IF NOT EXISTS c(id INTEGER PRIMARY KEY,u INTEGER,n INTEGER,motif TEXT,cree INTEGER);
+CREATE TABLE IF NOT EXISTS t(id INTEGER PRIMARY KEY,u INTEGER,n INTEGER,etat TEXT DEFAULT "attente",cree INTEGER);
 CREATE TABLE IF NOT EXISTS e(cle TEXT,cree INTEGER);');
+if(!in_array('ref',array_column($db->query('PRAGMA table_info(d)')->fetchAll(),'name'),true))$db->exec('ALTER TABLE d ADD COLUMN ref TEXT DEFAULT ""');
 function q($s,$a=[]){global $db;$x=$db->prepare($s);$x->execute($a);return $x;}
 function h($s){return htmlspecialchars((string)$s,ENT_QUOTES,'UTF-8');}
 function ch($k,$n=200){$v=$_POST[$k]??'';if(!is_string($v)||!mb_check_encoding($v,'UTF-8'))return'';return mb_substr(trim(preg_replace('/[\x00-\x08\x0B-\x1F\x7F]+/u',' ',$v)),0,$n);}
