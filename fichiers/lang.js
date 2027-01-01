@@ -1,4 +1,20 @@
-(()=>{const T=`Fichier déjà modifié|File already modified
+(()=>{const T=`Votre fichier|Your file
+Le fichier lu par votre outil|The file read by your tool
+Touchez pour le changer|Tap to change it
+Pas encore de fichier|No file yet
+Ce fichier dépasse 16 Mo.|This file is over 16 MB.
+Un deuxième fichier ? Facultatif|A second file? Optional
+EEPROM, rapport de défauts ou photo, 8 Mo maximum|EEPROM, fault report or photo, 8 MB maximum
+Envoyer ma demande|Send my request
+Première fois ? On ouvre votre compte pro, puis le fichier part.|First time? We open your trade account, then the file goes.
+J’ai déjà un compte|I already have an account
+vous attend.|is waiting for you.
+est gardé sur cet appareil. Il vous attend dès que votre compte est ouvert.|is kept on this device. It will be waiting as soon as your account is open.
+Fichier joint à la demande.|File attached to the request.
+Problème Antidémarrage|Immobiliser problem
+Antidémarrage|Immobiliser
+Clé non reconnue, immo|Key not recognised, immo
+Fichier déjà modifié|File already modified
 Oui, tout seul, sur la plupart des Bosch EDC16, EDC17, MED17 et MD1. Pour les autres, votre outil le recalcule à l’écriture. Contrôlez-le toujours avant d’écrire.|Yes, automatically, on most Bosch EDC16, EDC17, MED17 and MD1. For the others, your tool recalculates it when writing. Always check it before writing.
 Corrigé|Corrected
 Déjà juste|Already correct
@@ -44,7 +60,7 @@ Problème Codes défaut (DTC)|Fault codes (DTC) problem
 Codes défaut (DTC)|Fault codes (DTC)
 À écrire plus bas|To be written below
 Un problème sur le véhicule ?|A problem with the vehicle?
-Cochez tout ce qui pose problème. 20 crédits le premier, 10 les suivants.|Tick everything that is causing trouble. 20 credits for the first, 10 for each one after.
+Cochez tout ce qui pose problème. 10 crédits de moins sur chaque problème en plus.|Tick everything that is causing trouble. 10 credits off each extra problem.
 Plusieurs problèmes|Several problems
 Limiteur de régime|Rev limiter
 Circuit|Track
@@ -557,10 +573,10 @@ Mot de passe changé. Vos autres appareils sont déconnectés.|Password changed.
 Vos autres appareils sont déconnectés.|Your other devices are logged out.
 Support :|Support:
 Lire l’aide|Read the help
-Photo, relevé ou PDF, facultatif|Photo, log or PDF, optional
+Photo, relevé, EEPROM ou PDF, facultatif|Photo, log, EEPROM or PDF, optional
 Versions livrées|Delivered versions
 Pièce jointe trop lourde : 8 Mo maximum.|Attachment too large: 8 MB maximum.
-Pièce jointe refusée. Formats acceptés : photo, PDF, CSV, TXT ou LOG.|Attachment refused. Accepted formats: photo, PDF, CSV, TXT or LOG.
+Pièce jointe refusée. Formats acceptés : photo, PDF, CSV, TXT, LOG, BIN, EEP ou HEX.|Attachment refused. Accepted formats: photo, PDF, CSV, TXT, LOG, BIN, EEP or HEX.
 Atelier ouvert|Workshop open
 Fermé|Closed`;
 const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
