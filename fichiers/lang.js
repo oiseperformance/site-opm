@@ -10,6 +10,25 @@ Fichier prêt en quelques secondes si votre lecture est bien d’origine. Les au
 Annuler ma demande|Cancel my request
 Votre demande n’est pas dans la liste ?|Is your request not in the list?
 Autre demande spécifique|Other specific request
+Reçu|Received
+Analyse Auto-ID|Auto-ID analysis
+Prêt à télécharger|Ready to download
+Refusé|Declined
+Refusé, remboursé|Declined, refunded
+RÉVISION|REVISION
+Motorisation|Engine
+Pour ce fichier|For this file
+Traitement manuel|Manual processing
+Traitement manuel par l’atelier|Manual processing by the workshop
+Manuel|Manual
+Calculateur indiqué|ECU stated
+Demander une révision ou un ajustement|Request a revision or adjustment
+Gratuit. Le même dossier est rouvert à l’atelier.|Free. The same job is reopened at the workshop.
+Ce qu’il faut revoir|What needs changing
+Relevé (log), photo ou PDF, facultatif|Log, photo or PDF, optional
+Demander la révision|Request the revision
+Révision demandée. Notre ingénieur motoriste reprend le fichier.|Revision requested. Our engineer is taking the file back.
+Choisir ou écrire, facultatif|Choose or type, optional
 Nous ne supprimons pas le FAP, l’EGR, l’AdBlue, le catalyseur, l’antidémarrage ni les codes défaut. Décrivez la panne, nous aidons à la réparer.|We do not remove the DPF, EGR, AdBlue, catalyst, immobiliser or fault codes. Describe the fault and we will help you fix it.
 Votre fichier est prêt. Contrôlez le checksum avec votre outil avant l’écriture. Gardez votre fichier d’origine.|Your file is ready. Check the checksum with your tool before writing. Keep your original file.
 Traitement manuel, prix confirmé par message|Handled by hand, price confirmed by message

@@ -99,7 +99,7 @@ function ap_cherche($d,$b){
 }
 function ap_note($id,$x){q('UPDATE d SET ap=? WHERE id=?',[json_encode($x,JSON_UNESCAPED_UNICODE),$id]);}
 // Traite un ticket qui vient d’arriver, ou que l’atelier relance. Rend 'livre', 'pret' (à valider) ou 'manuel'
-function ap_traite($d,$b){global $C;$t0=microtime(true);
+function ap_traite($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev']))return['manuel',null]; // une révision n’est jamais renvoyée toute seule
  if($d['presta']==='ck'){[$x,$t]=auto_essaie($d,$b);if($x!==null&&livre($d,$x,'Moteur',$t,1)){ap_note($d['id'],['e'=>'ck','le'=>time()]);return['livre',$x];}q('UPDATE d SET raison=? WHERE id=?',[$t,$d['id']]);ap_note($d['id'],['e'=>'manuel','non'=>$t,'le'=>time()]);return['manuel',null];}
  [,$non]=auto_essaie($d,$b);$r=$non===null?ap_cherche($d,$b):['non'=>$non];
  if(isset($r['out'])){$e=ing_controle($b,$r['out']);if($e['stop'])$r=['non'=>'contrôle du fichier patché : '.$e['stop']];}
@@ -113,7 +113,7 @@ function ap_traite($d,$b){global $C;$t0=microtime(true);
 function ap_message($d){return'Votre fichier est prêt. Logiciel '.$d['sw'].' reconnu, '.noms($d['presta']).' appliqué.';}
 function ap_lu($d){return json_decode((string)($d['ap']??''),true)?:[];}
 // Ce qui peut partir tout de suite pour ce logiciel et cette taille, montré au client dès le dépôt
-function ap_dispo($sw,$L){$r=[];if($sw==='')return$r;foreach(q('SELECT DISTINCT presta FROM r WHERE sw=? AND taille=? AND derive=0',[$sw,$L])as$x)$r[$x['presta']]=1;foreach(q('SELECT * FROM b WHERE sw=? AND taille=? AND genre="modifie" LIMIT 40',[$sw,$L])->fetchAll()as$x){if(!ap_valide(ap_dem($x))||!ap_droit($x))continue;$p=ap_paire($x);if(!empty($p['sur']))$r[ap_dem($x)]=1;}return array_values(array_filter(array_keys($r),fn($k)=>ap_valide($k)&&ap_mode($k)==='auto'));}
+function ap_dispo($sw,$L){$r=$h=[];if($sw==='')return$r;foreach(q('SELECT DISTINCT presta FROM r WHERE sw=? AND taille=? AND derive=0',[$sw,$L])as$x)$r[$x['presta']]=1;foreach(q('SELECT * FROM b WHERE sw=? AND taille=? AND genre="modifie" LIMIT 40',[$sw,$L])->fetchAll()as$x){if(!ap_valide(ap_dem($x))||!ap_droit($x))continue;$p=ap_paire($x);if(!empty($p['sur']))$h[ap_dem($x)][$p['h']??'']=1;}foreach($h as$k=>$x)if(count($x)===1)$r[$k]=1;return array_values(array_filter(array_keys($r),fn($k)=>ap_valide($k)&&ap_mode($k)==='auto'));}
 // Tickets en attente, relancés quand la biblio change
 function ap_relance(){$n=['livre'=>0,'pret'=>0];foreach(q('SELECT * FROM d WHERE etat="atelier" AND presta!="ck" ORDER BY id LIMIT 30')->fetchAll()as$d){if((ap_lu($d)['e']??'')==='pret')continue;[$e]=ap_traite($d,f_lit($d['origine']));if(isset($n[$e]))$n[$e]++;}return$n;}
 // Ticket d’essai : l’original de la paire est déposé comme le ferait un client, gratuitement, sur le compte de l’atelier
@@ -129,7 +129,7 @@ function ap_bloc($d){$a=ap_lu($d);if(!$a)return'';$l=[];$e=$a['e'];$rep=$d['etat
  $h='<div class="bx tch '.$c.'"><h2 class="m">'.$t.'</h2>';if($l){$h.='<dl class="apl">';foreach($l as$k=>$v)$h.='<div><dt>'.$k.'</dt><dd>'.h($v).'</dd></div>';$h.='</dl>';}
  $f=fn($x,$y,$g='')=>'<form method="post">'.jeton().'<input type="hidden" name="a" value="'.$x.'"><input type="hidden" name="id" value="'.$d['id'].'"><button class="btn'.$g.'">'.$y.'</button></form>';
  if($rep&&$e==='pret'&&$d['propose'])$h.='<div class="acts">'.$f('apvalider','Valider et livrer').'<a class="btn g" href="?p=telecharger&amp;f=propose&amp;id='.$d['id'].'">Télécharger pour contrôler</a></div>';
- elseif($rep&&$e==='manuel'&&$d['presta']!=='ck')$h.='<div class="acts">'.$f('aprelance','Chercher à nouveau dans la biblio',' g s').'</div>';
+ elseif($rep&&$e==='manuel'&&$d['presta']!=='ck'&&!$d['rev'])$h.='<div class="acts">'.$f('aprelance','Chercher à nouveau dans la biblio',' g s').'</div>';
  elseif($d['etat']==='pret'&&$d['rendu']&&$e==='manuel'&&empty($a['biblio'])&&ap_apprenable($d['presta']))$h.='<div class="acts">'.$f('apbiblio','Enregistrer cette réponse en Biblio',' g s').'</div><p class="nt">Seulement si ce réglage est à toi. La prochaine fois, ce SW sera fait tout seul.</p>';
  return$h.'</div>';}
 function ap_apprenable($p){global $P;foreach(explode(',',$p)as$k)if(empty($P[$k][4]))return false;return true;}
