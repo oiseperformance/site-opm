@@ -19,6 +19,13 @@ function ap_regle($on){$m=[];foreach(AP_DEM+['opt'=>1]as$k=>$t)$m[$k]=in_array($
 const AP_OFF=['dpf'=>'DPF OFF','egr'=>'EGR OFF','adblue'=>'AdBlue OFF','dtc'=>'DTC OFF','lambda'=>'Lambda OFF','volets'=>'Volets OFF','autre'=>'Autres OFF'];
 const AP_CAT=['pur'=>'Stages purs','off'=>'Solutions OFF','mix'=>'Combinés (Stage + OFF)','verif'=>'À vérifier'];
 function ap_norme($nom){return' '.mb_strtolower(strtr($nom,['É'=>'e','é'=>'e','è'=>'e'])).' ';}
+// Une demande de suppression antipollution ou de codes défaut, même écrite en texte libre
+function demande_off($t){$t=' '.strtr(ap_norme($t),['à'=>'a','ê'=>'e','ç'=>'c']).' ';$q='(?:fap|dpf|gpf|opf|filtre a particules?|egr|ad-?blue|scr|nox|dtc|codes? defauts?|lambda|o2|volets?|swirl|cata(?:lyseurs?)?|decata|anti-?demarrage|immo)';$v='(?:off|suppr\w*|supress\w*|delete\w*|deleted?|remove\w*|retir\w*|desactiv\w*|inhib\w*|enlev\w*|annul\w*|neutralis\w*|defap\w*|condamn\w*)';return(bool)preg_match("/(?<![a-z])(?:$q(?:[^a-z0-9]+[a-z0-9]+){0,3}[^a-z0-9]*$v|$v(?:[^a-z0-9]+[a-z0-9]+){0,4}[^a-z0-9]+$q)(?![a-z])|(?<![a-z])(?:defap|decata)(?![a-z])/",$t);}
+const T_OFF='Nous ne supprimons pas le FAP, l’EGR, l’AdBlue, le catalyseur, l’antidémarrage ni les codes défaut. Décrivez la panne, nous aidons à la réparer.';
+// Le message type envoyé avec un fichier préparé à la main
+const MSG_LIVRE='Votre fichier est prêt. Contrôlez le checksum avec votre outil avant l’écriture. Gardez votre fichier d’origine.';
+const ATT_PRET="etat='atelier' AND ap LIKE '%\"e\":\"pret\"%'",ATT_MAN="etat='atelier' AND (ap IS NULL OR ap NOT LIKE '%\"e\":\"pret\"%')";
+function taille_m($o){return$o>=1048576?str_replace('.',',',(string)round($o/1048576,1)).' Mo':round($o/1024).' Ko';}
 function ap_off($nom){$t=ap_norme($nom);$r=[];$mot=fn($m)=>(bool)preg_match('/(?<![a-z])(?:'.$m.')(?![a-z])|(?<![a-z])(?:'.$m.')[ _-]?f?off/',$t);
  if($mot('dpf|fap|gpf|opf')||str_contains($t,'dpf'))$r[]='dpf';if($mot('egr|agr|degr|egrf')||preg_match('/egr(?![ae])/',$t))$r[]='egr';if($mot('scr|nox|urea|uree|tprot|ablue')||preg_match('/ad-?blue/',$t))$r[]='adblue';if($mot('dtc')||preg_match('/[ _]p[0-3][0-9a-f]{3}(?![0-9a-f])/',$t))$r[]='dtc';
  if($mot('lambda|o2'))$r[]='lambda';if($mot('flaps?|swirl|volets?'))$r[]='volets';if($mot('immo|evap|tva|maf|decat|cata?|kat|delete|suppr\w*')||preg_match('/cat-kat/',$t)||(!$r&&preg_match('/off(?![a-z])/',preg_replace('/(?:start[ _-]?(?:and|&|n)?[ _-]?stop|vmax)[ _-]?off/','',$t))))$r[]='autre';return$r;}

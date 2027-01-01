@@ -10,6 +10,8 @@ Fichier prêt en quelques secondes si votre lecture est bien d’origine. Les au
 Annuler ma demande|Cancel my request
 Votre demande n’est pas dans la liste ?|Is your request not in the list?
 Autre demande spécifique|Other specific request
+Nous ne supprimons pas le FAP, l’EGR, l’AdBlue, le catalyseur, l’antidémarrage ni les codes défaut. Décrivez la panne, nous aidons à la réparer.|We do not remove the DPF, EGR, AdBlue, catalyst, immobiliser or fault codes. Describe the fault and we will help you fix it.
+Votre fichier est prêt. Contrôlez le checksum avec votre outil avant l’écriture. Gardez votre fichier d’origine.|Your file is ready. Check the checksum with your tool before writing. Keep your original file.
 Traitement manuel, prix confirmé par message|Handled by hand, price confirmed by message
 Sur devis|On quote
 Écrivez ici votre demande, les codes défaut, ou la limite voulue pour le mode flotte.|Write your request here, the fault codes, or the limit you want for fleet mode.
