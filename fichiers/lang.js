@@ -1,4 +1,33 @@
-(()=>{const T=`Votre fichier|Your file
+(()=>{const T=`Plaque d’immatriculation|Number plate
+Pays de la plaque|Plate country
+Trouver le véhicule|Find the vehicle
+Ou choisissez à la main|Or choose it yourself
+Recherche…|Searching…
+Véhicule trouvé|Vehicle found
+Véhicule confirmé|Vehicle confirmed
+C’est bien ce véhicule ?|Is this the right vehicle?
+Oui, c’est bien lui|Yes, that’s it
+Cylindrée|Displacement
+Code moteur|Engine code
+Mise en circulation|First registered
+Manuelle|Manual
+Automatique|Automatic
+Tapez la plaque complète.|Type the full plate.
+Vérifiez la plaque, ou choisissez le véhicule ci-dessous.|Check the plate, or choose the vehicle below.
+Plaque non trouvée. Vérifiez-la, ou choisissez le véhicule ci-dessous.|Plate not found. Check it, or choose the vehicle below.
+La recherche ne répond pas. Choisissez le véhicule ci-dessous.|The search is not responding. Choose the vehicle below.
+Trop de recherches aujourd’hui. Choisissez le véhicule ci-dessous.|Too many searches today. Choose the vehicle below.
+France|France
+Espagne|Spain
+Royaume-Uni|United Kingdom
+Allemagne|Germany
+Italie|Italy
+Pays-Bas|Netherlands
+Non|No
+Énergie|Fuel
+Boîte|Gearbox
+Puissance|Power
+Votre fichier|Your file
 Le fichier lu par votre outil|The file read by your tool
 Touchez pour le changer|Tap to change it
 Pas encore de fichier|No file yet
@@ -314,7 +343,7 @@ Questions fréquentes|Frequently asked questions
 Comment ouvrir un compte ?|How do I open an account?
 Remplissez la demande avec votre SIRET. L’atelier vérifie la société, puis vous recevez un mail. C’est gratuit et sans engagement.|Fill in the form with your SIRET (French company number). We check the company, then you get an email. Free, no commitment.
 Comment payer ?|How do I pay?
-Avec des crédits : 1 crédit = 1 €. Vous rechargez dans votre espace par carte, PayPal, virement ou espèces. Des crédits sont offerts à partir de 200 €.|With credits: 1 credit = €1. Top up in your account by card, PayPal, bank transfer or cash. Bonus credits from €200.
+Avec des crédits : 1 crédit = 1 €. Vous rechargez dans votre espace par carte ou avec PayPal. Des crédits sont offerts à partir de 200 €.|With credits: 1 credit = €1. Top up in your account by card or PayPal. Bonus credits from €200.
 En combien de temps arrive le fichier ?|How long does the file take?
 Si la version du logiciel est déjà connue du service, le fichier est prêt tout de suite. Sinon, notre ingénieur motoriste le prépare pendant les heures d’ouverture et vous recevez un mail. Pour une urgence, appelez.|If we already know the software version, the file is ready straight away. Otherwise our engineer prepares it during opening hours and you get an email. If it is urgent, call.
 Et si le fichier ne convient pas ?|What if the file is not right?
@@ -444,7 +473,6 @@ Combien voulez-vous mettre ?|How much do you want to add?
 Vous recevez|You receive
 Payer par carte|Pay by card
 Payer avec PayPal|Pay with PayPal
-Virement ou espèces|Bank transfer or cash
 Carte et PayPal : page de paiement sécurisée, crédits ajoutés dès que le paiement est vérifié. Le montant est libre, de 10 à 1000 €. Nous ne voyons jamais votre numéro de carte.|Card and PayPal: secure payment page, credits added once the payment is verified. Any amount from €10 to €1000. We never see your card number.
 Mes factures|My invoices
 Historique|History
