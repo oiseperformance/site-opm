@@ -5,10 +5,10 @@ return [
  'mail_atelier'=>'oiseperformance@gmail.com','mail_site'=>'site@oiseperformancemotorsport.fr','url'=>getenv('FS_URL')?:'https://www.oiseperformancemotorsport.fr/fichiers/',
  'max'=>17*1048576,
  'prestations'=>[ // code => nom, précision, crédits, catégorie, automatique possible
-  's1'=>['Stage 1','Moteur d’origine',45,'Puissance',1],'s2'=>['Stage 2','Pièces changées',75,'Puissance',0],'ec'=>['Éco','Diesel',45,'Puissance',1],
-  'e85'=>['Éthanol E85','Essence',90,'Carburant',1],'bv'=>['Boîte auto','DSG, convertisseur',45,'Transmission',1],
-  'ck'=>['Checksum','Correction seule',20,'Contrôle',0],'or'=>['Retour origine','Vous n’avez plus l’original',35,'Contrôle',0]],
- 'packs'=>[50,100,200,500], // crédits proposés à la recharge
+  's1'=>['Stage 1','Moteur d’origine',100,'Puissance',1],'s2'=>['Stage 2','Pièces changées',150,'Puissance',0],'ec'=>['Éco','Diesel',90,'Puissance',1],
+  'e85'=>['Éthanol E85','Essence',110,'Carburant',1],'bv'=>['Boîte auto','DSG, convertisseur',100,'Transmission',1],
+  'ck'=>['Checksum','Correction seule',20,'Contrôle',0],'or'=>['Retour origine','Vous n’avez plus l’original',50,'Contrôle',0]],
+ 'packs'=>[100,200,300,500], // crédits proposés à la recharge
  'place'=>1000, // Mo de l’hébergement
  'seules'=>['s1','s2','ec','ck','or'],
 ];
