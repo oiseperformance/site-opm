@@ -14,7 +14,9 @@ function m_apprendre(string $o,string $m): array {
 function m_appliquer(string $o,string $m,array $z,string $sw,string $b): array {
   if(strlen($b)!==strlen($o))return['non'=>'taille différente'];
   $x=$b^$o;$n=strlen($x)-substr_count($x,"\0");
-  if($n){$s=m_ident($b)['sw'];if(!$sw||!$s)return['non'=>'version du logiciel non lisible'];if($s!==$sw)return['non'=>'autre version du logiciel'];
+  if($n){$i=m_ident($b);$h=m_ident($o)['hw'];if($h!==''&&$i['hw']!==''&&$h!==$i['hw'])return['non'=>'autre référence hardware'];if($i['sw']!==$sw)return['non'=>$sw===''||$i['sw']===''?'version du logiciel non lisible':'autre version du logiciel'];
+    // Numéro illisible des deux côtés : le reste du fichier doit être presque identique et le patch assez grand pour être sûr
+    if($sw===''&&($n>strlen($b)*.005||array_sum(array_map(fn($q)=>$q[1]-$q[0],$z))<200))return['non'=>'version du logiciel non lisible'];
     foreach($z as[$i,$f])if(trim(substr($x,max(0,$i-32),$f-$i+32+min(32,$i)),"\0")!=='')return['non'=>'les réglages à modifier sont déjà différents'];
     if($n>strlen($b)*.01)return['non'=>'trop de différences avec le fichier appris'];}
   foreach($z as[$i,$f])$b=substr_replace($b,substr($m,$i,$f-$i),$i,$f-$i);return['out'=>$b,'ecart'=>$n];
