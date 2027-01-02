@@ -1,5 +1,5 @@
 <?php // Auto-patch par SW : même logiciel, même taille, même demande, et une vraie paire origine + stage de la biblio. Sinon, rien ne part tout seul.
-foreach(['b'=>['dem'=>'TEXT','droit'=>'INTEGER','paire'=>'TEXT','tags'=>'TEXT','cat'=>'TEXT','hw'=>'TEXT','marque'=>'TEXT'],'d'=>['ap'=>'TEXT DEFAULT ""'],'r'=>['derive'=>'INTEGER DEFAULT 0'],'c'=>['d'=>'INTEGER','etat'=>'TEXT DEFAULT ""']]as$t=>$l){$x=array_column($db->query('PRAGMA table_info('.$t.')')->fetchAll(),'name');foreach($l as$k=>$v)if(!in_array($k,$x,true))$db->exec('ALTER TABLE '.$t.' ADD COLUMN '.$k.' '.$v);}
+foreach(['b'=>['dem'=>'TEXT','droit'=>'INTEGER','paire'=>'TEXT','tags'=>'TEXT','cat'=>'TEXT','hw'=>'TEXT','marque'=>'TEXT','conf'=>'TEXT'],'d'=>['ap'=>'TEXT DEFAULT ""'],'r'=>['derive'=>'INTEGER DEFAULT 0'],'c'=>['d'=>'INTEGER','etat'=>'TEXT DEFAULT ""']]as$t=>$l){$x=array_column($db->query('PRAGMA table_info('.$t.')')->fetchAll(),'name');foreach($l as$k=>$v)if(!in_array($k,$x,true))$db->exec('ALTER TABLE '.$t.' ADD COLUMN '.$k.' '.$v);}
 $db->exec('CREATE INDEX IF NOT EXISTS b_sw ON b(sw,taille)');
 const AP_DEM=['s1'=>'Stage 1','s2'=>'Stage 2','e85'=>'Éthanol','s1,e85'=>'Stage 1 + éthanol','s2,e85'=>'Stage 2 + éthanol','ec'=>'Éco'];
 // Étiquettes de réglage, combinables. Une demande est la liste exacte de ces étiquettes, dans cet ordre
@@ -57,22 +57,27 @@ function ap_droit($x){return$x['droit']!==null?(int)$x['droit']===1:!ap_tiers($x
 
 // Deux noms de la même lecture : même date à la seconde, ou même nom une fois les mots du stage enlevés
 function ap_cle($n){$n=mb_strtolower(preg_replace('/\.(bin|ori|fw|dtf|zip)\b/i','',$n));$n=preg_replace('/(?:^|[-_ ]+)(?:ori|orig|original|origine|stock)(?=[-_ ]|$)/','',$n);$n=preg_replace(['/^job_\d+-/','/gamil[ _]charki-/','/_decrypted/','/[-_ ]*(?:stg|stage)[ _]?\d(?:_?v\d)?/','/[-_ ]*(?:e85(?:[_ ](?:flex|conversion))?|flexfuel_e85_plus)(?:_v\d)?/','/ ?\(\d\)/','/[^a-z0-9]+/'],['','','','','','',''],$n);return$n;}
-function ap_meme($a,$b){if(preg_match('/(?<!\d)20\d{12}(?!\d)/',$a,$x)&&preg_match('/(?<!\d)20\d{12}(?!\d)/',$b,$y))return$x[0]===$y[0];$a=ap_cle($a);$b=ap_cle($b);if($a===$b&&strlen($a)>=10)return true;if(min(strlen($a),strlen($b))<14)return false;return$a===$b||str_ends_with($a,$b);}
+function ap_meme($a,$b){$o=ap_cle($b);if(strlen($o)>=20&&preg_match('/^(.+?)[-_ ]+(?:stg|stage)[ _]?\d/i',$a,$x)&&str_ends_with(ap_cle($x[1]),$o))return true;if(preg_match('/(?<!\d)20\d{12}(?!\d)/',$a,$x)&&preg_match('/(?<!\d)20\d{12}(?!\d)/',$b,$y))return$x[0]===$y[0];$a=ap_cle($a);$b=ap_cle($b);if($a===$b&&strlen($a)>=10)return true;if(min(strlen($a),strlen($b))<14)return false;return$a===$b||str_ends_with($a,$b);}
 function ap_vin($b){preg_match_all('/(?:WVW|WV[123G]|WAU|WUA|TRU|VSS|TMB|VF[1-9]|VR[137]|UU1|WB[ASYX]|WMW|WD[BDCF]|W1[KNV]|WF0|W0[LV]|VXK|ZFA|ZAR|ZCF|SAL|SAJ|YV1|VNK|SB1|SJN|VSK|KN[AE]|U5Y|KMH|TMA|NLH|WP[01])[A-HJ-NPR-Z0-9]{9}\d{5}/',$b,$m);$x=array_values(array_unique($m[0]));sort($x);return$x;}
 
+// Même dossier client dans un import (ZIP ou dossier), si ce dossier est petit : vraie preuve que les fichiers vont ensemble
+function ap_dossier($a,$b){static $n=[];if($a!==$b||!preg_match('/^(?:ZIP|Dossier) ./u',(string)$a))return false;return($n[$a]??=n1('SELECT COUNT(*) FROM b WHERE source=?',[$a]))<=12;}
 // La paire d’un stage de la biblio : son original, et ce qui change entre les deux. Gardée en mémoire une fois trouvée.
+// « sur » = livraison automatique : aucun bloc effacé, et soit le même nom, dossier ou VIN, soit ta confirmation, soit tous les originaux de ce SW et de cette taille d’accord entre eux.
 function ap_paire($s,$neuf=false){
- $o=q('SELECT id,nom,f FROM b WHERE sw=? AND taille=? AND genre!="modifie" ORDER BY genre="origine" DESC,id LIMIT 40',[$s['sw'],$s['taille']])->fetchAll();$sig=count($o).'.'.($o?max(array_column($o,'id')):0);
+ $o=q('SELECT id,nom,f,source FROM b WHERE sw=? AND taille=? AND genre!="modifie" ORDER BY genre="origine" DESC,id LIMIT 40',[$s['sw'],$s['taille']])->fetchAll();$sig='3.'.count($o).'.'.($o?max(array_column($o,'id')):0);
  $c=json_decode((string)$s['paire'],true);if(!$neuf&&$c&&$c['sig']===$sig&&(isset($c['non'])||isset($c['h'])))return$c;
  $r=['sig'=>$sig,'non'=>'aucun original de ce SW dans la biblio'];
  if($s['sw']==='')$r['non']='SW non lisible';
- elseif($o){usort($o,fn($a,$b)=>ap_meme($s['nom'],$b['nom'])<=>ap_meme($s['nom'],$a['nom']));$m=b_lit($s);$vm=ap_vin($m);$best=null;
-  foreach(array_slice($o,0,12)as$x){$b=b_lit($x);$e=m_apprendre($b,$m);if(isset($e['err'])){$r['non']='le stage ne correspond à aucun original de ce SW';continue;}
-   $mm=ap_meme($s['nom'],$x['nom']);$vo=ap_vin($b);if($vo!==$vm&&$vo&&$vm){$r['non']='les originaux de ce SW viennent d’une autre voiture';continue;}
+ elseif($o){$lien=fn($x)=>ap_meme($s['nom'],$x['nom'])||ap_dossier($s['source']??'',$x['source']??'');usort($o,fn($a,$b)=>$lien($b)<=>$lien($a));$m=b_lit($s);$vm=ap_vin($m);$hm=m_ident($m)['hw'];$best=null;$bz=[];$lus=array_slice($o,0,12);
+  foreach($lus as$x){$b=b_lit($x);$e=m_apprendre($b,$m);if(isset($e['err'])){$r['non']=str_contains($e['err'],'identiques')?'identique à un original : ce n’est pas un stage':'le stage ne correspond à aucun original de ce SW';continue;}
+   $mm=$lien($x);$vo=ap_vin($b);if($vo!==$vm&&$vo&&$vm){$r['non']='les originaux de ce SW viennent d’une autre voiture';continue;}
    if($e['n']>strlen($b)*.03){$r['non']='trop de différences avec l’original : '.round($e['n']/strlen($b)*100,1).' % du fichier';continue;}
    $cp=c_coupe($b,$m);if($cp>=3){$r['non']='ce fichier efface '.$cp.' blocs : il contient sûrement une suppression';if($mm)break;continue;}
-   if(!$best||$mm||$e['n']<$best['n'])$best=['o'=>$x['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>$mm&&!$cp,'cp'=>$cp,'sig'=>$sig,'h'=>substr(hash('sha256',$b^$m),0,16)];if($mm)break;}
-  if($best)$r=$best;}
+   if(!$best||$mm||$e['n']<$best['n']){$best=['o'=>$x['id'],'n'=>$e['n'],'z'=>count($e['z']),'pr'=>$mm?'nom':($vm&&$vo===$vm?'vin':''),'hw'=>$hm===''||$e['hw']===''||$hm===$e['hw'],'cp'=>$cp,'sig'=>$sig,'h'=>substr(hash('sha256',$b^$m),0,16)];$bz=array_map(fn($z)=>[$z[0],substr($b,$z[0],$z[1]-$z[0])],$e['z']);}if($mm)break;}
+  if($best){if($best['pr']===''&&($s['conf']??'')===$best['h'])$best['pr']='toi';
+   if($best['pr']===''&&$best['hw']&&$best['n']>64){$best['pr']='sw';foreach($lus as$x){if($x['id']===$best['o'])continue;$b=b_lit($x);foreach($bz as[$p,$v])if(substr($b,$p,strlen($v))!==$v){$best['pr']='';break 2;}}}
+   $best['sur']=$best['pr']!==''&&!$best['cp'];unset($best['hw']);$r=$best;}}
  q('UPDATE b SET paire=? WHERE id=?',[json_encode($r,JSON_UNESCAPED_UNICODE),$s['id']]);return$r;
 }
 // Cherche le patch exact. Rend ['out'=>…, 'rap'=>…] ou ['non'=>raison]
@@ -141,3 +146,6 @@ function ap_cle_double($s){return$s['sw'].'|'.$s['taille'].'|'.ap_dem($s);}
 // Point sur la Biblio : combien par réglage et par état, et ce qui manque
 function ap_point(){ap_range_cat();$L=q('SELECT * FROM b WHERE genre="modifie" ORDER BY marque,ecu,sw,nom')->fetchAll();$db2=ap_doubles($L);$c=[];$t=[];$m=[];foreach($L as$s){$k=ap_dem($s);$n=$k==='off'?'Avec suppression (OFF)':($k===''?'À vérifier : réglage inconnu':ap_nom($k));[$e,$x]=ap_etat($s);$st=$k===''||$k==='off'?'bloq':($e==='ok'?(isset($db2[ap_cle_double($s)])?'doute':'ok'):($e==='bloq'||$e==='doute'?$e:'non'));$c[$n]??=['ok'=>0,'doute'=>0,'bloq'=>0,'non'=>0];$c[$n][$st]++;if($st==='non'){$x=preg_replace('/\d+ blocs?/','des blocs',preg_replace('/ : [\d.]+ % du fichier/','',$x));$t[$x]=($t[$x]??0)+1;if(str_starts_with($x,'Aucun original'))$m[$s['sw'].'|'.$s['taille']][]=$s;}}uasort($c,fn($a,$b)=>array_sum($b)<=>array_sum($a));arsort($t);return[$c,$t,$m];}
 function ap_etat($s){$k=ap_dem($s);if($k==='off')return['non','Étiquette OFF : jamais envoyé'];if($k==='')return['non','À vérifier : on ne sait pas quel stage c’est'];if($s['sw']==='')return['non','SW non lisible'];$p=json_decode((string)$s['paire'],true);if(!$p)return['att','À vérifier'];if(isset($p['non']))return['non',ucfirst($p['non'])];if(!ap_droit($s))return['bloq','Paire trouvée, à autoriser'];return$p['sur']?['ok','Prêt pour l’envoi automatique']:['doute','Prêt, mais toujours à valider'];}
+// Ce que je sais déjà d’un fichier au réglage inconnu, pour aider à choisir. Rend [texte, peut partir]
+function ap_indice($s){if($s['sw']==='')return['SW non lisible : il ne pourra pas partir tout seul',0];$p=json_decode((string)$s['paire'],true);if(!$p||(!isset($p['o'])&&($p['non']??'')==='pas concerné'))return['Pas encore comparé',0];if(isset($p['non']))return[ucfirst($p['non']),0];if($p['n']<=64)return['Presque identique à l’original ('.$p['n'].' octets) : sûrement pas un stage',0];if(!ap_droit($s))return['Vient d’un autre service : reste bloqué',0];if($p['cp'])return['Original trouvé, mais un bloc est effacé : il restera à valider par toi',0];return$p['sur']?['Original trouvé : il partira tout seul dès que tu choisis',1]:['Original trouvé, paire à confirmer ensuite',1];}
+function ap_confirmer(){return array_values(array_filter(q('SELECT * FROM b WHERE genre="modifie" AND cat="pur" ORDER BY marque,nom')->fetchAll(),fn($s)=>ap_etat($s)[0]==='doute'&&!(json_decode((string)$s['paire'],true)['cp']??0)));}
