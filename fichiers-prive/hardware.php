@@ -25,4 +25,4 @@ function hw_ajoute($type,$id,$t){$n=0;foreach(preg_split('/[,;\n]+/',(string)$t)
 // L’atelier a validé un fichier préparé : ce hardware est bon pour ce stage
 function hw_retient($d){$k=hw_cle(ap_lu($d));if($k&&hw_net($d['hw']??'')!=='')hw_ajoute($k[0],$k[1],$d['hw']);}
 function hw_liste(){$t=[];foreach(q('SELECT id,voiture,presta,ecu,sw FROM r WHERE derive=0 AND coupe=0 ORDER BY id')->fetchAll()as$r)$t[]=['r',$r['id'],$r['voiture'],$r['presta'],$r['ecu'],$r['sw']];
- foreach(q('SELECT id,nom,ecu,sw,taille,dem,tags,droit,paire FROM b WHERE genre="modifie"')->fetchAll()as$s)if(ap_etat($s)[0]==='ok')$t[]=['b',$s['id'],$s['nom'],ap_dem($s),$s['ecu'],$s['sw']];return$t;}
+ foreach(q('SELECT id,nom,ecu,sw,taille,dem,tags,droit,pause,paire FROM b WHERE genre="modifie"')->fetchAll()as$s)if(ap_etat($s)[0]==='ok')$t[]=['b',$s['id'],$s['nom'],ap_dem($s),$s['ecu'],$s['sw']];return$t;}
