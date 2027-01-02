@@ -11,9 +11,10 @@ function ap_nom($k){return AP_DEM[$k]??implode(' + ',array_map(fn($x)=>AP_REG[$x
 // Interrupteurs, un par type de demande : « auto » (livraison instantanée) ou « manuel » (l’atelier valide). Au moindre doute, manuel.
 function ap_fichier(){global $C;return$C['donnees'].'/autopatch.json';}
 function ap_modes(){static $m;if($m!==null)return$m;$x=is_file($f=ap_fichier())?(json_decode((string)file_get_contents($f),true)?:[]):[];$m=[];foreach(AP_DEM+['opt'=>1]as$k=>$t)$m[$k]=isset($x['modes'])?($x['modes'][$k]??'')==='auto':($x['mode']??'')==='auto';return$m;}
-function ap_mode($dem){$m=ap_modes();return($m[$dem]??(ap_valide($dem)&&$m['opt']))?'auto':'manuel';}
-function ap_resume(){$n=count(array_filter(ap_modes()));return$n===0?'validation manuelle':($n===count(AP_DEM)+1?'livraison instantanée':'instantanée sur '.$n.' demande'.($n>1?'s':''));}
-function ap_regle($on){$m=[];foreach(AP_DEM+['opt'=>1]as$k=>$t)$m[$k]=in_array($k,$on,true)?'auto':'manuel';file_put_contents(ap_fichier(),json_encode(['modes'=>$m,'le'=>time()]),LOCK_EX);}
+// Seules les demandes simples peuvent partir seules. Une option cochée, et l’atelier s’en occupe.
+function ap_mode($dem){$m=ap_modes();return isset(AP_DEM[$dem])&&!empty($m[$dem])?'auto':'manuel';}
+function ap_resume(){$n=count(array_filter(array_intersect_key(ap_modes(),AP_DEM)));return$n===0?'validation manuelle':($n===count(AP_DEM)?'livraison instantanée':'instantanée sur '.$n.' demande'.($n>1?'s':''));}
+function ap_regle($on){$m=[];foreach(AP_DEM+['opt'=>1]as$k=>$t)$m[$k]=$k==='opt'||in_array($k,$on,true)?'auto':'manuel';file_put_contents(ap_fichier(),json_encode(['modes'=>$m,'le'=>time()]),LOCK_EX);}
 
 // Étiquettes de suppression. Elles servent à ranger et à bloquer : un fichier étiqueté n’est jamais pris par l’auto-patch.
 const AP_OFF=['dpf'=>'DPF OFF','egr'=>'EGR OFF','adblue'=>'AdBlue OFF','dtc'=>'DTC OFF','lambda'=>'Lambda OFF','volets'=>'Volets OFF','autre'=>'Autres OFF'];
@@ -106,7 +107,7 @@ function ap_cherche($d,$b){
 }
 function ap_note($id,$x){q('UPDATE d SET ap=? WHERE id=?',[json_encode($x,JSON_UNESCAPED_UNICODE),$id]);}
 // Traite un ticket qui vient d’arriver, ou que l’atelier relance. Rend 'livre', 'pret' (à valider) ou 'manuel'
-function ap_traite($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev']))return['manuel',null]; // une révision n’est jamais renvoyée toute seule
+function ap_traite($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev'])||isset(STK[$d['presta']]))return['manuel',null]; // une révision n’est jamais renvoyée toute seule
  $man=($d['flux']??'')==='manuel'; // choisi « sur mesure » : rien ne part sans l’atelier
  if($d['presta']==='ck'&&!$man){[$x,$t]=auto_essaie($d,$b);if($x!==null&&livre($d,$x,'Moteur',$t,1)){ap_note($d['id'],['e'=>'ck','le'=>time()]);return['livre',$x];}q('UPDATE d SET raison=? WHERE id=?',[$t,$d['id']]);ap_note($d['id'],['e'=>'manuel','non'=>$t,'le'=>time()]);return['manuel',null];}
  [,$non]=auto_essaie($d,$b);$r=$non===null?ap_cherche($d,$b):['non'=>$non];
@@ -129,7 +130,9 @@ function ap_relance(){$n=['livre'=>0,'pret'=>0];foreach(q('SELECT * FROM d WHERE
 // Ticket d’essai : l’original de la paire est déposé comme le ferait un client, gratuitement, sur le compte de l’atelier
 function ap_essai($b,$nom,$dem,$moi){$i=m_ident($b);$o=f_ecrit($b);q('INSERT INTO d(urgent,ouvert,type,ref,u,voiture,outil,lecture,presta,remarque,prix,etat,nom,ecu,hw,sw,origine,cree)VALUES(0,1,"auto","ESSAI",?,?,"Essai","",?,"",0,"atelier",?,?,?,?,?,?)',[$moi['id'],mb_substr('Essai, '.preg_replace('/\.bin$/i','',$nom),0,140),$dem,mb_substr($nom,0,120),$i['ecu'],$i['hw'],$i['sw'],$o,time()]);$id=(int)$GLOBALS['db']->lastInsertId();ap_traite(q('SELECT * FROM d WHERE id=?',[$id])->fetch(),$b);return$id;}
 // Rapport montré à l’atelier sur chaque ticket
-function ap_bloc($d){$a=ap_lu($d);if(!$a)return'';$l=[];$e=$a['e'];$rep=$d['etat']==='atelier';
+// Checksum, tel que le client doit le lire sur sa livraison
+function ck_etat($d){$a=ap_lu($d);$c=array_key_exists('ck',$a)?(string)$a['ck']:(($a['e']??'')==='ck'?'Corrigé':'');$o=trim((string)$d['outil']);$o=$o===''||$o==='Autre'||$o==='Base OPM'||$o==='Essai'?'Flex, AutoTuner, KESS3…':$o;if(in_array($c,['Corrigé','Déjà juste','OK'],true))return[1,'Checksum OK','Calculé par l’atelier. Laissez votre outil le confirmer à l’écriture.'];return[0,'Checksum à corriger à l’écriture','Par votre outil ('.$o.'). N’écrivez pas le fichier s’il ne le corrige pas.'];}
+function ap_bloc($d){$a=ap_lu($d);if(!$a||$a['e']==='stock')return'';$l=[];$e=$a['e'];$rep=$d['etat']==='atelier';
  if($e==='ck')[$t,$c]=['Traité par : checksum automatique','ok'];
  elseif($e==='manuel')[$t,$c]=[$rep?'Resté en manuel':'Traité à la main','inconnu'];
  elseif($e==='pret')[$t,$c]=['Auto-patch SW : prêt, à valider',$a['sur']?'origine':'inconnu'];
@@ -139,7 +142,7 @@ function ap_bloc($d){$a=ap_lu($d);if(!$a)return'';$l=[];$e=$a['e'];$rep=$d['etat
  $h='<div class="bx tch '.$c.'"><h2 class="m">'.$t.'</h2>';if($l){$h.='<dl class="apl">';foreach($l as$k=>$v)$h.='<div><dt>'.$k.'</dt><dd>'.h($v).'</dd></div>';$h.='</dl>';}
  $f=fn($x,$y,$g='')=>'<form method="post">'.jeton().'<input type="hidden" name="a" value="'.$x.'"><input type="hidden" name="id" value="'.$d['id'].'"><button class="btn'.$g.'">'.$y.'</button></form>';
  if($rep&&$e==='pret'&&$d['propose'])$h.='<div class="acts">'.$f('apvalider','Valider et livrer').'<a class="btn g" href="?p=telecharger&amp;f=propose&amp;id='.$d['id'].'">Télécharger pour contrôler</a></div>';
- elseif($rep&&$e==='manuel'&&$d['presta']!=='ck'&&!$d['rev'])$h.='<div class="acts">'.$f('aprelance','Chercher à nouveau dans la biblio',' g s').'</div>';
+ elseif($rep&&$e==='manuel'&&$d['presta']!=='ck'&&!$d['rev']&&!isset(STK[$d['presta']]))$h.='<div class="acts">'.$f('aprelance','Chercher à nouveau dans la biblio',' g s').'</div>';
  elseif($d['etat']==='pret'&&$d['rendu']&&$e==='manuel'&&empty($a['biblio'])&&ap_apprenable($d['presta']))$h.='<div class="acts">'.$f('apbiblio','Enregistrer cette réponse en Biblio',' g s').'</div><p class="nt">Seulement si ce réglage est à toi. La prochaine fois, ce SW sera fait tout seul.</p>';
  return$h.'</div>';}
 function ap_apprenable($p){global $P;foreach(explode(',',$p)as$k)if(empty($P[$k][4]))return false;return true;}
@@ -149,7 +152,7 @@ function ap_doubles($L){$g=[];foreach($L as$s)if(ap_etat($s)[0]==='ok')$g[$s['sw
 function ap_cle_double($s){return$s['sw'].'|'.$s['taille'].'|'.ap_dem($s);}
 // Point sur la Biblio : combien par réglage et par état, et ce qui manque
 function ap_point(){ap_range_cat();$L=q('SELECT * FROM b WHERE genre="modifie" ORDER BY marque,ecu,sw,nom')->fetchAll();$db2=ap_doubles($L);$c=[];$t=[];$m=[];foreach($L as$s){$k=ap_dem($s);$n=$k==='off'?'Avec suppression (OFF)':($k===''?'À vérifier : réglage inconnu':ap_nom($k));[$e,$x]=ap_etat($s);$st=$k===''||$k==='off'?'bloq':($e==='ok'?(isset($db2[ap_cle_double($s)])?'doute':'ok'):($e==='bloq'||$e==='doute'?$e:'non'));$c[$n]??=['ok'=>0,'doute'=>0,'bloq'=>0,'non'=>0];$c[$n][$st]++;if($st==='non'){$x=preg_replace('/\d+ blocs?/','des blocs',preg_replace('/ : [\d.]+ % du fichier/','',$x));$t[$x]=($t[$x]??0)+1;if(str_starts_with($x,'Aucun original'))$m[$s['sw'].'|'.$s['taille']][]=$s;}}uasort($c,fn($a,$b)=>array_sum($b)<=>array_sum($a));arsort($t);return[$c,$t,$m];}
-function ap_etat($s){$k=ap_dem($s);if($k==='off')return['non','Étiquette OFF : jamais envoyé'];if($k==='')return['non','À vérifier : on ne sait pas quel stage c’est'];if($s['sw']==='')return['non','SW non lisible'];$p=json_decode((string)$s['paire'],true);if(!$p)return['att','À vérifier'];if(isset($p['non']))return['non',ucfirst($p['non'])];if(!ap_droit($s))return['bloq','Paire trouvée, à autoriser'];return$p['sur']?['ok','Prêt pour l’envoi automatique']:['doute','Prêt, mais toujours à valider'];}
+function ap_etat($s){$k=ap_dem($s);if($k==='off')return['non','Étiquette OFF : jamais envoyé'];if($k==='')return['non','À vérifier : on ne sait pas quel stage c’est'];if($s['sw']==='')return['non','SW non lisible'];$p=json_decode((string)$s['paire'],true);if(!$p)return['att','À vérifier'];if(isset($p['non']))return['non',ucfirst($p['non'])];if(!ap_droit($s))return['bloq','Paire trouvée, à autoriser'];if(!isset(AP_DEM[$k]))return['doute','Avec une option : toujours fait à la main'];return$p['sur']?['ok','Prêt pour l’envoi automatique']:['doute','Prêt, mais toujours à valider'];}
 // Ce que je sais déjà d’un fichier au réglage inconnu, pour aider à choisir. Rend [texte, peut partir]
 function ap_indice($s){if($s['sw']==='')return['SW non lisible : il ne pourra pas partir tout seul',0];$p=json_decode((string)$s['paire'],true);if(!$p||(!isset($p['o'])&&($p['non']??'')==='pas concerné'))return['Pas encore comparé',0];if(isset($p['non']))return[ucfirst($p['non']),0];if($p['n']<=64)return['Presque identique à l’original ('.$p['n'].' octets) : sûrement pas un stage',0];if(!ap_droit($s))return['Vient d’un autre service : reste bloqué',0];if($p['cp'])return['Original trouvé, mais un bloc est effacé : il restera à valider par toi',0];return$p['sur']?['Original trouvé : il partira tout seul dès que tu choisis',1]:['Original trouvé, paire à confirmer ensuite',1];}
 function ap_confirmer(){return array_values(array_filter(q('SELECT * FROM b WHERE genre="modifie" AND cat="pur" ORDER BY marque,nom')->fetchAll(),fn($s)=>ap_etat($s)[0]==='doute'&&!(json_decode((string)$s['paire'],true)['cp']??0)));}

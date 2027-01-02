@@ -1,4 +1,83 @@
-(()=>{const T=`Délai :|Turnaround:
+(()=>{const T=`Performance et carburant|Performance and fuel
+Peut partir tout de suite si votre logiciel est dans notre base.|Can be delivered right away if your software is in our database.
+Pannes et antipollution|Faults and emissions systems
+Cochez ce qui pose problème. L’atelier cherche la cause avec vous, il ne supprime pas ces systèmes. 10 crédits de moins sur chaque problème en plus.|Tick what is causing trouble. The workshop looks for the cause with you, it does not remove these systems. 10 credits off each extra problem.
+DTC (Codes défaut)|DTC (fault codes)
+Écrivez-les juste en dessous|Write them just below
+Vos codes défaut, ou la panne en une phrase|Your fault codes, or the problem in one sentence
+Agréments et réglages|Comfort and settings
+Toujours faits à la main par l’atelier.|Always made by hand by the workshop.
+Autres demandes|Other requests
+Cette demande sera traitée à la main par l’atelier.|This request will be handled by hand by the workshop.
+Éco / Conso|Eco / Fuel saving
+Éthanol E85 / Flexfuel|Ethanol E85 / Flexfuel
+Vmax, limiteur de vitesse|Vmax, speed limiter
+Pop & Bang / Crackle|Pop & Bang / Crackle
+Hardcut / Popcorn|Hardcut / Popcorn
+Launch Control|Launch Control
+AdBlue / SCR|AdBlue / SCR
+FAP / DPF|DPF
+Vanne EGR|EGR valve
+Encrassement, blocage|Clogged or stuck
+Sondes Lambda / O2|Lambda / O2 sensors
+Mesure, richesse|Reading, mixture
+Swirl flaps, collecteur|Swirl flaps, manifold
+Injecteurs / Capteur pression|Injectors / pressure sensor
+Rampe, débit|Rail, flow
+Antidémarrage (IMMO)|Immobiliser (IMMO)
+Problème AdBlue / SCR|AdBlue / SCR problem
+Problème FAP / DPF|DPF problem
+Problème Vanne EGR|EGR valve problem
+Problème Sondes Lambda / O2|Lambda / O2 sensor problem
+Problème Injecteurs / Capteur pression|Injector / pressure sensor problem
+Problème Antidémarrage (IMMO)|Immobiliser problem
+1. Fichier et outil|1. File and tool
+2. Véhicule|2. Vehicle
+⚡ Disponible en automatique|⚡ Available automatically
+Livré tout de suite pour les réglages marqués instantanés.|Delivered right away for the tunes marked instant.
+Ce logiciel n’est pas encore dans notre base. L’atelier prépare votre fichier à la main.|This software is not in our database yet. The workshop prepares your file by hand.
+Non, je le choisis moi-même|No, I will choose it myself
+Base ORI & Full Backups|Stock files & Full Backups
+Base ORI|Stock files
+Cherchez un fichier d’origine ou une lecture complète par marque, calculateur, HW ou SW.|Search a stock file or a full read by brand, ECU, HW or SW number.
+Chercher un fichier|Search a file
+Marque, modèle, calculateur, HW ou SW|Brand, model, ECU, HW or SW
+ORI et Full Backup|Stock and Full Backup
+ORI|Stock file
+En stock|In stock
+Commander ce fichier|Order this file
+non précisée|not specified
+non précisé|not specified
+Page précédente|Previous page
+Page suivante|Next page
+Pas en stock|Not in stock
+Essayez seulement le numéro SW ou HW, ou demandez-le à l’atelier.|Try only the SW or HW number, or ask the workshop.
+Demander à l’atelier|Ask the workshop
+Retour au catalogue|Back to the catalogue
+Téléchargement débloqué dès le paiement.|Download unlocked as soon as you pay.
+L’atelier prépare ce fichier, puis vous l’envoie dans vos tickets. Crédits rendus s’il ne peut pas.|The workshop prepares this file and sends it in your tickets. Credits refunded if it cannot.
+Comparez HW, SW et taille avec votre calculateur avant de commander. Une lecture de remplacement ne contient pas l’identité de votre véhicule.|Compare HW, SW and size with your ECU before ordering. A replacement read does not contain your vehicle’s identity.
+Vous avez déjà cette référence.|You already own this reference.
+Ouvrir ma commande|Open my order
+Recharger mon compte|Top up my account
+Paiement validé. Votre fichier est débloqué.|Payment confirmed. Your file is unlocked.
+Paiement validé. L’atelier prépare votre fichier et vous l’envoie ici.|Payment confirmed. The workshop is preparing your file and will send it here.
+L’atelier prépare votre fichier du stock.|The workshop is preparing your stock file.
+Votre fichier d’origine est débloqué. Comparez HW, SW et taille avec votre calculateur avant l’écriture.|Your stock file is unlocked. Compare HW, SW and size with your ECU before writing.
+Fichier d’origine (Base ORI)|Stock file
+Checksum OK|Checksum OK
+Calculé par l’atelier. Laissez votre outil le confirmer à l’écriture.|Calculated by the workshop. Let your tool confirm it when writing.
+Checksum à corriger à l’écriture|Checksum to be corrected when writing
+Gratuit. Le même dossier est rouvert à l’atelier. Une simple question ? Écrivez-la dans Messages.|Free. The same ticket is reopened at the workshop. Just a question? Write it in Messages.
+Pourquoi ?|Why?
+Voyant ou code défaut|Warning light or fault code
+Réglage à ajuster|Tune to adjust
+Remise à l’origine|Back to stock
+Demander une retouche|Request a revision
+Original|Original file
+Fichier modifié|Tuned file
+Télécharger|Download
+Délai :|Turnaround:
 Automatique|Automatic
 ⚡ Automatique|⚡ Automatic
 Manuel, sur mesure|Manual, custom work
