@@ -1,4 +1,6 @@
-(()=>{const T=`Estimations, pas des mesures au banc. Le gain final dépend du fichier et de l’état du véhicule.|Estimates, not dyno figures. The final gain depends on the file and the condition of the vehicle.
+(()=>{const T=`Accueil du site|Site home
+Tableau|Board
+Estimations, pas des mesures au banc. Le gain final dépend du fichier et de l’état du véhicule.|Estimates, not dyno figures. The final gain depends on the file and the condition of the vehicle.
 Moteur sans turbo : le gain reste faible. Chiffre calculé, l’atelier le confirme après lecture du fichier.|Engine without turbo: the gain stays small. Calculated figure, confirmed by the workshop after reading the file.
 Gain calculé d’après des moteurs proches. L’atelier le confirme après lecture du fichier.|Gain calculated from similar engines. The workshop confirms it after reading the file.
 Bibliothèque ORI|ORI library
