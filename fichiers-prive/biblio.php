@@ -6,12 +6,16 @@ function b_max(){return(int)(getenv('FS_BASE_MAX')?:80000)*1048576;}
 function b_pris(){return n1('SELECT COALESCE(SUM(z),0) FROM b');}
 function b_plein($n=0){return b_pris()+$n>b_max();}
 const BG=['origine'=>'Origine','backup'=>'Full backup','modifie'=>'Modifié'];
-// Nom affiché : jamais de plaque. À la place, le calculateur, le HW et le SW. Le vrai nom reste en base : il sert à relier les paires et à reconnaître les fichiers d’autres services.
+// Nom affiché : marque, calculateur, HW, SW et réglage. Jamais de plaque ni de châssis. Le vrai nom reste en base : il sert à chercher, à relier les paires et à reconnaître les fichiers d’autres services.
 const B_PLQ='/(?<![a-z0-9])(?!TC)[A-HJ-NP-TV-Z]{2}([ _-]?)\d{3}([ _-]?)(?!(?<=_)(?:hp|cv|ch|kw|nm)(?![a-z0-9]))[A-HJ-NP-TV-Z]{2}(?![a-z0-9])/i';
+const B_VIN='/(?<![a-z0-9])[a-hj-npr-z][a-hj-npr-z0-9]{2}(?=[a-hj-npr-z0-9]*[a-z])[a-hj-npr-z0-9]{9}[a-hj-npr-z0-9]\d{4}(?![a-z0-9])/i';
 function b_plq($t){return(bool)preg_match(B_PLQ,(string)$t)||(bool)preg_match('/^[A-Z]{2}-\d{3}$/',(string)$t);}
-function b_nom($x){if(!is_array($x)){if(!b_plq($x))return(string)$x;$x=q('SELECT id,nom,ecu,hw,sw FROM b WHERE nom=? LIMIT 1',[$x])->fetch()?:['nom'=>$x,'id'=>0,'ecu'=>'','hw'=>'','sw'=>''];}
- $n=(string)$x['nom'];if(!b_plq($n))return$n;if(!array_key_exists('hw',$x)||!array_key_exists('sw',$x)||!array_key_exists('ecu',$x))$x=q('SELECT id,nom,ecu,hw,sw FROM b WHERE id=?',[$x['id']])->fetch()?:$x+['ecu'=>'','hw'=>'','sw'=>''];
- $r=preg_replace(B_PLQ,' ',preg_replace('/\.(?:bin|ori|fw|mod)$/i','',$n));$r=trim(preg_replace(['/\s+/u','/^[\s,_-]+|[\s,_-]+$/u'],[' ',''],$r));$fin='';if(preg_match('/^(?:À identifier|[A-Z]{2}-\d{3})$/u',$r))$r='';elseif(preg_match('/^\w$/',$r)){$fin='version '.$r;$r='';}
+function b_nom($x){if(!is_array($x))$x=q('SELECT * FROM b WHERE nom=? LIMIT 1',[$x])->fetch()?:['nom'=>(string)$x,'id'=>0,'ecu'=>'','hw'=>'','sw'=>''];
+ $n=(string)$x['nom'];$bib=!empty($x['id']);if($bib&&(!array_key_exists('hw',$x)||!array_key_exists('marque',$x)||!array_key_exists('dem',$x)||!array_key_exists('genre',$x)))$x=q('SELECT * FROM b WHERE id=?',[$x['id']])->fetch()?:$x;
+ $x+=['ecu'=>'','hw'=>'','sw'=>'','marque'=>'','genre'=>''];if(!$bib&&!b_plq($n)&&!preg_match(B_VIN,$n))return$n;
+ $g=!$bib?'':($x['genre']==='modifie'?(($k=ap_dem($x))===''?'Modifié':($k==='off'?'OFF':ap_nom($k))):($x['genre']==='backup'?'Full backup':'Original'));
+ if($bib&&($x['sw']!==''||$x['hw']))return implode(', ',array_filter([$x['marque'],$x['ecu'],$x['hw']?'HW '.$x['hw']:'',$x['sw']!==''?'SW '.$x['sw']:'',$g]));
+ $r=preg_replace([B_PLQ,B_VIN],' ',preg_replace('/\.(?:bin|ori|fw|mod)$/i','',$n));$r=trim(preg_replace(['/\s+/u','/^[\s,_-]+|[\s,_-]+$/u'],[' ',''],$r));$fin='';if(preg_match('/^(?:À identifier|[A-Z]{2}-\d{3})$/u',$r))$r='';elseif(preg_match('/^\w$/',$r)){$fin='version '.$r;$r='';}
  return implode(', ',array_filter([$r,$x['ecu'],$x['hw']?'HW '.$x['hw']:'',$x['sw']?'SW '.$x['sw']:'SW non lu, fichier '.($x['id']??''),$fin]));}
 function b_emp($b){$e='';for($i=0,$n=strlen($b);$i<$n;$i+=4096)$e.=hash('crc32b',substr($b,$i,4096),true);return base64_encode($e);}
 function b_range($b,$nom,$genre,$source,$ecu=''){if(!isset(BG[$genre])||strlen($b)<256||est_plan($b,$nom))return 0;$s=hash('sha256',$b);if(q('SELECT 1 FROM b WHERE sha=?',[$s])->fetch())return 0;$z=gzencode($b,9);if(b_plein(strlen($z)))return 0;$e=m_ident($b);
