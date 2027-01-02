@@ -53,3 +53,6 @@ li.flx{background:#e11d2a!important;border-color:#ff2a36!important;color:#fff!im
 .st.ty{background:transparent;color:var(--mut);border-color:var(--l)}.st.ty.ok{color:#5ee9b5;border-color:rgba(16,185,129,.42)}.st.ty.av{color:#ffcb6b;border-color:rgba(245,166,35,.45)}.st.ty.ma{color:#ff9aa2;border-color:rgba(255,42,54,.4)}.kpi{margin:0;padding:14px 16px;border:1px solid var(--l);border-radius:8px;color:var(--mut);font-size:14px;line-height:1.35}.kpi b{display:block;color:#fff;font-size:26px;line-height:1.2}
 
 .sug p b{font:inherit;font-weight:700;color:inherit}.sug .sgn{margin:8px 0 0}
+
+.vli{display:grid;gap:10px;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}.vli p{margin:0;overflow-wrap:anywhere}.vlc{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px}@media(max-width:700px){.vlc{grid-template-columns:1fr 1fr}}
+.vlc input{min-width:0;padding:11px 12px;font:inherit;font-size:16px;color:#fff;background:#0f1216;border:1px solid #3a414c;border-radius:6px}.vlc input::placeholder{color:#8b95a3}
