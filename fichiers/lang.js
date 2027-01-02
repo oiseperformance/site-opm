@@ -205,6 +205,58 @@ Catalogue & Gains|Catalogue & gains
 Catalogue et gains|Catalogue & gains
 Crédits & Factures|Credits & invoices
 Crédits disponibles|Credits available
+Tarifs|Pricing
+Prestations|Services
+⚡ Automatique 24h/24|⚡ Automatic 24/7
+Le File Service pensé pour les|The File Service built for
+professionnels de l’automobile|automotive professionals
+Des réglages essayés sur route. Une livraison automatique en quelques secondes quand votre logiciel est reconnu. Un tarif transparent : 1 crédit = 1 € TTC.|Road-tested tunes. Automatic delivery within seconds when your software is recognised. Transparent pricing: 1 credit = €1 incl. VAT.
+Créer un compte pro|Create a pro account
+Inscription gratuite, sans engagement. Un mail et un mot de passe suffisent.|Free sign-up, no commitment. An email and a password are enough.
+Estimation du catalogue|Catalogue estimate
+Livré en automatique|Delivered automatically
+d’expérience en électronique automobile|of experience in automotive electronics
+1 crédit = 1 €|1 credit = €1
+TTC, sans abonnement|incl. VAT, no subscription
+Livraison automatique des fichiers validés|Automatic delivery of validated files
+Support réactif|Responsive support
+Votre fichier en 3 étapes|Your file in 3 steps
+Identifiez le véhicule|Identify the vehicle
+Par la plaque ou à la main. Puis déposez la lecture faite avec votre outil.|By plate or manually. Then upload the file read with your tool.
+Automatique ou sur mesure|Automatic or custom
+Logiciel reconnu : le réglage validé part tout de suite. Sinon, l’atelier prépare votre fichier.|Software recognised: the validated tune is sent at once. Otherwise, the workshop prepares your file.
+Téléchargez et facturez|Download and invoice
+Le fichier est dans votre espace. Vos factures PDF se créent toutes seules à chaque recharge.|The file is in your account. PDF invoices are created automatically with each top-up.
+Choisissez un moteur : puissance et couple, avant et après.|Choose an engine: power and torque, before and after.
+au catalogue.|in the catalogue.
+Ouvrir le simulateur complet|Open the full simulator
+Nos prestations|Our services
+Plus de puissance et de couple, moteur d’origine.|More power and torque, stock engine.
+Pour les véhicules avec des pièces adaptées.|For vehicles with suitable parts.
+Moins de consommation sur les diesels.|Lower consumption on diesels.
+Éthanol E85, Flexfuel|E85 ethanol, Flexfuel
+Pour les moteurs essence, seul ou avec un Stage 1.|For petrol engines, alone or with a Stage 1.
+Boîte automatique|Automatic gearbox
+Adaptation de la boîte au nouveau couple.|Gearbox matched to the new torque.
+Start & Stop, démarrage à chaud, Launch Control, Vmax circuit.|Start & Stop, hot start, Launch Control, track Vmax.
+FAP, EGR, AdBlue, codes défaut|DPF, EGR, AdBlue, fault codes
+Envoyez vos relevés : l’atelier cherche la cause et vous guide vers la réparation.|Send your logs: the workshop looks for the cause and guides you to the repair.
+Clonage et antidémarrage|Cloning and immobiliser
+Calculateur remplacé ou véhicule qui ne démarre plus : l’atelier étudie votre demande.|Replaced ECU or vehicle that no longer starts: the workshop reviews your request.
+sur devis|on quote
+Compatible avec vos outils|Compatible with your tools
+1 crédit = 1 € TTC.|1 credit = €1 incl. VAT.
+C’est tout.|That’s it.
+Pas d’abonnement, pas de frais cachés. Vous rechargez le montant que vous voulez, dès 5 €. Si nous ne pouvons pas faire le fichier, vos crédits sont rendus.|No subscription, no hidden fees. Top up any amount from €5. If we cannot make the file, your credits are returned.
+Le plus avantageux|Best value
+Choisir ce pack|Choose this pack
+Paiement par carte ou PayPal. Facture PDF avec TVA à chaque recharge.|Pay by card or PayPal. PDF invoice with VAT for each top-up.
+Calculez le prix de votre demande|Work out the price of your request
+Votre premier fichier commence ici|Your first file starts here
+Ouvrez votre compte en une minute. Vous ne payez que les fichiers que vous commandez.|Open your account in a minute. You only pay for the files you order.
+Le file service des garages et des préparateurs, par Oise Performance Motorsport.|The file service for garages and tuners, by Oise Performance Motorsport.
+Plateforme|Platform
+CGV, livraison et SAV|Terms, delivery and support
 Carte d’identité du véhicule|Vehicle identity card
 1ère immat.|First registration
 Carburant|Fuel
@@ -1010,7 +1062,7 @@ Pièce jointe trop lourde : 8 Mo maximum.|Attachment too large: 8 MB maximum.
 Pièce jointe refusée. Formats acceptés : photo, PDF, CSV, TXT, LOG, BIN, EEP ou HEX.|Attachment refused. Accepted formats: photo, PDF, CSV, TXT, LOG, BIN, EEP or HEX.
 Atelier ouvert|Workshop open
 Fermé|Closed`;
-const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^Les demandes manuelles sont traitées à la réouverture.*$/,'Manual requests are handled when the workshop reopens.'],[/^(\d+) commandes$/,'$1 orders'],[/^Solde : (-?[\d ]+) crédits\.$/,'Balance: $1 credits.'],[/^(\d\d:\d\d) à (\d\d:\d\d)$/,'$1 to $2'],[/^(\d+) commandes attendent votre réponse$/,'$1 orders are waiting for your answer'],[/^Demander une retouche \/ SAV \(V(\d+)\)$/,'Request a revision / support (V$1)'],[/^([\d\s]+) références d’origine et (\d+) full backups en stock\. 1 crédit = 1 € TTC\.$/,'$1 stock references and $2 full backups in stock. 1 credit = €1 incl. VAT.'],[/^(\d+) résultats?$/,'$1 result(s)'],[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(\d+) codes génériques, avec ce qu’il faut contrôler en premier\.$/,'$1 generic codes, with what to check first.'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Vous avez déjà envoyé ce fichier le ([\d/]+) pour (.+), dossier (\d+)\.$/,'You already sent this file on $1, job $3.'],[/^Les archives (\S+) ne s’ouvrent pas ici\..*$/,'$1 archives cannot be opened here. Send the read as .bin or .ori, or inside a .zip.'],[/^Votre \.zip contient (\d+) fichiers\..*$/,'Your .zip holds $1 files. Put only the ECU read in it.'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
+const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^(?:(?:lun|mar|mer|jeu|ven|sam|dim)[- ].*)$/,x=>x.replace(/lun|mar|mer|jeu|ven|sam|dim/g,d=>({lun:'Mon',mar:'Tue',mer:'Wed',jeu:'Thu',ven:'Fri',sam:'Sat',dim:'Sun'})[d]).replace(/(\d+)h(\d\d)?/g,(m,a,b)=>a+':'+(b||'00'))],[/^© (\d+) Oise Performance Motorsport\..*$/,'© $1 Oise Performance Motorsport. Tool and vehicle names belong to their owners.'],[/^Les demandes manuelles sont traitées à la réouverture.*$/,'Manual requests are handled when the workshop reopens.'],[/^(\d+) commandes$/,'$1 orders'],[/^Solde : (-?[\d ]+) crédits\.$/,'Balance: $1 credits.'],[/^(\d\d:\d\d) à (\d\d:\d\d)$/,'$1 to $2'],[/^(\d+) commandes attendent votre réponse$/,'$1 orders are waiting for your answer'],[/^Demander une retouche \/ SAV \(V(\d+)\)$/,'Request a revision / support (V$1)'],[/^([\d\s]+) références d’origine et (\d+) full backups en stock\. 1 crédit = 1 € TTC\.$/,'$1 stock references and $2 full backups in stock. 1 credit = €1 incl. VAT.'],[/^(\d+) résultats?$/,'$1 result(s)'],[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(\d+) codes génériques, avec ce qu’il faut contrôler en premier\.$/,'$1 generic codes, with what to check first.'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Vous avez déjà envoyé ce fichier le ([\d/]+) pour (.+), dossier (\d+)\.$/,'You already sent this file on $1, job $3.'],[/^Les archives (\S+) ne s’ouvrent pas ici\..*$/,'$1 archives cannot be opened here. Send the read as .bin or .ori, or inside a .zip.'],[/^Votre \.zip contient (\d+) fichiers\..*$/,'Your .zip holds $1 files. Put only the ECU read in it.'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
 // Noms de prestations dans une ligne de dossier : N° 9, Stage 1 + Éthanol E85, date
 const tr=s=>{const t=s.replace(/\s+/g,' ').trim();if(!t)return null;let r=D.get(t);if(r===undefined)for(const[a,b]of R)if(a.test(t)){r=t.replace(a,b);break}
  if(r===undefined&&(/^N° \d+, /.test(t)||/ \+ /.test(t))){r=t.replace(/^N° /,'No. ').split(', ').map(p=>p.split(' + ').map(q=>D.get(q)||q).join(' + ')).join(', ')}
