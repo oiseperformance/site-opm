@@ -6,7 +6,8 @@
 // En attente, le site redemande GET adresse/123 jusqu'à la réponse, 3 heures au plus. Pour un fournisseur au format différent, adapter fx_lire() et fx_demande().
 const FX_ATTENTE=10800;
 function fx_conf(){global $C;$f=$C['donnees'].'/fournisseur.json';return(is_file($f)?(json_decode((string)file_get_contents($f),true)?:[]):[])+['on'=>false,'url'=>'','garder'=>false];}
-function fx_cle(){global $C;$f=$C['donnees'].'/cle-fournisseur';return is_file($f)?trim((string)file_get_contents($f)):'';}
+// La clé peut venir du serveur (variable OPM_API_CLE), sinon du fichier privé, hors du site et lisible par lui seul
+function fx_cle(){global $C;if(($e=trim((string)getenv('OPM_API_CLE')))!=='')return$e;$f=$C['donnees'].'/cle-fournisseur';return is_file($f)?trim((string)file_get_contents($f)):'';}
 function fx_actif(){$c=fx_conf();return$c['on']&&$c['url']!==''&&fx_cle()!=='';}
 // Adresse publique en https seulement : jamais le serveur lui-même ni un réseau privé
 function fx_url_ok($u){if(getenv('FS_TEST_API'))return true;$p=parse_url((string)$u);if(!$p||($p['scheme']??'')!=='https'||empty($p['host'])||isset($p['user']))return false;$l=@gethostbynamel($p['host'])?:[];if(!$l)return false;foreach($l as$i)if(!filter_var($i,FILTER_VALIDATE_IP,FILTER_FLAG_NO_PRIV_RANGE|FILTER_FLAG_NO_RES_RANGE))return false;return true;}
