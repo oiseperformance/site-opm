@@ -119,3 +119,23 @@ foreach(array_merge($grid,['df,dg,da,di','s1,dg,da','s2,e85'])as$choice){
 }
 check_opm(!fx_actif(),'aucune connexion externe');
 echo "OK grille et combinaisons\n";
+foreach(['s2','e85','s2,e85'] as $label){
+ q("UPDATE b SET dem=? WHERE id=?",[$label,$cal['id']]);
+ $ticket['presta']=$label;
+ check_opm((ap_cherche($ticket,$bin)['out']??null)===$mod,'paire locale '.$label);
+}
+q("UPDATE b SET dem='s1' WHERE id=?",[$cal['id']]);
+$ticket['presta']='s1';
+$alternate=substr_replace($bin,'Z',200000,1);
+$adapted=ap_cherche($ticket,$alternate);
+check_opm(($adapted['out']??null)===substr_replace($mod,'Z',200000,1),'zone client préservée');
+$initial=(int)q('SELECT COUNT(*) FROM b')->fetchColumn();
+for($i=$initial;$i<1610;$i++){
+ $bytes=sprintf('EDC17C46 HW 0281018288 SW 1037%06d ', $i).str_repeat('OPM',100);
+ $sha=hash('sha256',$bytes);
+ q("INSERT INTO b(nom,sha,taille,genre,sw) VALUES(?,?,?,'origine',?)",["ci-$i.bin",$sha,strlen($bytes),sprintf('1037%06d',$i)]);
+ $id=$db->lastInsertId();
+ ix_range(['id'=>$id,'nom'=>"ci-$i.bin",'taille'=>strlen($bytes)],$bytes);
+}
+check_opm(ix_bilan()['tous']===1610&&ix_manque()===0,'index complet de 1610 fiches');
+echo "OK 1610 fiches synthétiques\n";
