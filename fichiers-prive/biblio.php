@@ -6,6 +6,13 @@ function b_max(){return(int)(getenv('FS_BASE_MAX')?:80000)*1048576;}
 function b_pris(){return n1('SELECT COALESCE(SUM(z),0) FROM b');}
 function b_plein($n=0){return b_pris()+$n>b_max();}
 const BG=['origine'=>'Origine','backup'=>'Full backup','modifie'=>'Modifié'];
+// Nom affiché : jamais de plaque. À la place, le calculateur, le HW et le SW. Le vrai nom reste en base : il sert à relier les paires et à reconnaître les fichiers d’autres services.
+const B_PLQ='/(?<![a-z0-9])[A-HJ-NP-TV-Z]{2}([ _-]?)\d{3}([ _-]?)(?!(?<=_)(?:hp|cv|ch|kw|nm)(?![a-z0-9]))[A-HJ-NP-TV-Z]{2}(?![a-z0-9])/i';
+function b_plq($t){return(bool)preg_match(B_PLQ,(string)$t);}
+function b_nom($x){if(!is_array($x)){if(!b_plq($x))return(string)$x;$x=q('SELECT id,nom,ecu,hw,sw FROM b WHERE nom=? LIMIT 1',[$x])->fetch()?:['nom'=>$x,'id'=>0,'ecu'=>'','hw'=>'','sw'=>''];}
+ $n=(string)$x['nom'];if(!b_plq($n))return$n;if(!array_key_exists('hw',$x)||!array_key_exists('sw',$x)||!array_key_exists('ecu',$x))$x=q('SELECT id,nom,ecu,hw,sw FROM b WHERE id=?',[$x['id']])->fetch()?:$x+['ecu'=>'','hw'=>'','sw'=>''];
+ $r=preg_replace(B_PLQ,' ',preg_replace('/\.(?:bin|ori|fw|mod)$/i','',$n));$r=trim(preg_replace(['/\s+/u','/^[\s,_-]+|[\s,_-]+$/u'],[' ',''],$r));if(preg_match('/^À identifier$/u',$r))$r='';
+ return implode(', ',array_filter([$r,$x['ecu'],$x['hw']?'HW '.$x['hw']:'',$x['sw']?'SW '.$x['sw']:'SW non lu, fichier '.($x['id']??'')]));}
 function b_emp($b){$e='';for($i=0,$n=strlen($b);$i<$n;$i+=4096)$e.=hash('crc32b',substr($b,$i,4096),true);return base64_encode($e);}
 function b_range($b,$nom,$genre,$source,$ecu=''){if(!isset(BG[$genre])||strlen($b)<256||est_plan($b,$nom))return 0;$s=hash('sha256',$b);if(q('SELECT 1 FROM b WHERE sha=?',[$s])->fetch())return 0;$z=gzencode($b,9);if(b_plein(strlen($z)))return 0;$e=m_ident($b);
  q('INSERT INTO b(sha,nom,genre,source,ecu,sw,taille,emp,f,cree,z,hw,marque)VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)',[$s,mb_substr($nom,0,200),$genre,mb_substr($source,0,80),$e['ecu']?:mb_substr($ecu,0,30),$e['sw'],strlen($b),$e['sw']!==''&&strlen($b)>=262144?b_emp($b):'',f_ecrit($z),time(),strlen($z),$e['hw'],b_marque($b,$nom,$e['sw'])]);if($genre!=='modifie'&&$e['sw']!=='')q('UPDATE b SET paire=NULL WHERE genre="modifie" AND sw=? AND taille=?',[$e['sw'],strlen($b)]);$nl=q('SELECT * FROM b WHERE sha=?',[$s])->fetch();if($genre==='modifie')b_lie($nl);elseif($e['sw']!=='')q('UPDATE b SET swr=NULL WHERE genre="modifie" AND taille=? AND swr=""',[strlen($b)]);if($genre!=='modifie')stk_ligne(q('SELECT * FROM b WHERE sha=?',[$s])->fetch(),$b);return 1;}
