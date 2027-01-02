@@ -160,3 +160,5 @@ h1.h{overflow-wrap:anywhere}
 .gat input{width:100%;min-width:92px;min-height:46px;padding:8px 10px;border:1px solid #343c52;border-radius:9px;background:var(--bg);color:var(--ink);font:400 17px Inter,Arial,sans-serif}
 
 main li,main p,main td,main .bx{overflow-wrap:anywhere}
+
+.hwx{display:grid;gap:8px;overflow-wrap:anywhere}.hwx small{color:var(--mut)}.hwx .st{margin:0}.hwf{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-top:14px}.hwf .fl{flex:1 1 220px;margin:0}

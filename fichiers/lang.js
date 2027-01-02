@@ -205,6 +205,12 @@ Catalogue & Gains|Catalogue & gains
 Catalogue et gains|Catalogue & gains
 Crédits & Factures|Credits & invoices
 Crédits disponibles|Credits available
+Numéro hardware du calculateur|ECU hardware number
+La ligne HW affichée par votre outil. Sans elle, l’atelier vérifie avant l’envoi.|The HW line shown by your tool. Without it, the workshop checks before sending.
+Logiciel connu. Ajoutez le numéro hardware ci-dessous pour savoir si la livraison est instantanée.|Known software. Add the hardware number below to see if delivery is instant.
+Logiciel connu. L’atelier confirme le hardware avant l’envoi.|Known software. The workshop confirms the hardware before sending.
+Le numéro hardware n’est pas bon. Recopiez la ligne HW de votre outil, pas le logiciel.|This hardware number is not valid. Copy the HW line from your tool, not the software.
+Hardware|Hardware
 Prêts à télécharger|Ready to download
 Total véhicules|Total vehicles
 Derniers tickets|Latest tickets
