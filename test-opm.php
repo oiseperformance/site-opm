@@ -1,13 +1,11 @@
 <?php
 if(PHP_SAPI!=='cli')exit;
-$db=new PDO('sqlite::memory:');
-$db->setAttribute(PDO::ATTR_ERRMODE,PDO::ERRMODE_EXCEPTION);
-function q($sql,$args=[]){global $db;$s=$db->prepare($sql);$s->execute($args);return $s;}
+$tmp=sys_get_temp_dir().'/opm-ci-'.bin2hex(random_bytes(10));
+if(!mkdir($tmp,0700))throw new RuntimeException('fixture');
+putenv('FS_DONNEES='.$tmp);
+require __DIR__.'/fichiers-prive/lib.php';
+if($C['donnees']!==$tmp||fx_actif())throw new RuntimeException('Configuration de test incorrecte');
 function check_opm($v,$msg){if(!$v)throw new RuntimeException($msg);}
-$db->exec('CREATE TABLE d(id INTEGER PRIMARY KEY);CREATE TABLE b(id INTEGER PRIMARY KEY,sha TEXT,genre TEXT,sw TEXT,taille INTEGER);CREATE TABLE r(id INTEGER PRIMARY KEY);CREATE TABLE c(id INTEGER PRIMARY KEY)');
-require __DIR__.'/fichiers-prive/indexation.php';
-require __DIR__.'/fichiers-prive/suggestion.php';
-require __DIR__.'/fichiers-prive/autopatch.php';
 $x=ix_du_nom('HW_0281018288_SW_1037123456_SW-Upg_12345678.bin');
 check_opm($x===['h'=>['0281018288'],'s'=>['1037123456'],'u'=>['12345678']],'identifiants');
 check_opm(ix_score($x,$x)[0]===100,'exact');
@@ -30,7 +28,7 @@ check_opm(op_demande('s1,dg,dg')===''&&op_demande('s1,s2,dg')==='','demande inva
 check_opm(op_codes("Codes défaut : P0123, P0001")==='P0001,P0123','codes');
 check_opm(op_codes("P0123 autre panne")==='','remarque libre');
 check_opm(op_codes("P0123")!==op_codes("P0124"),'code différent');
-require __DIR__.'/fichiers-prive/external_api_provider.php';
+
 $original=str_repeat('DATA',65536);
 $modified=substr_replace($original,'TEST',100,4);
 $meta=['ticket'=>'88','sha256'=>hash('sha256',$original),'options'=>'repair.dpf,repair.egr,repair.scr','codes'=>'P0123','taille'=>(string)strlen($original)];
@@ -47,4 +45,23 @@ check_opm(fx_lire([202,'{"statut":"attente","id":"job-1"}','application/json'])[
 check_opm(fx_options('da,dg,df',['da'=>'repair.scr','dg'=>'repair.egr','df'=>'repair.dpf'])===explode(',',$meta['options']),'mapping');
 check_opm(fx_options('da,dg,df',['da'=>'repair.scr'])===[],'mapping incomplet');
 check_opm(hash('sha256',$original)===$meta['sha256'],'original intact');
+q("INSERT INTO u(id,mail,admin,credits) VALUES(55,'test@example.invalid',1,200)");
+function op_fixture($id,$b,$price=80){
+ q('INSERT INTO d(id,u,prix,etat,presta,origine,sha,remarque,voiture,sw,flux,ref,hw,ecu,cree) VALUES(?,55,?,"atelier","s1",?,?,"","test","","auto","","","",?)',[$id,$price,f_ecrit($b),hash('sha256',$b),time()]);
+ if($price)q("INSERT INTO c(d,u,n,etat,motif) VALUES(?,55,?,'r','Réservé')",[$id,-$price]);
+ return q('SELECT * FROM d WHERE id=?',[$id])->fetch();
+}
+$bad=op_fixture(7,'abc');
+check_opm(ap_traite2($bad,'abc')[0]==='manuel','lecture courte');
+check_opm(q("SELECT etat FROM c WHERE d=7")->fetchColumn()==='r','réservation en attente');
+$doc=op_fixture(8,$original);
+check_opm(ap_traite2($doc,$modified)[0]==='manuel','empreinte du dépôt');
+check_opm(livre($doc,$modified,'Atelier','Essai',0),'première livraison');
+check_opm(!livre($doc,$modified,'Atelier','Essai',0),'pas de double livraison');
+check_opm((int)q("SELECT COUNT(*) FROM c WHERE d=8 AND etat='d' AND n=-80")->fetchColumn()===1,'débit unique');
+check_opm((int)q('SELECT COUNT(*) FROM v WHERE d=8')->fetchColumn()===1,'version unique');
+$wrong=op_fixture(9,$original);
+q('UPDATE c SET n=-60 WHERE d=9');
+check_opm(!livre($wrong,$modified,'Atelier','Essai',0),'montant incorrect');
+check_opm(q('SELECT etat FROM d WHERE id=9')->fetchColumn()==='atelier','blocage du rendu');
 echo "OK\n";

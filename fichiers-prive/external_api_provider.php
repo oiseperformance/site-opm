@@ -1,6 +1,6 @@
 <?php // API facultative, protocole JSON strict. Voir la documentation du portail.
 const FX_ATTENTE=10800;
-$db->exec('CREATE TABLE IF NOT EXISTS op_api_jobs(ticket INTEGER PRIMARY KEY,cree INTEGER NOT NULL)');
+
 function fx_conf(){global $C;$f=$C['donnees'].'/fournisseur.json';return(is_file($f)?(json_decode((string)file_get_contents($f),true)?:[]):[])+['on'=>false,'url'=>'','garder'=>false];}
 // La clé peut venir du serveur (variable OPM_API_CLE), sinon du fichier privé, hors du site et lisible par lui seul
 function fx_cle(){global $C;if(($e=trim((string)getenv('OPM_API_CLE')))!=='')return$e;$f=$C['donnees'].'/cle-fournisseur';return is_file($f)?trim((string)file_get_contents($f)):'';}
