@@ -166,7 +166,12 @@ function op_reparation($d,$b,$dem){
  $codes=op_codes($d['remarque']);
  if(!$codes)return ['non'=>'Codes manquants ou commentaire à lire par l’atelier'];
  $row=q('SELECT * FROM op_rep WHERE ho=? AND demande=? AND codes=?',[hash('sha256',$b),$dem,$codes])->fetch();
- if(!$row)return ['non'=>'Aucune réparation validée pour cet original, ces prestations et ces codes'];
+ if(!$row){
+  if(q('SELECT 1 FROM m WHERE d=? AND pj!="" LIMIT 1',[$d['id']])->fetch())return ['non'=>'Pièce jointe à contrôler'];
+  foreach(ing_lecture($d,$b)as$avis)if($avis[0]==='stop')return ['non'=>$avis[1]];
+  if(d_touche($d,$b)['e']==='touche')return ['non'=>'Lecture déjà modifiée'];
+  return ['non'=>'Aucune réparation validée pour cet original, ces prestations et ces codes','absente'=>true];
+ }
  $o=q('SELECT * FROM b WHERE id=?',[$row['ori']])->fetch();
  $m=q('SELECT * FROM b WHERE id=?',[$row['modif']])->fetch();
  if(!op_paire_valide($o,$m,$dem)||$m['sha']!==$row['hm']||$o['sha']!==$row['ho'])return ['non'=>'Paire de réparation à revalider'];
@@ -236,6 +241,11 @@ function ap_traite($d,$b){if(isset(STK[$d['presta']]))return ap_traite2($d,$b);$
  jn($id,'Décision',$r[0]==='livre'?1:0,$r[0]==='livre'?'AUTOMATIQUE. Fichier livré, '.($x['prix']?$x['prix'].' crédits débités.':'aucun crédit à débiter.'):($r[0]==='pret'?'À VALIDER. Le fichier est préparé, il attend ton accord. ':'MANUEL. ').ucfirst((string)$x['raison']).($r[0]!=='livre'&&!str_ends_with((string)$x['raison'],'.')?'.':''));return$r;}
 function jn_bloc($id){$l=q('SELECT * FROM jn WHERE d=? ORDER BY id DESC LIMIT 24',[$id])->fetchAll();if(!$l)return'';$r='<details class="pli jn" open><summary><b>Journal de la décision</b><small>toi seul le vois</small></summary><ol>';foreach(array_reverse($l)as$x)$r.='<li class="'.($x['ok']?'ok':'ko').'"><b>'.h($x['e']).'</b><span>'.h($x['t']).'</span><small>'.date('d/m H:i:s',$x['le']).'</small></li>';return$r.'</ol></details>';}
 function ap_traite2($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev'])||isset(STK[$d['presta']]))return['manuel',null]; // une révision n’est jamais renvoyée toute seule
+ if(!empty($d['sha'])&&!hash_equals((string)$d['sha'],hash('sha256',$b))){
+  $why='Empreinte différente du dépôt initial';
+  q('UPDATE d SET raison=? WHERE id=? AND etat="atelier"',[$why,$d['id']]);
+  ap_note($d['id'],['e'=>'manuel','non'=>$why,'le'=>time()]);return ['manuel',null];
+ }
  $man=($d['flux']??'')==='manuel'; // choisi « sur mesure » : rien ne part sans l’atelier
  if($d['presta']==='ck'&&!$man){[$x,$t]=auto_essaie($d,$b);if($x!==null&&livre($d,$x,'Moteur',$t,1)){ap_note($d['id'],['e'=>'ck','le'=>time()]);return['livre',$x];}q('UPDATE d SET raison=? WHERE id=?',[$t,$d['id']]);ap_note($d['id'],['e'=>'manuel','non'=>$t,'le'=>time()]);return['manuel',null];}
  $demRep=op_demande($d['presta']);
@@ -246,11 +256,12 @@ function ap_traite2($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev'])||i
  }elseif($demRep!==''){
   $r=op_reparation($d,$b,$demRep);
   $non=$r['non']??null;
+  if(!$man&&!empty($r['absente'])&&($fx=fx_essaie($d,$b)))return $fx;
  }else{
   [,$non]=auto_essaie($d,$b);
   $r=$non===null?ap_cherche($d,$b):['non'=>$non];
  }
- if(!$man&&$non===null&&isset($r['non'])&&preg_match('/^(SW inconnu|Taille différente|Combinaison exacte non trouvée)/u',$r['non'])&&($fx=fx_essaie($d,$b)))return$fx;
+ if(!$man&&$non===null&&isset($r['non'])&&preg_match('/^(SW inconnu|Combinaison exacte non trouvée)/u',$r['non'])&&($fx=fx_essaie($d,$b)))return$fx;
  if(isset($r['out'])&&(!is_string($r['out'])||strlen($r['out'])!==strlen($b)))$r=['non'=>'Taille de sortie incorrecte'];
  if(isset($r['out'])){$e=ing_controle($b,$r['out']);if($e['stop'])$r=['non'=>'contrôle du fichier patché : '.$e['stop']];}
  if(isset($r['out'])){$so=vr_source($r['rap']);$v=$so?verrou($b,$so[0],$so[1],$d):['stop'=>['Fiche de la Biblio introuvable'],'doute'=>[],'s'=>null];if($v['stop'])$r=['non'=>vr_phrase($v['stop']),'vr'=>$v['stop'],'vrs'=>$v['s']];else{

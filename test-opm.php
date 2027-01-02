@@ -30,4 +30,21 @@ check_opm(op_demande('s1,dg,dg')===''&&op_demande('s1,s2,dg')==='','demande inva
 check_opm(op_codes("Codes défaut : P0123, P0001")==='P0001,P0123','codes');
 check_opm(op_codes("P0123 autre panne")==='','remarque libre');
 check_opm(op_codes("P0123")!==op_codes("P0124"),'code différent');
+require __DIR__.'/fichiers-prive/external_api_provider.php';
+$original=str_repeat('DATA',65536);
+$modified=substr_replace($original,'TEST',100,4);
+$meta=['ticket'=>'88','sha256'=>hash('sha256',$original),'options'=>'repair.dpf,repair.egr,repair.scr','codes'=>'P0123','taille'=>(string)strlen($original)];
+$reply=$meta+['statut'=>'pret','protections_preservees'=>true,'sha256_resultat'=>hash('sha256',$modified),'fichier_base64'=>base64_encode($modified)];
+function simulated_reply($reply,$meta){
+ return fx_verifie(fx_lire([200,json_encode($reply),'application/json']),$meta);
+}
+check_opm(simulated_reply($reply,$meta)['out']===$modified,'API complète');
+foreach(['ticket'=>'87','sha256'=>'abc','options'=>'repair.dpf','codes'=>'P0002','protections_preservees'=>false,'sha256_resultat'=>'incorrect','fichier_base64'=>'???']as$key=>$wrong){
+ check_opm(isset(simulated_reply([$key=>$wrong]+$reply,$meta)['non']),'API refusée '.$key);
+}
+check_opm(isset(fx_lire([503,'',''])['non']),'API indisponible');
+check_opm(fx_lire([202,'{"statut":"attente","id":"job-1"}','application/json'])['id']==='job-1','suivi');
+check_opm(fx_options('da,dg,df',['da'=>'repair.scr','dg'=>'repair.egr','df'=>'repair.dpf'])===explode(',',$meta['options']),'mapping');
+check_opm(fx_options('da,dg,df',['da'=>'repair.scr'])===[],'mapping incomplet');
+check_opm(hash('sha256',$original)===$meta['sha256'],'original intact');
 echo "OK\n";
