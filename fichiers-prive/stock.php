@@ -1,7 +1,7 @@
 <?php // Base ORI & Full Backups : ce que les clients peuvent chercher et commander. Jamais de lien vers un fichier de la Biblio, jamais son nom (il contient plaques, châssis ou noms de clients).
 {$x=array_column($db->query('PRAGMA table_info(b)')->fetchAll(),'name');foreach(['modele'=>'TEXT','vn'=>'INTEGER','outil'=>'TEXT']as$k=>$v)if(!in_array($k,$x,true))$db->exec('ALTER TABLE b ADD COLUMN '.$k.' '.$v);}
 const STK=['so'=>'Fichier d’origine (Base ORI)','sf'=>'Full Backup'];
-function stk_conf(){global $C,$P;$f=$C['donnees'].'/stock.json';return(is_file($f)?(json_decode((string)file_get_contents($f),true)?:[]):[])+['on'=>1,'ori'=>(int)$P['or'][2],'fb'=>50];}
+function stk_conf(){global $C,$P;$f=$C['donnees'].'/stock.json';return(is_file($f)?(json_decode((string)file_get_contents($f),true)?:[]):[])+['on'=>1,'ori'=>30,'fb'=>80];}
 function stk_prix($t){global $moi;$n=stk_conf()[$t==='so'?'ori':'fb'];return(int)round($n*(100-(int)($moi['remise']??0))/100);}
 function stk_net($t){return trim((string)preg_replace('/[^a-z0-9]+/',' ',strtolower((string)iconv('UTF-8','ASCII//TRANSLIT//IGNORE',strtr($t,['é'=>'e','è'=>'e','ê'=>'e','ë'=>'e','É'=>'e','ü'=>'u','ö'=>'o','Š'=>'s','š'=>'s'])))));}
 // Modèle et année lus dans le nom, seulement s’ils existent dans le catalogue : rien d’autre du nom ne sort

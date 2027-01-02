@@ -1,7 +1,18 @@
-(()=>{const T=`Performance et carburant|Performance and fuel
+(()=>{const T=`1 crédit = 1 € TTC|1 credit = €1 incl. VAT
+1 crédit = 1 € TTC. Prix TVA comprise, détaillée sur la facture.|1 credit = €1 incl. VAT. VAT is detailed on the invoice.
+Pop & Bang / Crackle / Hardcut|Pop & Bang / Crackle / Hardcut
+Sonde Lambda / O2|Lambda / O2 sensor
+Volets d’admission (Swirl)|Intake flaps (Swirl)
+Collecteur, grippés|Manifold, stuck
+Antidémarrage, clé non reconnue|Immobiliser, key not recognised
+Problème Sonde Lambda / O2|Lambda / O2 sensor problem
+Problème Volets d’admission (Swirl)|Intake flaps (Swirl) problem
+Problème IMMO|IMMO problem
+Choisissez, le total se calcule tout seul. 1 crédit = 1 € TTC.|Choose, the total adds up by itself. 1 credit = €1 incl. VAT.
+Performance et carburant|Performance and fuel
 Peut partir tout de suite si votre logiciel est dans notre base.|Can be delivered right away if your software is in our database.
 Pannes et antipollution|Faults and emissions systems
-Cochez ce qui pose problème. L’atelier cherche la cause avec vous, il ne supprime pas ces systèmes. 10 crédits de moins sur chaque problème en plus.|Tick what is causing trouble. The workshop looks for the cause with you, it does not remove these systems. 10 credits off each extra problem.
+Cochez ce qui pose problème. L’atelier cherche la cause avec vous, il ne supprime pas ces systèmes.|Tick what is causing trouble. The workshop looks for the cause with you, it does not remove these systems.
 DTC (Codes défaut)|DTC (fault codes)
 Écrivez-les juste en dessous|Write them just below
 Vos codes défaut, ou la panne en une phrase|Your fault codes, or the problem in one sentence
@@ -379,7 +390,7 @@ Problème Codes défaut (DTC)|Fault codes (DTC) problem
 Codes défaut (DTC)|Fault codes (DTC)
 À écrire plus bas|To be written below
 Un problème sur le véhicule ?|A problem with the vehicle?
-Cochez tout ce qui pose problème. 10 crédits de moins sur chaque problème en plus.|Tick everything that is causing trouble. 10 credits off each extra problem.
+Cochez tout ce qui pose problème.|Tick everything that is causing trouble.
 Plusieurs problèmes|Several problems
 Limiteur de régime|Rev limiter
 Circuit|Track
@@ -435,7 +446,7 @@ Comment ça marche|How it works
 Ouvrez un compte|Open an account
 Gratuit, avec votre SIRET.|Free, with your company number.
 Prenez des crédits|Buy credits
-1 crédit = 1 €, sans abonnement.|1 credit = €1, no subscription.
+1 crédit = 1 € TTC, sans abonnement.|1 credit = €1 incl. VAT, no subscription.
 Déposez la lecture|Upload the read
 Choisissez le véhicule et la préparation.|Choose the vehicle and the tune.
 Récupérez le fichier|Get the file
@@ -602,7 +613,7 @@ Agricole ou TP|Farm or construction
 Moto ou quad|Motorbike or quad
 Bateau ou jet-ski|Boat or jet ski
 crédits|credits
-1 crédit = 1 €. Crédits rendus si nous ne pouvons pas faire le fichier.|1 credit = €1. Credits returned if we cannot make the file.
+1 crédit = 1 € TTC. Crédits rendus si nous ne pouvons pas faire le fichier.|1 credit = €1 incl. VAT. Credits returned if we cannot make the file.
 De la lecture à l’écriture|From reading to writing
 Déposez la lecture|Upload your read
 Le véhicule, le fichier lu par votre outil et ce que vous voulez.|The vehicle, the file read by your tool and what you want.
@@ -633,7 +644,7 @@ Questions fréquentes|Frequently asked questions
 Comment ouvrir un compte ?|How do I open an account?
 Remplissez la demande avec votre SIRET. L’atelier vérifie la société, puis vous recevez un mail. C’est gratuit et sans engagement.|Fill in the form with your SIRET (French company number). We check the company, then you get an email. Free, no commitment.
 Comment payer ?|How do I pay?
-Avec des crédits : 1 crédit = 1 €. Vous rechargez dans votre espace par carte ou avec PayPal. Des crédits sont offerts à partir de 200 €.|With credits: 1 credit = €1. Top up in your account by card or PayPal. Bonus credits from €200.
+Avec des crédits : 1 crédit = 1 € TTC. Vous rechargez dans votre espace par carte ou avec PayPal. Des crédits sont offerts à partir de 200 €.|With credits: 1 credit = €1 incl. VAT. Top up in your account by card or PayPal. Bonus credits from €200.
 En combien de temps arrive le fichier ?|How long does the file take?
 Si la version du logiciel est déjà connue du service, le fichier est prêt tout de suite. Sinon, notre ingénieur motoriste le prépare pendant les heures d’ouverture et vous recevez un mail. Pour une urgence, appelez.|If we already know the software version, the file is ready straight away. Otherwise our engineer prepares it during opening hours and you get an email. If it is urgent, call.
 Et si le fichier ne convient pas ?|What if the file is not right?
@@ -694,7 +705,7 @@ Siemens et Continental SID|Siemens and Continental SID
 Reconnu ne veut pas dire que chaque réglage est déjà prêt. Les autres calculateurs passent par l’ingénieur, qui vous dit s’il peut le faire.|Recognised does not mean every setting is ready. Other ECUs go to the engineer, who tells you whether he can do it.
 Une question ?|A question?
 Le service|The service
-Réservé aux professionnels équipés d’un outil de lecture et d’écriture. Oise Performance Motorsport travaille le fichier fourni par le professionnel. 1 crédit = 1 €. Les crédits d’un dossier sont rendus si nous ne pouvons pas le réaliser.|For professionals with a read and write tool only. Oise Performance Motorsport works on the file supplied by the professional. 1 credit = €1. The credits for a job are returned if we cannot do it.
+Réservé aux professionnels équipés d’un outil de lecture et d’écriture. Oise Performance Motorsport travaille le fichier fourni par le professionnel. 1 crédit = 1 € TTC. Les crédits d’un dossier sont rendus si nous ne pouvons pas le réaliser.|For professionals with a read and write tool only. Oise Performance Motorsport works on the file supplied by the professional. 1 credit = €1 incl. VAT. The credits for a job are returned if we cannot do it.
 Les crédits offerts avec une recharge s’utilisent comme les autres et ne sont pas remboursables en argent.|Bonus credits from a top-up are used like any others and cannot be refunded in money.
 Ce que vous vérifiez|What you check
 L’état du véhicule, la compatibilité de votre outil, le checksum avant l’écriture et la sauvegarde du fichier d’origine. Vous informez votre client qu’une hausse de puissance ou l’éthanol modifie le véhicule par rapport à sa carte grise, et qu’il doit voir l’homologation et l’assurance.|The condition of the vehicle, the compatibility of your tool, the checksum before writing and the backup of the original file. You tell your customer that more power or ethanol changes the vehicle from its registration document, and that approval and insurance must be checked.
@@ -898,7 +909,7 @@ Pièce jointe trop lourde : 8 Mo maximum.|Attachment too large: 8 MB maximum.
 Pièce jointe refusée. Formats acceptés : photo, PDF, CSV, TXT, LOG, BIN, EEP ou HEX.|Attachment refused. Accepted formats: photo, PDF, CSV, TXT, LOG, BIN, EEP or HEX.
 Atelier ouvert|Workshop open
 Fermé|Closed`;
-const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(\d+) codes génériques, avec ce qu’il faut contrôler en premier\.$/,'$1 generic codes, with what to check first.'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
+const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^([\d\s]+) références d’origine et (\d+) full backups en stock\. 1 crédit = 1 € TTC\.$/,'$1 stock references and $2 full backups in stock. 1 credit = €1 incl. VAT.'],[/^(\d+) résultats?$/,'$1 result(s)'],[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(\d+) codes génériques, avec ce qu’il faut contrôler en premier\.$/,'$1 generic codes, with what to check first.'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
 // Noms de prestations dans une ligne de dossier : N° 9, Stage 1 + Éthanol E85, date
 const tr=s=>{const t=s.replace(/\s+/g,' ').trim();if(!t)return null;let r=D.get(t);if(r===undefined)for(const[a,b]of R)if(a.test(t)){r=t.replace(a,b);break}
  if(r===undefined&&(/^N° \d+, /.test(t)||/ \+ /.test(t))){r=t.replace(/^N° /,'No. ').split(', ').map(p=>p.split(' + ').map(q=>D.get(q)||q).join(' + ')).join(', ')}

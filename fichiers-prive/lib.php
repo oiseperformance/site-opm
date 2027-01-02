@@ -52,7 +52,7 @@ function carte_suivi($u=0){if(carte_cle()==='')return 0;$n=0;foreach(q('SELECT *
 // PayPal prévient le site ; on fait confirmer le message par PayPal avant d’ajouter les crédits
 function paypal_recu($brut){global $C;parse_str($brut,$m);if(($m['payment_status']??'')!=='Completed'||($m['mc_currency']??'')!=='EUR'||strtolower((string)($m['receiver_email']??''))!==$C['mail_atelier'])return;if(!preg_match('/^opmfs-(\d+)$/',(string)($m['custom']??''),$i))return;$t=q('SELECT * FROM t WHERE id=? AND mode="paypal"',[$i[1]])->fetch();if(!$t||(float)($m['mc_gross']??0)!==(float)$t['n'])return;
   $c=curl_init(getenv('FS_PAYPAL_URL')?:'https://ipnpb.paypal.com/cgi-bin/webscr');curl_setopt_array($c,[CURLOPT_POST=>1,CURLOPT_RETURNTRANSFER=>1,CURLOPT_TIMEOUT=>20,CURLOPT_USERAGENT=>'OPM-File-Service',CURLOPT_POSTFIELDS=>'cmd=_notify-validate&'.$brut]);if(trim((string)curl_exec($c))==='VERIFIED')regle($t['id']);}
-function noms($p){global $P;return implode(' + ',array_map(fn($k)=>$P[$k][0]??(STK[$k]??$k),explode(',',$p)));}
+function noms($p){global $P;return implode(' + ',array_map(fn($k)=>$P[$k][0]??(STK[$k]??(AP_REG[$k]??$k)),explode(',',$p)));}
 function frein($cle,$max,$sec){q('DELETE FROM e WHERE cree<?',[time()-86400]);return q('SELECT COUNT(*) n FROM e WHERE cle=? AND cree>?',[$cle,time()-$sec])->fetch()['n']>=$max;}
 function essai($cle){q('INSERT INTO e VALUES(?,?)',[$cle,time()]);}
 // Contrôles avant tout patch, et checksum seul. Rend [fichier, texte], [null, raison] ou [null, null] si la voie est libre
