@@ -1,4 +1,23 @@
-(()=>{const T=`Tapez le code, la description s’affiche|Type the code, its meaning shows up
+(()=>{const T=`Délai :|Turnaround:
+Automatique|Automatic
+⚡ Automatique|⚡ Automatic
+Manuel, sur mesure|Manual, custom work
+Livraison immédiate si votre logiciel est dans notre base. Sinon, l’atelier prend le relais tout seul.|Immediate delivery if your software is in our database. If not, our workshop takes over automatically.
+Déposer en automatique|Upload, automatic
+L’ingénieur prépare votre fichier à la main, selon votre demande.|Our engineer prepares your file by hand, to your request.
+Demander du sur mesure|Request custom work
+J’ai déjà un compte, ou j’en ouvre un|Sign in or open an account
+Comment voulez-vous votre fichier ?|How do you want your file?
+Immédiat si le logiciel est connu, sinon l’atelier prend le relais|Immediate if the software is known, otherwise the workshop takes over
+Préparé par l’ingénieur, selon votre demande|Prepared by our engineer, to your request
+Envoyer à l’atelier|Send to the workshop
+Sur mesure|Custom work
+Ce fichier n’est pas encore disponible en livraison immédiate. Votre demande a été transférée à notre atelier pour un traitement sur mesure.|This file is not available for immediate delivery yet. Your request has been passed to our workshop for custom work.
+Fichier reçu. L’atelier prépare votre fichier sur mesure.|File received. The workshop is preparing your custom file.
+L’ingénieur reprend votre fichier.|Our engineer is reworking your file.
+Votre demande sur mesure est chez l’ingénieur.|Your custom request is with our engineer.
+Vous recevez un mail dès que votre fichier est prêt.|You will get an email as soon as your file is ready.
+Tapez le code, la description s’affiche|Type the code, its meaning shows up
 Marquez tous vos codes défaut|Enter all your fault codes
 Livraison instantanée|Instant delivery
 Instantané|Instant

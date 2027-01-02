@@ -1,5 +1,5 @@
 <?php // Auto-patch par SW : même logiciel, même taille, même demande, et une vraie paire origine + stage de la biblio. Sinon, rien ne part tout seul.
-foreach(['b'=>['dem'=>'TEXT','droit'=>'INTEGER','paire'=>'TEXT','tags'=>'TEXT','cat'=>'TEXT','hw'=>'TEXT','marque'=>'TEXT','conf'=>'TEXT'],'d'=>['ap'=>'TEXT DEFAULT ""'],'r'=>['derive'=>'INTEGER DEFAULT 0'],'c'=>['d'=>'INTEGER','etat'=>'TEXT DEFAULT ""']]as$t=>$l){$x=array_column($db->query('PRAGMA table_info('.$t.')')->fetchAll(),'name');foreach($l as$k=>$v)if(!in_array($k,$x,true))$db->exec('ALTER TABLE '.$t.' ADD COLUMN '.$k.' '.$v);}
+foreach(['b'=>['dem'=>'TEXT','droit'=>'INTEGER','paire'=>'TEXT','tags'=>'TEXT','cat'=>'TEXT','hw'=>'TEXT','marque'=>'TEXT','conf'=>'TEXT'],'d'=>['ap'=>'TEXT DEFAULT ""','flux'=>'TEXT DEFAULT ""'],'r'=>['derive'=>'INTEGER DEFAULT 0'],'c'=>['d'=>'INTEGER','etat'=>'TEXT DEFAULT ""']]as$t=>$l){$x=array_column($db->query('PRAGMA table_info('.$t.')')->fetchAll(),'name');foreach($l as$k=>$v)if(!in_array($k,$x,true))$db->exec('ALTER TABLE '.$t.' ADD COLUMN '.$k.' '.$v);}
 $db->exec('CREATE INDEX IF NOT EXISTS b_sw ON b(sw,taille)');
 const AP_DEM=['s1'=>'Stage 1','s2'=>'Stage 2','e85'=>'Éthanol','s1,e85'=>'Stage 1 + éthanol','s2,e85'=>'Stage 2 + éthanol','ec'=>'Éco'];
 // Étiquettes de réglage, combinables. Une demande est la liste exacte de ces étiquettes, dans cet ordre
@@ -22,6 +22,8 @@ function ap_norme($nom){return' '.mb_strtolower(strtr($nom,['É'=>'e','é'=>'e',
 // Une demande de suppression antipollution ou de codes défaut, même écrite en texte libre
 function demande_off($t){$t=' '.strtr(ap_norme($t),['à'=>'a','ê'=>'e','ç'=>'c']).' ';$q='(?:fap|dpf|gpf|opf|filtre a particules?|egr|ad-?blue|scr|nox|dtc|codes? defauts?|lambda|o2|volets?|swirl|cata(?:lyseurs?)?|decata|anti-?demarrage|immo)';$v='(?:off|suppr\w*|supress\w*|delete\w*|deleted?|remove\w*|retir\w*|desactiv\w*|inhib\w*|enlev\w*|annul\w*|neutralis\w*|defap\w*|condamn\w*)';return(bool)preg_match("/(?<![a-z])(?:$q(?:[^a-z0-9]+[a-z0-9]+){0,3}[^a-z0-9]*$v|$v(?:[^a-z0-9]+[a-z0-9]+){0,4}[^a-z0-9]+$q)(?![a-z])|(?<![a-z])(?:defap|decata)(?![a-z])/",$t);}
 const T_OFF='Nous ne supprimons pas le FAP, l’EGR, l’AdBlue, le catalyseur, l’antidémarrage ni les codes défaut. Décrivez la panne, nous aidons à la réparer.';
+// Le client avait choisi « Automatique », mais le fichier n’est pas dans la Biblio
+const MSG_BASC='Ce fichier n’est pas encore disponible en livraison immédiate. Votre demande a été transférée à notre atelier pour un traitement sur mesure.';
 // Le message type envoyé avec un fichier préparé à la main
 const MSG_LIVRE='Votre fichier est prêt. Contrôlez le checksum avec votre outil avant l’écriture. Gardez votre fichier d’origine.';
 const ATT_PRET="etat='atelier' AND ap LIKE '%\"e\":\"pret\"%'",ATT_MAN="etat='atelier' AND (ap IS NULL OR ap NOT LIKE '%\"e\":\"pret\"%')";
@@ -105,15 +107,17 @@ function ap_cherche($d,$b){
 function ap_note($id,$x){q('UPDATE d SET ap=? WHERE id=?',[json_encode($x,JSON_UNESCAPED_UNICODE),$id]);}
 // Traite un ticket qui vient d’arriver, ou que l’atelier relance. Rend 'livre', 'pret' (à valider) ou 'manuel'
 function ap_traite($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev']))return['manuel',null]; // une révision n’est jamais renvoyée toute seule
- if($d['presta']==='ck'){[$x,$t]=auto_essaie($d,$b);if($x!==null&&livre($d,$x,'Moteur',$t,1)){ap_note($d['id'],['e'=>'ck','le'=>time()]);return['livre',$x];}q('UPDATE d SET raison=? WHERE id=?',[$t,$d['id']]);ap_note($d['id'],['e'=>'manuel','non'=>$t,'le'=>time()]);return['manuel',null];}
+ $man=($d['flux']??'')==='manuel'; // choisi « sur mesure » : rien ne part sans l’atelier
+ if($d['presta']==='ck'&&!$man){[$x,$t]=auto_essaie($d,$b);if($x!==null&&livre($d,$x,'Moteur',$t,1)){ap_note($d['id'],['e'=>'ck','le'=>time()]);return['livre',$x];}q('UPDATE d SET raison=? WHERE id=?',[$t,$d['id']]);ap_note($d['id'],['e'=>'manuel','non'=>$t,'le'=>time()]);return['manuel',null];}
  [,$non]=auto_essaie($d,$b);$r=$non===null?ap_cherche($d,$b):['non'=>$non];
- if($non===null&&isset($r['non'])&&preg_match('/^(SW inconnu|Taille différente|Combinaison exacte non trouvée)/u',$r['non'])&&($fx=fx_essaie($d,$b)))return$fx;
+ if(!$man&&$non===null&&isset($r['non'])&&preg_match('/^(SW inconnu|Taille différente|Combinaison exacte non trouvée)/u',$r['non'])&&($fx=fx_essaie($d,$b)))return$fx;
  if(isset($r['out'])){$e=ing_controle($b,$r['out']);if($e['stop'])$r=['non'=>'contrôle du fichier patché : '.$e['stop']];}
+ if($man&&isset($r['non']))$r['non']='demande sur mesure. '.ucfirst($r['non']);
  if(isset($r['non'])){q('UPDATE d SET raison=? WHERE id=?',[$r['non'],$d['id']]);ap_note($d['id'],['e'=>'manuel','non'=>$r['non'],'le'=>time()]);propose($d,$b);return['manuel',null];}
  [$out,$ck]=livre_ck($d,$r['out']);$rap=$r['rap']+['ck'=>$ck,'sw'=>$d['sw'],'le'=>time(),'ms'=>(int)round((microtime(true)-$t0)*1000)];
- if(ap_mode($d['presta'])==='auto'&&$rap['sur']){if(livre($d,$r['out'],'Moteur',ap_message($d),1)){ap_note($d['id'],['e'=>'livre','mode'=>'auto']+$rap);return['livre',$out];}return['manuel',null];}
+ if(!$man&&ap_mode($d['presta'])==='auto'&&$rap['sur']){if(livre($d,$r['out'],'Moteur',ap_message($d),1)){ap_note($d['id'],['e'=>'livre','mode'=>'auto']+$rap);return['livre',$out];}return['manuel',null];}
  if(!empty($d['propose']))@unlink($C['donnees'].'/f/'.$d['propose']);
- $w=$rap['sur']?'auto-patch prêt, il attend ta validation':'auto-patch prêt, mais à regarder avant d’envoyer';
+ $w=$man?'demande sur mesure : un fichier est préparé, il attend ta validation':($rap['sur']?'auto-patch prêt, il attend ta validation':'auto-patch prêt, mais à regarder avant d’envoyer');
  q('UPDATE d SET propose=?,propose_j=NULL,raison=? WHERE id=?',[f_ecrit($out),$w,$d['id']]);ap_note($d['id'],['e'=>'pret']+$rap);return['pret',null];
 }
 function ap_message($d){return'Votre fichier est prêt. Logiciel '.$d['sw'].' reconnu, '.noms($d['presta']).' appliqué.';}
