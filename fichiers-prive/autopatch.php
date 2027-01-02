@@ -72,7 +72,7 @@ function ap_type($d){$a=ap_lu($d);$e=$a['e']??'';$pret=$d['etat']==='pret';if(is
  if($pret&&($a['fichier']??'')!=='')return['Validé par toi','av','Réglage préparé par le site, livré après ton accord'];
  if($e==='pret'&&!$pret)return['À valider par toi','av',(string)$d['raison']];
  return['Manuel','ma',(string)(($a['non']??'')?:$d['raison'])];}
-function ap_droit($x){return$x['droit']!==null?(int)$x['droit']===1:!ap_tiers($x['nom']);}
+function ap_droit($x){return$x['droit']!==null?(int)$x['droit']===1:!ap_tiers($x['nom'])&&!preg_match('/ols-?matic/i',(string)($x['source']??''));}
 
 // Deux noms de la même lecture : même date à la seconde, ou même nom une fois les mots du stage enlevés
 function ap_cle($n){$n=mb_strtolower(preg_replace('/\.(bin|ori|fw|dtf|zip)\b/i','',$n));$n=preg_replace('/(?:^|[-_ ]+)(?:ori|orig|original|origine|stock)(?=[-_ ]|$)/','',$n);$n=preg_replace(['/^job_\d+-/','/gamil[ _]charki-/','/_decrypted/','/[-_ ]*(?:stg|stage)[ _]?\d(?:_?v\d)?/','/[-_ ]*(?:e85(?:[_ ](?:flex|conversion))?|flexfuel_e85_plus)(?:_v\d)?/','/ ?\(\d\)/','/[^a-z0-9]+/'],['','','','','','',''],$n);return$n;}
