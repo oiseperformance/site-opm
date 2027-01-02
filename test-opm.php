@@ -5,6 +5,7 @@ if(!mkdir($tmp,0700))throw new RuntimeException('fixture');
 putenv('FS_DONNEES='.$tmp);
 require __DIR__.'/fichiers-prive/lib.php';
 if($C['donnees']!==$tmp||fx_actif())throw new RuntimeException('Configuration de test incorrecte');
+function n1($s,$a=[]){return(int)(q($s,$a)->fetch(PDO::FETCH_NUM)[0]??0);}
 function check_opm($v,$msg){if(!$v)throw new RuntimeException($msg);}
 $x=ix_du_nom('HW_0281018288_SW_1037123456_SW-Upg_12345678.bin');
 check_opm($x===['h'=>['0281018288'],'s'=>['1037123456'],'u'=>['12345678']],'identifiants');
