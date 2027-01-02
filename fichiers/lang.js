@@ -1,4 +1,43 @@
-(()=>{const T=`Simulateur de gains|Gains simulator
+(()=>{const T=`Bibliothèque ORI|ORI library
+Crédits & Tarifs|Credits & Pricing
+Mes commandes|My orders
+Envoyer un fichier|Send a file
++ Recharger|+ Top up
+Support et contact|Support and contact
+Support et horaires|Support and opening hours
+Déconnexion|Sign out
+Commandes|Orders
+Envoyer|Send
+Menu|Menu
+Nouvelle opération|New job
+Déposez votre lecture : le calculateur et le logiciel sont reconnus tout seuls.|Upload your read: the ECU and software are recognised automatically.
+Déposer une cartographie|Upload a map
+Demande sur mesure|Custom request
+Simuler un gain|Simulate a gain
+Chercher un calculateur|Find an ECU
+Tapez une référence HW ou SW, une marque ou un modèle.|Type a HW or SW number, a brand or a model.
+Chercher un code défaut|Look up a fault code
+Scanner un véhicule|Scan a vehicle
+Une plaque : l’identité du véhicule et ses gains, puis la commande est remplie.|A plate: the vehicle identity and its gains, then the order is filled in.
+Historique récent|Recent history
+À répondre|To answer
+Voir le dossier|Open the file
+Votre lecture|Your read
+Télécharger l’original|Download the original
+Télécharger le fichier modifié|Download the modified file
+Réglage|Tune
+Livré le|Delivered on
+Choisissez le véhicule, comparez les réglages, commandez.|Choose the vehicle, compare the tunes, order.
+Génération, années|Generation, years
+Options associées|Related options
+1 crédit = 1 € TTC. Facture PDF automatique.|1 credit = €1 incl. VAT. Automatic PDF invoice.
+Nous contacter|Contact us
+Une question sur une commande ? Écrivez dans son dossier : le technicien a tout sous les yeux.|A question about an order? Write in its file: the technician has everything at hand.
+Ouvrir mes commandes|Open my orders
+Écrire un mail|Send an email
+Votre nom ou celui de votre garage|Your name or your garage name
+Mail, c’est votre identifiant|Email, this is your login
+Simulateur de gains|Gains simulator
 Choisissez le véhicule et le réglage : vous voyez tout de suite la puissance et le couple.|Choose the vehicle and the tune: power and torque show right away.
 Commander ce fichier|Order this file
 + Éthanol E85|+ Ethanol E85
@@ -216,7 +255,7 @@ Le File Service pensé pour les|The File Service built for
 professionnels de l’automobile|automotive professionals
 Des réglages essayés sur route. Une livraison automatique en quelques secondes quand votre logiciel est reconnu. Un tarif transparent : 1 crédit = 1 € TTC.|Road-tested tunes. Automatic delivery within seconds when your software is recognised. Transparent pricing: 1 credit = €1 incl. VAT.
 Créer un compte pro|Create a pro account
-Inscription gratuite, sans engagement. Un mail et un mot de passe suffisent.|Free sign-up, no commitment. An email and a password are enough.
+Inscription gratuite, sans engagement. Un nom, un mail et un mot de passe suffisent.|Free sign-up, no commitment. A name, an email and a password are enough.
 Estimation du catalogue|Catalogue estimate
 Livré en automatique|Delivered automatically
 d’expérience en électronique automobile|of experience in automotive electronics

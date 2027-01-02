@@ -7,7 +7,7 @@ return [
  'mail_atelier'=>'oiseperformance@gmail.com','mail_site'=>'site@oiseperformancemotorsport.fr','url'=>getenv('FS_URL')?:'https://www.oiseperformancemotorsport.fr/fichiers/',
  'max'=>17*1048576,'tel'=>'06 22 13 25 61','horaires'=>[1=>['09:00','18:30'],2=>['09:00','18:30'],3=>['09:00','18:30'],4=>['09:00','18:30'],5=>['09:00','18:30'],6=>['10:00','17:00']],
  'pj'=>['jpg'=>'image/jpeg','jpeg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp','pdf'=>'application/pdf','csv'=>'text/csv','txt'=>'text/plain','log'=>'text/plain','bin'=>'application/octet-stream','ori'=>'application/octet-stream','eep'=>'application/octet-stream','hex'=>'application/octet-stream','s19'=>'application/octet-stream','dat'=>'application/octet-stream'],
- 'outils'=>['Autotuner','KESS3','K-TAG','Flex','CMDflash','DFox','New Genius','New Trasdata','bFlash','PCMflash','FoxFlash','x17','MPPS','HP Tuners'],
+ 'outils'=>['Flex','Autotuner','KESS3','K-TAG','CMDflash','DFox','New Genius','New Trasdata','bFlash','PCMflash','FoxFlash','x17','MPPS','HP Tuners'],
  'reponses'=>[ // bouton => [texte, attend une réponse du client]
   'En cours'=>['Votre fichier est en cours de traitement. Vous recevez un mail dès qu’il est prêt.',0],
   'Demander les codes'=>['Merci de m’envoyer un relevé de diagnostic avec les codes défaut, et un log si vous en avez un.',1],
