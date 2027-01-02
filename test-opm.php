@@ -89,4 +89,33 @@ $log=ap_lu(q('SELECT * FROM d WHERE id=10')->fetch());
 check_opm(($log['match']??'')==='Match exact SHA-256','preuve '.json_encode($log));
 check_opm($result[0]==='livre'&&$result[1]===$mod,'livraison auto '.json_encode($log));
 check_opm(q("SELECT etat FROM c WHERE d=10")->fetchColumn()==='d','débit après match');
-echo "OK\n";
+
+copy(__DIR__.'/options-api.example.json',$tmp.'/options-api.json');
+$mapping=fx_mapping();
+$grid=['df','dg','da','dn','dk','dl','dv','dm','im','di','s1','s2','e85'];
+check_opm(!array_diff($grid,array_keys($mapping)),'grille incomplète');
+$ticket['remarque']='P0420';
+$ticket['presta']='df,dg,da,di';
+$repair=substr_replace($bin,str_repeat('JK',60),8192,120);
+b_range($repair,'ci-correction.bin','modifie','CI');
+$rid=q('SELECT id FROM b WHERE sha=?',[hash('sha256',$repair)])->fetchColumn();
+q("UPDATE b SET droit=1,dem='',tags='',pause=0,paire=? WHERE id=?",[json_encode(['o'=>$ori['id'],'sur'=>1,'cp'=>0]),$rid]);
+foreach(array_merge($grid,['df,dg,da,di','s1,dg,da','s2,e85'])as$choice){
+ $ticket['presta']=$choice;
+ $ticket['remarque']=op_demande($choice)?'P0420':'';
+ $contract=fx_contrat($ticket,$bin);
+ check_opm($contract&&$contract['options']===implode(',',fx_options($choice,$mapping)),'API '.$choice);
+ if(!op_demande($choice))continue;
+ $reg=implode(',',array_diff(explode(',',$choice),array_keys(OP_REP)));
+ q('UPDATE b SET dem=? WHERE id=?',[$reg,$rid]);
+ $demand=op_demande($choice);
+ $ok=op_inscrit($rid,$demand,'P0420');
+ check_opm(str_starts_with($ok,'Réparation enregistrée'),'validation '.$choice.' '.$ok);
+ $found=op_reparation($ticket,$bin,$demand);
+ check_opm(($found['out']??null)===$repair,'paire locale '.$choice.' '.($found['non']??''));
+ check_opm(count(op_refs_reparation($demand,'P0420',$bin))===1,'index '.$choice);
+ check_opm(!isset(op_reparation($ticket,$bin,'da,df')['out']),'demande différente');
+ q('DELETE FROM op_rep');
+}
+check_opm(!fx_actif(),'aucune connexion externe');
+echo "OK grille et combinaisons\n";

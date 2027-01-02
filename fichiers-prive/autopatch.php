@@ -154,7 +154,7 @@ function op_inscrit($id,$dem,$codes){
 }
 function op_admin(){
  if(empty($GLOBALS['moi']['admin']))return '';
- $html='<details><summary>Réparations validées par l’atelier</summary><p>Même original SHA-256, mêmes prestations et mêmes codes. Toute autre remarque impose une relecture. Aucune suppression de protection ou de diagnostic.</p>';
+ $html='<details><summary>Réparations validées par l’atelier</summary><p>Original identique ou HW, SW, version et zones compatibles. Mêmes prestations et mêmes codes. Toute autre remarque impose une relecture. Aucune suppression de protection ou de diagnostic.</p>';
  foreach(q('SELECT modif,demande,codes FROM op_rep ORDER BY cree DESC')as$row){
   $html.='<form method="post">'.jeton().'<input type="hidden" name="a" value="opretire"><input type="hidden" name="id" value="'.(int)$row['modif'].'">MOD #'.(int)$row['modif'].' · '.h(noms($row['demande'])).' · '.h($row['codes']).' <button class="btn g">Retirer de l’automatique</button></form>';
  }
@@ -162,10 +162,23 @@ function op_admin(){
  foreach(['s1'=>'Stage 1','s2'=>'Stage 2','e85'=>'E85']+OP_REP as$k=>$v)$html.='<label><input type="checkbox" name="rep[]" value="'.$k.'"> '.$v.'</label> ';
  return $html.'<p><label><input type="checkbox" name="atteste" value="1" required> Je confirme les droits, les essais, les prestations exactes et le maintien de toutes les protections, du diagnostic et des dispositifs antipollution.</label></p><button class="btn">Autoriser cette paire</button></form></details>';
 }
+function op_refs_reparation($dem,$codes,$b){
+ $i=ix_contenu($b);
+ if(count($i['h'])!==1||!$i['s'])return [];
+ return q('SELECT op_rep.* FROM ix JOIN op_rep ON op_rep.ori=ix.id JOIN b ON b.id=ix.id
+   WHERE ix.hb=? AND ix.sb=? AND ix.ub=? AND ix.v=? AND b.taille=? AND op_rep.demande=? AND op_rep.codes=?
+   LIMIT 2',[$i['h'][0],implode(' + ',$i['s']),implode(' + ',$i['u']),IX_V,strlen($b),$dem,$codes])->fetchAll();
+}
 function op_reparation($d,$b,$dem){
+ if($dem===''||$dem!==op_demande($d['presta']))return ['non'=>'Prestations différentes du ticket'];
  $codes=op_codes($d['remarque']);
  if(!$codes)return ['non'=>'Codes manquants ou commentaire à lire par l’atelier'];
  $row=q('SELECT * FROM op_rep WHERE ho=? AND demande=? AND codes=?',[hash('sha256',$b),$dem,$codes])->fetch();
+ if(!$row){
+  $proches=op_refs_reparation($dem,$codes,$b);
+  if(count($proches)>1)return ['non'=>'Plusieurs paires HW et SW admissibles. Contrôle atelier requis.'];
+  $row=$proches[0]??null;
+ }
  if(!$row){
   if(q('SELECT 1 FROM m WHERE d=? AND pj!="" LIMIT 1',[$d['id']])->fetch())return ['non'=>'Pièce jointe à contrôler'];
   foreach(ing_lecture($d,$b)as$avis)if($avis[0]==='stop')return ['non'=>$avis[1]];
@@ -178,11 +191,21 @@ function op_reparation($d,$b,$dem){
  if(q('SELECT 1 FROM m WHERE d=? AND pj!="" LIMIT 1',[$d['id']])->fetch())return ['non'=>'Pièce jointe à contrôler'];
  foreach(ing_lecture($d,$b)as$avis)if($avis[0]==='stop')return ['non'=>$avis[1]];
  $x=b_lit($o);$y=b_lit($m);
- if($x!==$b||!is_string($y)||strlen($y)!==strlen($b)||strlen($b)!==(int)$o['taille']||hash('sha256',$y)!==$row['hm'])
+ if(!is_string($x)||strlen($x)!==strlen($b)||hash('sha256',$x)!==$row['ho']||!is_string($y)||strlen($y)!==strlen($b)||strlen($b)!==(int)$o['taille']||hash('sha256',$y)!==$row['hm'])
   return ['non'=>'Paire de réparation corrompue ou de taille incorrecte'];
  $e=m_apprendre($x,$y);
  if(isset($e['err'])||c_coupe($x,$y)>0)return ['non'=>'Structure de la réparation à contrôler'];
- return ['out'=>$y,'rap'=>['src'=>'Biblio','rep'=>1,'fichier'=>$m['nom'],'origine'=>$o['nom'],'b'=>(int)$m['id'],'oi'=>(int)$o['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>1,'ec'=>0,'route'=>1]];
+ $ecart=0;
+ if($x!==$b){
+  $v=verrou($b,$x,$y,$d);
+  if($v['stop']||$v['doute']||ap_match_type($b,$x,$v)!=='Match exact HW+SW')
+   return ['non'=>'Références incompatibles ou incomplètes'];
+  if(d_touche($d,$b)['e']==='touche')return ['non'=>'Lecture déjà modifiée'];
+  $applique=m_appliquer($x,$y,$e['z'],$o['sw'],$b);
+  if(!isset($applique['out']))return ['non'=>'Zones incompatibles avec la paire validée'];
+  $y=$applique['out'];$ecart=$applique['ecart'];
+ }
+ return ['out'=>$y,'rap'=>['src'=>'Biblio','rep'=>1,'fichier'=>$m['nom'],'origine'=>$o['nom'],'b'=>(int)$m['id'],'oi'=>(int)$o['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>1,'ec'=>$ecart,'route'=>1]];
 }
 
 function ap_cherche($d,$b){
@@ -279,7 +302,7 @@ function ap_traite2($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev'])||i
  if($out!==$r['out']){
   $out=$r['out'];$rap['ck']='À contrôler';$rap['sur']=0;$rap['vr'][]='Une correction de checksum changerait le fichier. Contrôle atelier requis.';
  }
- $autoRep=!empty($rap['rep'])&&$demRep!==''&&$ck==='Corrigé'&&$rap['match']==='Match exact SHA-256';
+ $autoRep=!empty($rap['rep'])&&$demRep!==''&&$ck==='Corrigé'&&in_array($rap['match'],['Match exact SHA-256','Match exact HW+SW'],true);
  if(!$man&&($autoRep||ap_mode($d['presta'])==='auto')&&$rap['sur']&&empty($rap['vr'])){$GLOBALS['VR_OK']=$d['id'].'|'.hash('sha256',$r['out']);if(livre($d,$r['out'],'Moteur',ap_message($d),1)){ap_note($d['id'],['e'=>'livre','mode'=>'auto']+$rap);return['livre',$out];}return['manuel',null];}
  if(!empty($d['propose']))@unlink($C['donnees'].'/f/'.$d['propose']);
  $w=!empty($rap['pz'])?'automatique en pause sur ce réglage : le fichier est préparé, il attend ta validation':(!empty($rap['vr'])?vr_phrase($rap['vr']):($man?'demande sur mesure : un fichier est préparé, il attend ta validation':(!empty($rap['hwn'])?$rap['hwn']:($rap['sur']?'auto-patch prêt, il attend ta validation':'auto-patch prêt, mais à regarder avant d’envoyer'))));
