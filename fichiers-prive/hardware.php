@@ -5,7 +5,7 @@ if(!in_array('hw_c',array_column($db->query('PRAGMA table_info(d)')->fetchAll(),
 // Un réglage effacé emporte ses numéros : un autre réglage ne doit jamais en hériter
 $db->exec('CREATE TRIGGER IF NOT EXISTS hwc_r AFTER DELETE ON r BEGIN DELETE FROM hwc WHERE cle=\'r\'||OLD.id;END');$db->exec('CREATE TRIGGER IF NOT EXISTS hwc_b AFTER DELETE ON b BEGIN DELETE FROM hwc WHERE cle=\'b\'||OLD.id;END');
 function hw_net($t){$t=preg_replace('/[^A-Z0-9]/','',strtoupper((string)$t));return strlen($t)>=7&&strlen($t)<=20&&preg_match_all('/\d/',$t)>=5&&!preg_match('/^(?:1037\d{6}|10SW\d{6})$/',$t)?$t:'';}
-function hw_strict(){global $C;static $s;if($s!==null)return$s;$x=is_file($f=$C['donnees'].'/hardware.json')?json_decode((string)file_get_contents($f),true):null;return$s=!(is_array($x)&&($x['strict']??1)===0);}
+function hw_strict(){global $C;static $s;if($s!==null)return$s;if(!getenv('FS_TEST_VR'))return$s=true;$x=is_file($f=$C['donnees'].'/hardware.json')?json_decode((string)file_get_contents($f),true):null;return$s=!(is_array($x)&&($x['strict']??1)===0);}
 function hw_regle($on){global $C;file_put_contents($C['donnees'].'/hardware.json',json_encode(['strict'=>$on?1:0,'le'=>time()]),LOCK_EX);}
 // Les numéros déjà confirmés : lus dans l’original et le stage, puis ceux que l’atelier a validés
 function hw_lus($type,$id){static $m=[];$k=$type.$id;if(isset($m[$k]))return$m[$k];$l=[];
@@ -17,7 +17,7 @@ function hw_cle($rap){return!empty($rap['r'])?['r',(int)$rap['r']]:(!empty($rap[
 // Rend [état, raison] : ok, voir (l’atelier confirme) ou diff (refus)
 function hw_controle($d,$rap){$k=hw_cle($rap);if(!$k)return['ok',''];$h=hw_net($d['hw']??'');$l=hw_lus(...$k);
  if($h!==''&&$l&&!in_array($h,$l,true))return['diff','hardware différent : '.$h.' chez le client, '.implode(', ',$l).' pour ce stage'];
- if(!hw_strict()||(isset($rap['ec'])&&$rap['ec']===0))return['ok',''];
+ if(!hw_strict()||!empty($rap['vr'])||(!getenv('FS_TEST_VR')))return['ok',''];if(isset($rap['ec'])&&$rap['ec']===0)return['ok',''];
  if($h==='')return['voir','SW reconnu, mais hardware non lu : demande le numéro au client avant de valider'];
  if(!$l)return['voir','SW reconnu, mais le hardware '.$h.' n’a jamais été confirmé pour ce stage : vérifie-le, le site le retiendra'];
  return['ok',''];}

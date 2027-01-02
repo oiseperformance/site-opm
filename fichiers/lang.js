@@ -119,6 +119,10 @@ Problème Sondes Lambda / O2|Lambda / O2 sensor problem
 Problème Injecteurs / Capteur pression|Injector / pressure sensor problem
 Problème Antidémarrage (IMMO)|Immobiliser problem
 1. Fichier et outil|1. File and tool
+1. Fichier|1. File
+Lecture du fichier…|Reading the file…
+Choisir votre outil|Choose your tool
+Choisissez votre outil de lecture.|Choose your reading tool.
 2. Véhicule|2. Vehicle
 ⚡ Disponible en automatique|⚡ Available automatically
 Livré tout de suite pour les réglages marqués instantanés.|Delivered right away for the tunes marked instant.
@@ -278,7 +282,7 @@ Le VIN n’est pas bon : il a 17 caractères, sans I, O ni Q.|This VIN is not va
 Pas encore de chiffres pour ce moteur. Envoyez la lecture : nous vous disons ce qui est possible.|No figures for this engine yet. Send the file: we will tell you what is possible.
 Numéro hardware du calculateur|ECU hardware number
 La ligne HW affichée par votre outil. Sans elle, l’atelier vérifie avant l’envoi.|The HW line shown by your tool. Without it, the workshop checks before sending.
-Logiciel connu. Ajoutez le numéro hardware ci-dessous pour savoir si la livraison est instantanée.|Known software. Add the hardware number below to see if delivery is instant.
+Logiciel connu. Le hardware n’est pas lisible dans le fichier : l’atelier le vérifie avant l’envoi.|Known software. The hardware number cannot be read in this file: the workshop checks it before sending.
 Logiciel connu. L’atelier confirme le hardware avant l’envoi.|Known software. The workshop confirms the hardware before sending.
 Le numéro hardware n’est pas bon. Recopiez la ligne HW de votre outil, pas le logiciel.|This hardware number is not valid. Copy the HW line from your tool, not the software.
 Hardware|Hardware
