@@ -1,0 +1,7 @@
+{
+  "s1":"s1", "s2":"s2", "e85":"e85", "ec":"ec",
+  "df":"repair.dpf", "dg":"repair.egr", "da":"repair.scr",
+  "dn":"repair.nox", "dk":"repair.catalyst", "dl":"repair.lambda",
+  "dv":"repair.swirl", "dm":"repair.maf", "im":"repair.immobilizer",
+  "di":"repair.dtc"
+}
