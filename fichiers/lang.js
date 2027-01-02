@@ -132,7 +132,7 @@ Choisissez, le total se calcule tout seul. 1 crédit = 1 € TTC.|Choose, the to
 Performance et carburant|Performance and fuel
 Peut partir tout de suite si votre logiciel est dans notre base.|Can be delivered right away if your software is in our database.
 Pannes et antipollution|Faults and emissions systems
-Cochez ce qui pose problème. L’atelier cherche la cause avec vous, il ne supprime pas ces systèmes.|Tick what is causing trouble. The workshop looks for the cause with you, it does not remove these systems.
+Sélectionnez les options ou systèmes concernés.|Select the options or systems concerned.
 DTC (Codes défaut)|DTC (fault codes)
 Écrivez-les juste en dessous|Write them just below
 Vos codes défaut, ou la panne en une phrase|Your fault codes, or the problem in one sentence
