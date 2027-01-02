@@ -62,7 +62,7 @@ if(!in_array('swr',array_column($db->query('PRAGMA table_info(b)')->fetchAll(),'
 function b_lie($s){if($s['genre']!=='modifie'||$s['sw']==='')return false;$m=null;$mots=explode(' + ',$s['sw']);$ok=false;
  if(!q('SELECT 1 FROM b WHERE sw=? AND taille=? AND genre!="modifie" LIMIT 1',[$s['sw'],$s['taille']])->fetch())foreach(q('SELECT id,nom,source,sw,f FROM b WHERE taille=? AND genre!="modifie" AND sw!="" AND sw!=? ORDER BY genre="origine" DESC,id',[$s['taille'],$s['sw']])->fetchAll()as$o){if(!array_intersect($mots,explode(' + ',$o['sw']))||!(ap_meme($s['nom'],$o['nom'])||ap_dossier($s['source']??'',$o['source']??'')))continue;$m??=b_lit($s);if(!vr_derive(b_lit($o),$m))continue;q('UPDATE b SET swr=?,sw=?,paire=NULL WHERE id=?',[$s['sw'],$o['sw'],$s['id']]);$ok=true;break;}
  if(!$ok)q('UPDATE b SET swr="" WHERE id=?',[$s['id']]);return$ok;}
-function b_lie_tout($taille=0,$sec=4){$t=microtime(true);$n=0;foreach(q('SELECT * FROM b WHERE genre="modifie" AND swr IS NULL'.($taille?' AND taille='.(int)$taille:'').' ORDER BY id DESC LIMIT 400')->fetchAll()as$s){$n+=b_lie($s)?1:0;if(microtime(true)-$t>$sec)break;}return$n;}
+function b_lie_tout($taille=0,$sec=4,$vus=false){$t=microtime(true);$n=0;foreach(q('SELECT * FROM b WHERE genre="modifie" AND sw!="" AND swr IS NULL'.($taille?' AND taille='.(int)$taille:'').' ORDER BY id DESC LIMIT 400')->fetchAll()as$s){$n+=b_lie($s)||$vus?1:0;if(microtime(true)-$t>$sec)break;}return$n;}
 function ap_droit($x){return$x['droit']!==null?(int)$x['droit']===1:!ap_tiers($x['nom']);}
 
 // Deux noms de la même lecture : même date à la seconde, ou même nom une fois les mots du stage enlevés
