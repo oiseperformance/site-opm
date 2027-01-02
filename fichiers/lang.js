@@ -205,6 +205,25 @@ Catalogue & Gains|Catalogue & gains
 Catalogue et gains|Catalogue & gains
 Crédits & Factures|Credits & invoices
 Crédits disponibles|Credits available
+Carte d’identité du véhicule|Vehicle identity card
+1ère immat.|First registration
+Carburant|Fuel
+Non communiqué|Not provided
+Préparations disponibles|Available tunes
+Avec pièces adaptées|With suitable parts
+Confirmer le véhicule|Confirm vehicle
+Ce n’est pas le bon véhicule|This is not the right vehicle
+Revoir la fiche|View card again
+Vérifiez la plaque, ou choisissez le véhicule à la main.|Check the plate, or choose the vehicle manually.
+Cette plaque n’est pas complète. Exemple : AB-123-CD.|This plate is not complete. Example: AB-123-CD.
+La recherche ne répond pas. Choisissez le véhicule à la main.|The lookup is not responding. Choose the vehicle manually.
+Se connecter pour chercher|Sign in to search
+Fiche du véhicule|Vehicle details
+Année, carburant, puissance, VIN. Facultatif|Year, fuel, power, VIN. Optional
+Puissance, ch|Power, hp
+À préciser|To be specified
+Le VIN n’est pas bon : il a 17 caractères, sans I, O ni Q.|This VIN is not valid: it has 17 characters, without I, O or Q.
+Pas encore de chiffres pour ce moteur. Envoyez la lecture : nous vous disons ce qui est possible.|No figures for this engine yet. Send the file: we will tell you what is possible.
 Numéro hardware du calculateur|ECU hardware number
 La ligne HW affichée par votre outil. Sans elle, l’atelier vérifie avant l’envoi.|The HW line shown by your tool. Without it, the workshop checks before sending.
 Logiciel connu. Ajoutez le numéro hardware ci-dessous pour savoir si la livraison est instantanée.|Known software. Add the hardware number below to see if delivery is instant.

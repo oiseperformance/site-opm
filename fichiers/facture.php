@@ -19,4 +19,4 @@ $dit=fn($x)=>$ok(['content'=>[['type'=>'text','text'=>json_encode($x,JSON_UNESCA
 if(strlen($p)<4)$dit(['erreur'=>'Tape la plaque complète.']);if(plq_cle()==='')$dit(['erreur'=>'La clé du service des plaques n’est pas encore dans les Réglages du file service.']);
 if(!plq_cache($p,$y)){if(frein('facture',60,86400))$dit(['erreur'=>'Trop de recherches aujourd’hui.']);essai('facture');}
 [$c,$f]=plq_cherche($p,$y);if($c!=='ok')$dit(['erreur'=>['inconnu'=>'Plaque non trouvée. Vérifie-la.','quota'=>'Les recherches gratuites du mois sont toutes utilisées.','cle'=>'Le service des plaques refuse la clé.'][$c]??'Le service des plaques ne répond pas. Réessaie.']);
-$dit(['vehicule'=>plq_nom($f)]+$f);
+unset($f['vin'],$f['cnit'],$f['logo'],$f['v']);$dit(['vehicule'=>plq_nom($f)]+$f);
