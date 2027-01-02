@@ -47,7 +47,7 @@ function stk_cherche($q,$t,$o='',$mq=''){$m=array_slice(preg_split('/\s+/',stk_n
 function stk_une($ref){if(!preg_match('/^[OB](\d{1,9})$/',(string)$ref,$m))return null;foreach(stk_fiches()as$f)if($f['id']===(int)$m[1]&&$f['t']===($ref[0]==='O'?'so':'sf'))return$f;return null;}
 function stk_ref($f){return($f['t']==='so'?'O':'B').$f['id'];}
 function stk_type($f){return$f['t']==='so'?(preg_match('/int_?flash|iflash/i',implode(' ',$f['noms']))?'ORI, int flash':'ORI'):trim('Full Backup '.$f['mode']);}
-function stk_titre($f){$m=trim($f['marque'].' '.$f['modele']);if($f['modele']!==''&&$m!=='')return$m;$p=stk_pistes($f);if(count($p['sw'])===1)return array_key_first($p['sw']);return implode(', ',array_filter([$m,$f['ecu'],$f['sw']!==''?'SW '.$f['sw']:'',$f['hw']!==''?'HW '.$f['hw']:'']))?:'Calculateur à identifier';}
+function stk_titre($f){$m=trim($f['marque'].' '.$f['modele']);if($f['modele']!==''&&$m!=='')return$m;$p=stk_pistes($f);if(count($p['sw'])===1)return array_key_first($p['sw']).' (même logiciel)';return implode(', ',array_filter([$m,$f['ecu'],$f['sw']!==''?'SW '.$f['sw']:'',$f['hw']!==''?'HW '.$f['hw']:'']))?:'Calculateur à identifier';}
 function stk_dl($f){$ad=(bool)($GLOBALS['moi']['admin']??0);$ok=veh_ok($f);$p=$ok&&$f['moteur']!==''?null:stk_pistes($f);$l=['Marque'=>$f['marque'],'Modèle'=>$f['modele'],'Motorisation'=>$f['moteur']];$nt='';
  if($p&&$l['Motorisation']===''&&$p['mo']){$x=array_keys($p['mo']);if(count($x)<=3)$l['Motorisation']=implode(' ou ',$x);}
  if($p&&!$ok){if($p['sw'])$nt='Même logiciel que : '.implode(', ',array_slice(array_keys($p['sw']),0,5));elseif($p['ecu'])$nt='Ce calculateur équipe par exemple : '.implode(', ',array_slice(array_keys($p['ecu']),0,5));}
