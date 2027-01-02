@@ -8,7 +8,12 @@ return [
  'max'=>17*1048576,'tel'=>'06 22 13 25 61','horaires'=>[1=>['09:00','18:30'],2=>['09:00','18:30'],3=>['09:00','18:30'],4=>['09:00','18:30'],5=>['09:00','18:30'],6=>['10:00','17:00']],
  'pj'=>['jpg'=>'image/jpeg','jpeg'=>'image/jpeg','png'=>'image/png','webp'=>'image/webp','pdf'=>'application/pdf','csv'=>'text/csv','txt'=>'text/plain','log'=>'text/plain','bin'=>'application/octet-stream','ori'=>'application/octet-stream','eep'=>'application/octet-stream','hex'=>'application/octet-stream','s19'=>'application/octet-stream','dat'=>'application/octet-stream'],
  'outils'=>['Autotuner','KESS3','K-TAG','Flex','CMDflash','DFox','New Genius','New Trasdata','bFlash','PCMflash','FoxFlash','x17','MPPS','HP Tuners'],
- 'reponses'=>['Bien reçu, je prépare votre fichier.','Il me faut une lecture complète. Pouvez-vous relire le calculateur ?','Pouvez-vous m’envoyer les codes défaut et une photo du tableau de bord ?','Le moteur a-t-il des pièces changées : turbo, injecteurs, ligne ?','Une nouvelle version du fichier est prête. Dites-moi ce que ça donne.'],
+ 'reponses'=>[ // bouton => [texte, attend une réponse du client]
+  'En cours'=>['Votre fichier est en cours de traitement. Vous recevez un mail dès qu’il est prêt.',0],
+  'Demander les codes'=>['Merci de m’envoyer un relevé de diagnostic avec les codes défaut, et un log si vous en avez un.',1],
+  'Relire le calculateur'=>['Il me faut une lecture complète. Pouvez-vous relire le calculateur et joindre le fichier ici ?',1],
+  'Prêt, checksum à faire'=>['Votre fichier est prêt. Le checksum est à faire avec votre outil, au moment de l’écriture.',0],
+  'Retouche faite'=>['La retouche est faite, la nouvelle version est dans votre dossier. Merci de tester et de me dire ce que ça donne.',0]],
  'prestations'=>[ // code => nom, précision, crédits, catégorie, automatique possible
   's1'=>['Stage 1','Moteur d’origine',80,'Puissance',1],'s2'=>['Stage 2','Pièces changées',120,'Puissance',1],'ec'=>['Éco / Conso','Diesel',70,'Puissance',1],
   'e85'=>['Éthanol E85 / Flexfuel','Essence',100,'Carburant',1],'bv'=>['Boîte auto','DSG, convertisseur',80,'Transmission',1],

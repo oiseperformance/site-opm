@@ -1,5 +1,5 @@
 <?php // L’ingénieur : contrôle chaque lecture, calcule ce qu’il faut viser, vérifie le fichier avant livraison, répond aux questions.
-function ing_vehicule($v){static $G=null;if($G===null){$s=@file_get_contents(dirname($_SERVER['SCRIPT_FILENAME']).'/gains.js');$G=json_decode(rtrim(trim(substr((string)$s,strpos((string)$s,'{'))),';'),true)?:[];}
+function ing_vehicule($v){static $G=null;$G??=catalogue();
  foreach($G as$ma=>$l)foreach($l as$mo=>$e)foreach($e as$m)if($ma.' '.preg_replace('/ \(.*\)/','',$mo).' '.$m[0]===$v)return$m;return null;}
 function ing_carbu($ecu,$m){if($m)return$m[1];if(preg_match('/^(EDC|DCM|MD1)/',$ecu))return'd';if(preg_match('/^(ME|MG1)/',$ecu))return'e';return'';}
 // Lecture reçue : [niveau, texte]. Niveau : ok, attention, stop

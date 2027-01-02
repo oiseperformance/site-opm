@@ -26,7 +26,7 @@ function plq_cherche($p,$pays){if($f=plq_cache($p,$pays))return['ok',$f];[$c,$d]
 function plq_ligne($f){return implode(', ',array_filter([trim($f['marque'].' '.$f['modele'].' '.$f['version']),$f['ch']?$f['ch'].' ch':'',$f['ccm']?$f['ccm'].' cm³':'',$f['energie'],$f['moteur']!==''?'moteur '.$f['moteur']:'',$f['date']]));}
 // Véhicule le plus souvent vu avec ce logiciel. Ne sort que des noms du catalogue, jamais un texte écrit par un client.
 function veh_connu($sw){if(!preg_match('/^(?:1037|10SW)\d{6}(?: \+ (?:1037|10SW)\d{6})*$/',$sw))return null;$n=[];foreach(['r','d']as$t)foreach(q('SELECT voiture,COUNT(*) k FROM '.$t.' WHERE sw=? GROUP BY voiture',[$sw])->fetchAll()as$x)$n[$x['voiture']]=($n[$x['voiture']]??0)+$x['k'];if(!$n)return null;
- $c=[];foreach(json_decode((string)file_get_contents(__DIR__.'/gains.json'),true)?:[]as$a=>$l)foreach($l as$o=>$m)foreach($m as$x)$c[$a.' '.preg_replace('/ \(.*\)/','',$o).' '.$x[0]][]=[$a,$o,$x[0]];
+ $c=[];foreach(catalogue()as$a=>$l)foreach($l as$o=>$m)foreach($m as$x)$c[$a.' '.preg_replace('/ \(.*\)/','',$o).' '.$x[0]][]=[$a,$o,$x[0]];
  $b=null;$bk=0;$eg=false;foreach($n as$v=>$k)if(isset($c[$v])){if($k>$bk){$b=$c[$v][0];$bk=$k;$eg=false;}elseif($k===$bk)$eg=true;}return$eg?null:$b;}
 
 // Lien secret du connecteur de facturation

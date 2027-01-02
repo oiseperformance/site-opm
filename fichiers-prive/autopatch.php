@@ -1,5 +1,5 @@
 <?php // Auto-patch par SW : même logiciel, même taille, même demande, et une vraie paire origine + stage de la biblio. Sinon, rien ne part tout seul.
-foreach(['b'=>['dem'=>'TEXT','droit'=>'INTEGER','paire'=>'TEXT','tags'=>'TEXT','cat'=>'TEXT','hw'=>'TEXT','marque'=>'TEXT','conf'=>'TEXT'],'d'=>['ap'=>'TEXT DEFAULT ""','flux'=>'TEXT DEFAULT ""','attend'=>'INTEGER DEFAULT 0'],'r'=>['derive'=>'INTEGER DEFAULT 0'],'c'=>['d'=>'INTEGER','etat'=>'TEXT DEFAULT ""']]as$t=>$l){$x=array_column($db->query('PRAGMA table_info('.$t.')')->fetchAll(),'name');foreach($l as$k=>$v)if(!in_array($k,$x,true))$db->exec('ALTER TABLE '.$t.' ADD COLUMN '.$k.' '.$v);}
+foreach(['b'=>['dem'=>'TEXT','droit'=>'INTEGER','paire'=>'TEXT','tags'=>'TEXT','cat'=>'TEXT','hw'=>'TEXT','marque'=>'TEXT','conf'=>'TEXT'],'d'=>['ap'=>'TEXT DEFAULT ""','flux'=>'TEXT DEFAULT ""','attend'=>'INTEGER DEFAULT 0'],'r'=>['derive'=>'INTEGER DEFAULT 0','coupe'=>'INTEGER'],'c'=>['d'=>'INTEGER','etat'=>'TEXT DEFAULT ""']]as$t=>$l){$x=array_column($db->query('PRAGMA table_info('.$t.')')->fetchAll(),'name');foreach($l as$k=>$v)if(!in_array($k,$x,true))$db->exec('ALTER TABLE '.$t.' ADD COLUMN '.$k.' '.$v);}
 $db->exec('CREATE INDEX IF NOT EXISTS b_sw ON b(sw,taille)');
 const AP_DEM=['s1'=>'Stage 1','s2'=>'Stage 2','e85'=>'Éthanol','s1,e85'=>'Stage 1 + éthanol','s2,e85'=>'Stage 2 + éthanol','ec'=>'Éco'];
 // Étiquettes de réglage, combinables. Une demande est la liste exacte de ces étiquettes, dans cet ordre
@@ -84,13 +84,16 @@ function ap_paire($s,$neuf=false){
  q('UPDATE b SET paire=? WHERE id=?',[json_encode($r,JSON_UNESCAPED_UNICODE),$s['id']]);return$r;
 }
 // Cherche le patch exact. Rend ['out'=>…, 'rap'=>…] ou ['non'=>raison]
+// Blocs effacés dans un réglage appris : comme pour les paires, il ne part jamais sans l’atelier
+function r_coupe($r){if($r['coupe']!==null)return(int)$r['coupe'];$n=c_coupe(f_lit($r['o']),f_lit($r['m']));q('UPDATE r SET coupe=? WHERE id=?',[$n,$r['id']]);return$n;}
+function r_coupes(){foreach(q('SELECT id,o,m,coupe FROM r WHERE coupe IS NULL')->fetchAll()as$r)r_coupe($r);}
 function ap_cherche($d,$b){
  $sw=(string)$d['sw'];$L=strlen($b);$dem=$d['presta'];
  if(!ap_valide($dem)&&!q('SELECT 1 FROM r WHERE presta=? AND sw!="" LIMIT 1',[$dem])->fetch())return['non'=>'Combinaison exacte non trouvée en Biblio : '.noms($dem)];
  if($sw==='')return['non'=>'SW non lisible dans ce fichier'];
  $non=null;$doute=null;
  foreach(q('SELECT * FROM r WHERE sw=? AND taille=? AND presta=? AND derive=0 ORDER BY modele,id DESC LIMIT 10',[$sw,$L,$dem])->fetchAll()as$r){$z=json_decode($r['z'],true);$a=m_appliquer(f_lit($r['o']),f_lit($r['m']),$z,$r['sw'],$b);
-  if(isset($a['out']))return['out'=>$a['out'],'rap'=>['src'=>'Réglages appris','fichier'=>$r['voiture'],'origine'=>'','r'=>(int)$r['id'],'n'=>(int)$r['n'],'z'=>count($z),'sur'=>1,'route'=>$r['modele']?0:1]];$non='SW trouvé, mais '.$a['non'];}
+  if(isset($a['out']))return['out'=>$a['out'],'rap'=>['src'=>'Réglages appris','fichier'=>$r['voiture'],'origine'=>'','r'=>(int)$r['id'],'n'=>(int)$r['n'],'z'=>count($z),'sur'=>r_coupe($r)?0:1,'route'=>$r['modele']?0:1]];$non='SW trouvé, mais '.$a['non'];}
  $off=0;$bloq=0;$flou=0;$surs=[];
  foreach(q('SELECT * FROM b WHERE sw=? AND taille=? AND genre="modifie" ORDER BY id LIMIT 40',[$sw,$L])->fetchAll()as$s){$k=ap_dem($s);if($k==='off'){$off++;continue;}if($k===''){$flou++;continue;}if($k!==$dem)continue;if(!ap_droit($s)){$bloq++;continue;}
   $p=ap_paire($s);if(isset($p['non'])){$non??='stage trouvé, mais '.$p['non'];continue;}$o=q('SELECT * FROM b WHERE id=?',[$p['o']])->fetch();if(!$o)continue;$x=b_lit($o);$m=b_lit($s);$e=m_apprendre($x,$m);if(isset($e['err']))continue;
@@ -124,7 +127,7 @@ function ap_traite($d,$b){global $C;$t0=microtime(true);if(!empty($d['rev'])||is
 function ap_message($d){return'Votre fichier est prêt. Logiciel '.$d['sw'].' reconnu, '.noms($d['presta']).' appliqué.';}
 function ap_lu($d){return json_decode((string)($d['ap']??''),true)?:[];}
 // Ce qui peut partir tout de suite pour ce logiciel et cette taille, montré au client dès le dépôt
-function ap_dispo($sw,$L){$r=$h=[];if($sw==='')return$r;foreach(q('SELECT DISTINCT presta FROM r WHERE sw=? AND taille=? AND derive=0',[$sw,$L])as$x)$r[$x['presta']]=1;foreach(q('SELECT * FROM b WHERE sw=? AND taille=? AND genre="modifie" LIMIT 40',[$sw,$L])->fetchAll()as$x){if(!ap_valide(ap_dem($x))||!ap_droit($x))continue;$p=ap_paire($x);if(!empty($p['sur']))$h[ap_dem($x)][$p['h']??'']=1;}foreach($h as$k=>$x)if(count($x)===1)$r[$k]=1;return array_values(array_filter(array_keys($r),fn($k)=>ap_valide($k)&&ap_mode($k)==='auto'));}
+function ap_dispo($sw,$L){$r=$h=[];if($sw==='')return$r;r_coupes();foreach(q('SELECT DISTINCT presta FROM r WHERE sw=? AND taille=? AND derive=0 AND coupe=0',[$sw,$L])as$x)$r[$x['presta']]=1;foreach(q('SELECT * FROM b WHERE sw=? AND taille=? AND genre="modifie" LIMIT 40',[$sw,$L])->fetchAll()as$x){if(!ap_valide(ap_dem($x))||!ap_droit($x))continue;$p=ap_paire($x);if(!empty($p['sur']))$h[ap_dem($x)][$p['h']??'']=1;}foreach($h as$k=>$x)if(count($x)===1)$r[$k]=1;return array_values(array_filter(array_keys($r),fn($k)=>ap_valide($k)&&ap_mode($k)==='auto'));}
 // Tickets en attente, relancés quand la biblio change
 function ap_relance(){$n=['livre'=>0,'pret'=>0];foreach(q('SELECT * FROM d WHERE etat="atelier" AND presta!="ck" ORDER BY id LIMIT 30')->fetchAll()as$d){if((ap_lu($d)['e']??'')==='pret')continue;[$e]=ap_traite($d,f_lit($d['origine']));if(isset($n[$e]))$n[$e]++;}return$n;}
 // Ticket d’essai : l’original de la paire est déposé comme le ferait un client, gratuitement, sur le compte de l’atelier

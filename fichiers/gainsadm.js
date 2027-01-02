@@ -1,0 +1,4 @@
+// Admin : reprend les valeurs du moteur choisi, puis les envoie corrigées
+(()=>{const $=i=>document.getElementById(i),G=window.GAINS||{},f=$('gaf');if(!f)return;const N=['ch','ch1','nm','nm1','ch2','nm2','che','nme'],c=n=>f.elements[n],liste=(i,l)=>{$(i).textContent='';for(const x of l)$(i).append(new Option(x,x))};liste('gma',Object.keys(G));c('ma').oninput=()=>liste('gmo',Object.keys(G[c('ma').value]||{}));
+const pose=m=>{c('ma').value=$('ma').value;c('ma').oninput();c('mo').value=/^Autre/.test($('mo').value)?'':$('mo').value;c('mt').value=m?m[0]:'';if(m)c('en').value=m[1];N.forEach((n,i)=>c(n).value=m&&m[i+2]?m[i+2]:'')};let pret=false;window.veh=m=>{if(pret)pose(m||null)};pret=true;if(!document.querySelector('.msg')&&window.voir)window.voir();
+f.addEventListener('submit',e=>{const b=e.submitter;if(b&&b.value==='cache'&&!(c('ma').value&&c('mo').value&&c('mt').value))e.preventDefault()})})();
