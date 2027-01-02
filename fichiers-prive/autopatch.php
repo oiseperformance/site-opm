@@ -95,7 +95,7 @@ function ap_cherche($d,$b){
  foreach(q('SELECT * FROM b WHERE sw=? AND taille=? AND genre="modifie" ORDER BY id LIMIT 40',[$sw,$L])->fetchAll()as$s){$k=ap_dem($s);if($k==='off'){$off++;continue;}if($k===''){$flou++;continue;}if($k!==$dem)continue;if(!ap_droit($s)){$bloq++;continue;}
   $p=ap_paire($s);if(isset($p['non'])){$non??='stage trouvé, mais '.$p['non'];continue;}$o=q('SELECT * FROM b WHERE id=?',[$p['o']])->fetch();if(!$o)continue;$x=b_lit($o);$m=b_lit($s);$e=m_apprendre($x,$m);if(isset($e['err']))continue;
   $a=m_appliquer($x,$m,$e['z'],$sw,$b);if(!isset($a['out'])){$non='SW trouvé, mais '.$a['non'];continue;}
-  $t=['out'=>$a['out'],'rap'=>['src'=>'Biblio','fichier'=>$s['nom'],'origine'=>$o['nom'],'b'=>(int)$s['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>$p['sur']?1:0,'cp'=>$p['cp']??0,'route'=>0]];if($p['sur'])$surs[hash('sha256',$a['out'])]??=$t;else$doute??=$t;}
+  $t=['out'=>$a['out'],'rap'=>['src'=>'Biblio','fichier'=>$s['nom'],'origine'=>$o['nom'],'b'=>(int)$s['id'],'n'=>$e['n'],'z'=>count($e['z']),'sur'=>$p['sur']?1:0,'cp'=>$p['cp']??0,'route'=>empty($s['essaye'])?0:1]];if($p['sur'])$surs[hash('sha256',$a['out'])]??=$t;else$doute??=$t;}
  if($surs){$t=reset($surs);if(count($surs)>1){$t['rap']['sur']=0;$t['rap']['plus']=count($surs);}return$t;}
  if($doute)return$doute;if($non)return['non'=>$non];
  if($bloq)return['non'=>'le stage de ce SW vient d’un autre service : à autoriser dans Auto-patch'];

@@ -1,4 +1,31 @@
-(()=>{const T=`Mon solde|My balance
+(()=>{const T=`En ligne, traitement rapide|Online, fast handling
+Hors horaires, livraison dès l’ouverture|Outside opening hours, delivery when we reopen
+Un technicien traite les demandes manuelles en ce moment.|A technician is handling manual requests right now.
+Horaires de l’atelier|Workshop opening hours
+La semaine|The week
+Lundi|Monday
+Mardi|Tuesday
+Mercredi|Wednesday
+Jeudi|Thursday
+Vendredi|Friday
+Samedi|Saturday
+Dimanche|Sunday
+La livraison automatique marche toujours, 24 h/24 et 7 j/7.|Automatic delivery always works, 24/7.
+Historique des crédits|Credit history
+Tout|All
+Entrées|In
+Dépenses|Spent
+Exporter pour Excel|Export to Excel
+Solde faible : pensez à recharger.|Low balance: remember to top up.
+Crédits débités|Credits charged
+Crédits réservés|Credits reserved
+Crédits rendus|Credits refunded
+Ce véhicule|This vehicle
+Plaque, voiture, calculateur, SW ou fichier|Plate, car, ECU, SW or file
+Marque, modèle, moteur, calculateur, HW ou SW|Brand, model, engine, ECU, HW or SW
+Full Backup Flex|Full Backup Flex
+Payable par carte ou PayPal|Pay by card or PayPal
+Mon solde|My balance
 Recharger des crédits|Top up credits
 Catalogue ORI / Full Backups|Stock files / Full Backups catalogue
 Demandes en attente|Pending requests
@@ -926,7 +953,7 @@ Pièce jointe trop lourde : 8 Mo maximum.|Attachment too large: 8 MB maximum.
 Pièce jointe refusée. Formats acceptés : photo, PDF, CSV, TXT, LOG, BIN, EEP ou HEX.|Attachment refused. Accepted formats: photo, PDF, CSV, TXT, LOG, BIN, EEP or HEX.
 Atelier ouvert|Workshop open
 Fermé|Closed`;
-const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^(\d+) commandes attendent votre réponse$/,'$1 orders are waiting for your answer'],[/^Demander une retouche \/ SAV \(V(\d+)\)$/,'Request a revision / support (V$1)'],[/^([\d\s]+) références d’origine et (\d+) full backups en stock\. 1 crédit = 1 € TTC\.$/,'$1 stock references and $2 full backups in stock. 1 credit = €1 incl. VAT.'],[/^(\d+) résultats?$/,'$1 result(s)'],[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(\d+) codes génériques, avec ce qu’il faut contrôler en premier\.$/,'$1 generic codes, with what to check first.'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
+const D=new Map(T.split('\n').map(l=>l.split('|'))),R=[[/^Les demandes manuelles sont traitées à la réouverture.*$/,'Manual requests are handled when the workshop reopens.'],[/^(\d+) commandes$/,'$1 orders'],[/^Solde : (-?[\d ]+) crédits\.$/,'Balance: $1 credits.'],[/^(\d\d:\d\d) à (\d\d:\d\d)$/,'$1 to $2'],[/^(\d+) commandes attendent votre réponse$/,'$1 orders are waiting for your answer'],[/^Demander une retouche \/ SAV \(V(\d+)\)$/,'Request a revision / support (V$1)'],[/^([\d\s]+) références d’origine et (\d+) full backups en stock\. 1 crédit = 1 € TTC\.$/,'$1 stock references and $2 full backups in stock. 1 credit = €1 incl. VAT.'],[/^(\d+) résultats?$/,'$1 result(s)'],[/^([+−-]?\d+) ch$/,'$1 hp'],[/^(\d+) codes génériques, avec ce qu’il faut contrôler en premier\.$/,'$1 generic codes, with what to check first.'],[/^(-?\d+) crédits$/,'$1 credits'],[/^dont (\d+) offerts$/,'including $1 free'],[/^Alertes : (\d+)$/,'Alerts: $1'],[/^Dossier (\d+)$/,'Job $1'],[/^Version (\d+)$/,'Version $1'],[/^File service (.+)$/,'$1 file service'],[/^([\d ]+) moteurs, avec la puissance et le couple avant et après\.$/,'$1 engines, with power and torque before and after.'],[/^(\d+) moteurs\. Stage 1 à (\d+) crédits\.$/,'$1 engines. Stage 1 for $2 credits.'],[/^Ouvert jusqu’à (\d+) h ?(\d*)$/,(m,h,n)=>'Open until '+h+':'+(n||'00')],[/^Fermé, reprise le (\S+)$/,'Closed, back on $1'],[/^Fermé, reprise (\S+) à (\d+) h ?(\d*)$/,(m,d,h,n)=>'Closed, back '+({'aujourd’hui':'today',demain:'tomorrow',lundi:'Monday',mardi:'Tuesday',mercredi:'Wednesday',jeudi:'Thursday',vendredi:'Friday',samedi:'Saturday',dimanche:'Sunday'}[d]||d)+' at '+h+':'+(n||'00')],[/^Votre note : (.+)$/,'Your rating: $1'],[/^il y a (\d+) (min|h)$/,'$1 $2 ago'],[/^il y a (\d+) j$/,'$1 d ago'],[/^Le stage 1 est à (\d+) €\. Vous facturez votre client comme vous voulez\.$/,'Stage 1 is €$1. You charge your customer what you like.'],[/^Votre remise de (.+)$/,'Your discount of $1'],[/^Il manque (\d+) crédits(.*)$/,'You need $1 more credits. Top up on the Credits page.'],[/^Recharge de (\d+) crédits demandée$/,'Top-up of $1 credits requested'],[/^Recharge de (\d+) €$/,'Top-up of €$1'],[/^Recharge de (\d+) €, (\d+) crédits offerts$/,'Top-up of €$1, $2 free credits'],[/^Dossier : (.+)$/,(m,l)=>'Job: '+l.split(' + ').map(q=>D.get(q)||q).join(' + ')],[/^Remboursement dossier (\d+)$/,'Refund for job $1'],[/^Priorité rendue, dossier (\d+) automatique$/,'Priority returned, job $1 automatic'],[/^Choisissez un montant entre (\d+) et (\d+) €\.$/,'Choose an amount between €$1 and €$2.']];
 // Noms de prestations dans une ligne de dossier : N° 9, Stage 1 + Éthanol E85, date
 const tr=s=>{const t=s.replace(/\s+/g,' ').trim();if(!t)return null;let r=D.get(t);if(r===undefined)for(const[a,b]of R)if(a.test(t)){r=t.replace(a,b);break}
  if(r===undefined&&(/^N° \d+, /.test(t)||/ \+ /.test(t))){r=t.replace(/^N° /,'No. ').split(', ').map(p=>p.split(' + ').map(q=>D.get(q)||q).join(' + ')).join(', ')}
